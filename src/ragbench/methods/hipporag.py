@@ -153,6 +153,27 @@ def _patch_nim_embedding(api_key: str, model: str = "nvidia/nv-embed-v1") -> Non
     OpenAIEmbeddingModel._ragbench_nim = True
 
 
+def _patch_openie_concurrency(max_workers: int) -> None:
+    """OpenIE(NER+트리플추출)의 ThreadPoolExecutor 워커 수를 상한한다.
+
+    공식 코드는 `ThreadPoolExecutor()` 를 인자 없이 써서 기본값(min(32, cpu+4))으로
+    폭주 → Gemini RPM 초과로 청크가 대량 누락됐다(2026-07-24, 3957 중 365 유실).
+    모듈의 ThreadPoolExecutor 참조를 max_workers 고정 버전으로 교체해 RPM 압력을 낮춘다.
+    캐시가 있어 남은 청크만 호출하므로 낮춘 동시성의 속도 손해는 작다.
+
+    입력: max_workers — 동시 OpenIE 요청 상한
+    출력: 없음(openie_openai.ThreadPoolExecutor 를 교체. _ragbench_cap 플래그로 1회만)
+    """
+    import functools
+    from concurrent.futures import ThreadPoolExecutor
+    from hipporag.information_extraction import openie_openai as _oie
+
+    if getattr(_oie, "_ragbench_cap", False):
+        return
+    _oie.ThreadPoolExecutor = functools.partial(ThreadPoolExecutor, max_workers=max_workers)
+    _oie._ragbench_cap = True
+
+
 class HippoRAGBackend(RagBackend):
     """공식 hipporag 패키지를 공통 RagBackend 계약에 맞추는 얇은 어댑터.
 
@@ -188,6 +209,9 @@ class HippoRAGBackend(RagBackend):
 
         _patch_hipporag_llm()
         _patch_hipporag_filter()  # 트리플필터 파싱 관대화(잘린 JSON 복구, 재인덱싱 불필요)
+        workers = getattr(self.cfg, "hipporag_openie_workers", 0)
+        if workers:  # OpenIE 동시성 상한(0이면 미적용) — RPM 초과로 인한 청크 누락 방지
+            _patch_openie_concurrency(workers)
         # HippoRAG 내부 LLM(OpenIE+트리플필터) — 기본 Gemini OpenAI호환, override로 NIM Llama 등.
         llm_base = getattr(self.cfg, "hipporag_llm_base_url", None) or _GEMINI_OPENAI
         llm_model = getattr(self.cfg, "hipporag_llm_model", None) or self.cfg.llm.model

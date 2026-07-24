@@ -17,3 +17,4 @@ storage_dir: storage_hotpot400
 hipporag_embedding: text-embedding-e5
 hipporag_embedding_base_url: http://127.0.0.1:8123/v1
 answer_style: short   # 공개벤치 EM/F1 비교용 짧은답 생성
+hipporag_openie_workers: 4   # RPM 초과 청크 누락 방지(2026-07-24 365건 유실 대응)
