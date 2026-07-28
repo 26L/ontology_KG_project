@@ -17,10 +17,13 @@ from __future__ import annotations
 
 import sys
 from collections import defaultdict
+from dataclasses import replace
 from typing import Any, Sequence
 
 import numpy as np
 
+from ..core.config import Config
+from ..llms.factory import build_llm
 from ._common import LlamaIndexBackend
 
 # 원저자 레포 상수 (parthsarthi03/raptor)
@@ -47,6 +50,22 @@ def _n_tokens(text: str) -> int:
         return len(tiktoken.get_encoding("cl100k_base").encode(text))
     except Exception:
         return len(text.split())
+
+
+def _truncate(text: str, max_tokens: int) -> str:
+    """요약 입력을 max_tokens 로 자른다(과대 클러스터에서 출력 MAX_TOKENS 폭주 방지).
+
+    RAPTOR 는 클러스터를 ≤3500 토큰으로 유지하는 게 설계 의도(재귀 게이트) → 여기서
+    동일 상한을 강제. tiktoken 없으면 문자수 근사(1토큰≈4자).
+    """
+    try:
+        import tiktoken
+
+        enc = tiktoken.get_encoding("cl100k_base")
+        toks = enc.encode(text)
+        return text if len(toks) <= max_tokens else enc.decode(toks[:max_tokens])
+    except Exception:
+        return text[: max_tokens * 4]
 
 
 def _umap(emb: np.ndarray, dim: int, n_neighbors: int) -> np.ndarray:
@@ -149,9 +168,19 @@ class RAPTOR(LlamaIndexBackend):
 
     name = "raptor"
 
+    def __init__(self, cfg: Config, llm: Any, embed_model: Any):
+        """공통 초기화 + 요약 전용 LLM(max_tokens 8192) 준비.
+
+        요약은 큰 클러스터 컨텍스트를 다루므로 생성용(4096)보다 넉넉한 상한이 필요하다
+        (gemini-2.5-flash 는 MAX_TOKENS 도달 시 예외를 던져 인덱싱이 죽음 — CLAUDE.md §5.1).
+        """
+        super().__init__(cfg, llm, embed_model)
+        self._summ_llm = build_llm(replace(cfg, llm=replace(cfg.llm, max_tokens=8192)))
+
     def _summarize(self, text: str) -> str:
-        """클러스터 본문을 LLM(Gemini)로 요약해 부모 노드 텍스트를 만든다."""
-        return str(self.llm.complete(_SUMMARY_PROMPT.format(ctx=text))).strip()
+        """클러스터 본문을 요약해 부모 노드 텍스트를 만든다(입력 3500토큰 캡)."""
+        ctx = _truncate(text, _MAX_TOKENS_CLUSTER)
+        return str(self._summ_llm.complete(_SUMMARY_PROMPT.format(ctx=ctx))).strip()
 
     def index(self, documents: Sequence[Any]) -> None:
         """리프 청킹 → 재귀(클러스터+요약) 트리 구축 → 전 노드로 VectorStoreIndex 영속화.
