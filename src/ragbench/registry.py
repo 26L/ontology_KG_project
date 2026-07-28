@@ -18,6 +18,7 @@ from .methods.graphrag_e2b import (
 )
 from .methods.hipporag import HippoRAGBackend
 from .methods.hybrid import HybridRAG
+from .methods.raptor import RAPTOR
 from .methods.standard import StandardRAG
 
 METHODS: dict[str, type[RagBackend]] = {
@@ -32,6 +33,7 @@ METHODS: dict[str, type[RagBackend]] = {
     "graphrag_e2b_adaptive": GraphRAGE2BAdaptive,  # 위 + 질의 유형 라우팅(적응형)
     "graphrag_e2b_hybrid": GraphRAGE2BHybrid,      # 검색층 하이브리드(그래프+직접벡터 RRF)
     "hipporag": HippoRAGBackend,          # OpenIE KG + Personalized PageRank (공식 hipporag)
+    "raptor": RAPTOR,                     # 계층 — 재귀 클러스터+요약 트리 (collapsed 검색)
     # "lightrag": LightRAG,
     # ... 부록 A 참고
 }

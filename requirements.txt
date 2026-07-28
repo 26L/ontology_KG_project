@@ -8,5 +8,10 @@ llama-index-retrievers-bm25>=0.5
 python-dotenv>=1.0
 pyyaml>=6.0
 
+# RAPTOR (계층) — 재귀 클러스터+요약. umap-learn 사용.
+# ⚠️ numba<0.60 로 핀 필수 — 최신 numba(0.66+)는 numpy 2.x 를 강제해 파이프라인(numpy 1.26)을 깬다.
+umap-learn>=0.5
+numba<0.60
+
 # HippoRAG2 (선택) — OpenIE KG + PPR. ⚠️ torch/transformers 다운그레이드 유발 → 별도 설치 권장:
 #   uv pip install hipporag
