@@ -153,6 +153,18 @@
 - 관제(Brick+Mortar) = MES/WMS 로드맵 + **실데이터**로 §10.2 상한값 극복. 로봇 = §7 VLA 비전, 시뮬·구축 부담 커 마지막.
 - ⚠️ 가용성·라이선스는 지식(2026-01) 기준 → **구현 시 재확인**(IEEE 1872 스펙 유료 가능·CORA 파일 공개, Freebase 계열 동결).
 
+### 첫 실측 — graphrag_e2b 추출품질 vs gold KG (2026-07-28)
+> [scripts/build_docred_bench.py](../scripts/build_docred_bench.py)(Re-DocRED n=200) + [scripts/eval_extraction.py](../scripts/eval_extraction.py). graphrag_e2b 로 `data/docred` 인덱싱 후 gold KG 와 코퍼스 단위 대조. **recall 중심**(DocRED gold 는 관계 등장 엔티티만 주석=비망라 → precision 불공정).
+
+| 지표 | 값 | 의미 |
+| --- | --- | --- |
+| 엔티티 recall | **0.769** (2974/3866) | 노드는 잘 잡음 |
+| 엣지 도달가능(양끝 엔티티 잡음) | **0.715** (5175/7236) | 관계 양 끝을 72% 확보 |
+| 엣지 recall(실제 연결) | **0.240** (1739/7236) | 실제 연결은 24%만 |
+
+- **★ 스모킹건 — 노드는 잡되 관계를 못 만든다.** 도달가능(0.72) − 실제연결(0.24) = **약 48%p 의 gold 관계는 두 엔티티를 다 잡고도 엣지가 없다.** §10.1 진단("엔티티 이름만·연결 없음")을 **공개 gold KG 로 정량 확증**(가상 코퍼스 아님).
+- **함의**: 온톨로지의 **도메인/레인지 타입 관계**(선행 2)가 정확히 이 격차를 겨냥. **다음 실측**: graphrag_schema(타입 스키마)·hipporag(OpenIE)로 재측정해 **스키마가 엣지 recall 을 올리나** 검증(온톨로지 가설). 라벨(P-ID) 매칭은 rel_info 확보 후 2차.
+
 ---
 
 ## 도메인 확장 — MES · WMS
