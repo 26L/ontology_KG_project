@@ -1,0 +1,18 @@
+# SQuAD 단일홉 벤치 — 그래프 계열(graphrag_e2b 등). hotpot_graph400 과 동일 조건,
+# data_dir/storage_dir 만 SQuAD 로 교체. extract_lang=en(영어 코퍼스).
+llm:
+  provider: google
+  model: gemini-2.5-flash
+  temperature: 0.1
+  max_tokens: 4096
+  thinking: false
+embed:
+  provider: local
+  model: intfloat/multilingual-e5-small
+chunk_size: 1024
+chunk_overlap: 64
+top_k: 4
+data_dir: data/squad400
+storage_dir: storage_squad400
+extract_lang: en
+answer_style: short   # 공개벤치 EM/F1 비교용 짧은답 생성

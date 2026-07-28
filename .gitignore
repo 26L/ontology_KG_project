@@ -11,3 +11,4 @@ __pycache__/
 storage_hotpot/
 storage_hotpot400/
 judge_labels.yaml
+storage_squad400/

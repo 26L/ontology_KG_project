@@ -1,0 +1,17 @@
+# SQuAD v1.1(공개 단일홉 벤치) 검증용 — 단일사실 축. 영어 코퍼스.
+# HotpotQA(다중홉) 대조군: 같은 하니스·같은 짧은답으로 질문유형 축만 바꾼다.
+llm:
+  provider: google
+  model: gemini-2.5-flash
+  temperature: 0.1
+  max_tokens: 4096
+  thinking: false
+embed:
+  provider: local
+  model: intfloat/multilingual-e5-small
+chunk_size: 1024
+chunk_overlap: 64
+top_k: 4
+data_dir: data/squad400
+storage_dir: storage_squad400
+answer_style: short   # 공개벤치 EM/F1 비교용 짧은답 생성

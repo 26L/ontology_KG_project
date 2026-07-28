@@ -1,0 +1,20 @@
+# HippoRAG2 — SQuAD(영어 단일홉). hipporag_hotpot400 과 동일 조건, data/storage 만 교체.
+# 임베딩 e5(다른 기법과 동일, 공정). 생성·judge Gemini. PPR만 변수.
+llm:
+  provider: google
+  model: gemini-2.5-flash
+  temperature: 0.1
+  max_tokens: 4096
+  thinking: false
+embed:
+  provider: local
+  model: intfloat/multilingual-e5-small
+chunk_size: 1024
+chunk_overlap: 64
+top_k: 4
+data_dir: data/squad400
+storage_dir: storage_squad400
+hipporag_embedding: text-embedding-e5
+hipporag_embedding_base_url: http://127.0.0.1:8123/v1
+answer_style: short   # 공개벤치 EM/F1 비교용 짧은답 생성
+hipporag_openie_workers: 4   # RPM 초과 청크 누락 방지
