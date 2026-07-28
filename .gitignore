@@ -13,4 +13,4 @@ storage_hotpot400/
 judge_labels.yaml
 storage_squad400/
 config/docred_gold.json
-config/docred_rel_info.json
+storage_docred/
