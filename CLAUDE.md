@@ -496,7 +496,27 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
   회사 코퍼스의 "하이브리드 > 단일"은 여기서 **재현되지 않음** → §10.7 "도메인 특이적" 판단 **강화**.
 - 재현성: [scripts/build_hotpot_bench.py](scripts/build_hotpot_bench.py)(`--n`, 기존 n=100 을
   바이트 일치로 재현) · [scripts/stats_report.py](scripts/stats_report.py)(부트스트랩 CI + McNemar).
-- 그래프 2종 n=400 은 인덱싱 진행 중(추출 3,957 / OpenIE 7,914 호출).
+**(3) n=400 확대 — 그래프 2종 추가로 5기법 매트릭스 완성 (2026-07-28)**
+
+| 기법 | judge [95% CI] | 그룹 |
+| --- | --- | --- |
+| **hybrid** | 0.623 [.575, .670] | **A** |
+| **HippoRAG2** | 0.623 [.575, .672] | **A** |
+| standard | 0.613 [.565, .657] | **A** |
+| bm25 | 0.532 [.485, .583] | B |
+| graphrag_e2b | 0.512 [.465, .560] | B |
+
+- **McNemar 6/10 유의 — 두 그룹이 명확히 갈림.** A(hybrid=HippoRAG2=standard, 상호 p=0.63~1.00)
+  가 B(bm25·graphrag_e2b)를 전부 유의하게 앞섬(p<0.001). HippoRAG2 는 답한 282문항 judge 0.883.
+- **★ 성숙한 그래프RAG는 평면 최상위와 완전 동률(0.623=hybrid).** 같은 e5 임베딩, PPR 검색만
+  변수인데 hybrid 와 판별 불가 → "그래프 저성능=방법론 아니라 구현 성숙도"를 n=400 통계로 확증.
+- **자체 그래프(0.512)는 최하위** — 같은 그래프 계열 HippoRAG2 와 0.11 차·p<0.0001. 구현 성숙도
+  (OpenIE+PPR 대 산문추출+무랭킹)가 전부를 가른다.
+- **§10.11 재확인** — HotpotQA 다중홉서도 HippoRAG2 가 평면을 **압도 못 함**(VLDB "HippoRAG≈Vanilla" 정합).
+- 인프라 견고화가 완주를 가능케 함: 인덱싱 타임아웃·체크포인트(graphrag_e2b), OpenIE 동시성 캡
+  (`hipporag_openie_workers=4`). 실패 원인은 최종적으로 **Gemini 월 지출 상한** — 상향 후 캐시(6,486건)
+  복원으로 재개, 신규 호출 없이 완주.
+- 결과: `results/local_eval/{graphrag_e2b,hipporag}_hotpot400.json`.
 
 ## 11. 사용 프로필 (범용 vs 커뮤니티)
 > 결론은 "하나의 승자"가 아니라 **용도별 두 프로필**(§10.7~10.9). 상세·명령: [docs/RESULT.md](docs/RESULT.md).
