@@ -1,8 +1,24 @@
-# Neo4j 그래프 저장소 — GraphRAG 계열(문서참조/커뮤니티/PageRank)용.
-# 실행:  docker compose up -d      중지:  docker compose down
-# 브라우저: http://localhost:7474  (neo4j / ragbench123)  · Bolt: bolt://localhost:7687
-# 플러그인: APOC(유틸) + Graph Data Science(Louvain 커뮤니티·PageRank — HippoRAG2/L5용)
+# ragbench 인프라 — 앱(재현 이미지) + Neo4j(온톨로지/그래프 저장소).
+#
+# 재현 실행:  docker compose build ragbench          # 작동 상태 이미지 빌드
+#            docker compose run --rm ragbench ragbench eval --config config/squad400.yaml \
+#                                  --method raptor --eval-set config/eval_squad400.yaml --judge
+# Neo4j(온톨로지):  docker compose up -d neo4j        # http://localhost:7474 (neo4j/ragbench123)
 services:
+  # 벤치마크 앱 — 검색 3계열(평면·자체그래프·계층) 재현. 프로젝트를 라이브 마운트,
+  # .env 로 GEMINI_API_KEY 주입, GPU 로 로컬 e5. (HippoRAG2 는 Dockerfile 주석 참고)
+  ragbench:
+    build: .
+    container_name: ragbench-app
+    working_dir: /app
+    volumes:
+      - .:/app                 # 코드·데이터·config·results 라이브(단일 호스트)
+    env_file: .env
+    gpus: all                  # 로컬 e5 GPU (nvidia-container-runtime 필요)
+    command: sleep infinity    # 대화형: docker compose exec ragbench bash
+
+  # Neo4j 그래프 저장소 — GraphRAG 계열(문서참조/커뮤니티/PageRank) + 온톨로지 추론.
+  # 플러그인: APOC(유틸) + Graph Data Science(Louvain 커뮤니티·PageRank — HippoRAG2/L5용)
   neo4j:
     image: neo4j:5-community
     container_name: ragbench-neo4j
