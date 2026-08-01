@@ -456,6 +456,47 @@ Pass A 망라적 엔티티 추출(타입 풀을 gold 와 **같은** DocRED 6클�
 - **함의**: 이 벤치에서 답변을 가로막는 것은 검색된 문서가 아니다(recall@4 0.85 인데 judge 0.36).
   병목은 **생성/추론 단계**이거나 **DocRED QA 템플릿 자체의 모호성**(§10.15 "자동 템플릿이라 거칠다")이다.
 - 결과: `results/local_eval/graphrag_onto_ir_docred100.json`
+
+### (12) KG 로 승격 — T-Box·A-Box 동거, 그리고 온톨로지가 실제로 일하는 곳 (2026-08-02)
+> **목표가 바뀌면 판단도 바뀐다.** §(4)~(11)의 결론("온톨로지는 QA 를 못 올린다")은 **RAG 벤치 기준**이다.
+> **질의 가능한 KG 산출물**은 별개의 값어치이고, 여기서는 결과가 다르다.
+> [scripts/resolve_entities.py](../scripts/resolve_entities.py) · [scripts/build_kg_neo4j.py](../scripts/build_kg_neo4j.py)
+
+**형태는 KG 였지만 KG 로 쓰고 있지 않았다** — 진단:
+
+| 결손 | 실태 |
+| --- | --- |
+| 노드 id 가 표면 문자열 | `id='Abdul Jabar Sabet'` — canonical IRI 아님 |
+| 저장소가 인메모리 JSON | Cypher·SPARQL 불가, 다중홉 질의 수단 없음 |
+| 그래프를 그래프로 안 씀 | 검색이 텍스트 청크 반환. §(11) IR 이 1홉 탄 게 전부 |
+| **T-Box 와 A-Box 분리** | OWL 은 파일에, 인스턴스는 LlamaIndex JSON → **인스턴스 추론 원천 불가** |
+
+**★ 정정 — 문서 스코프 IRI 는 쓰지 않기로 했다(실측 근거).** 앞서 "gold 별칭 8.9% 충돌"을 근거로
+교차문서 오염이 심각하다고 적었으나, **그건 채점 편향이지 그래프 오염이 아니었다.** 실측:
+2개 이상 문서에 걸친 노드는 **6.4%**(157/2,464)뿐이고, 그 중 gold 가 "다른 대상"이라 한 15.3% 도
+열어보면 대부분 표기 차이(`u s` → `U.S`/`U.S.`/`the United States`, `english` → `British`/`English`)다.
+→ **문서 스코프는 고치는 이득보다 쪼개는 손해가 크다.** 진짜 정체성 해법은 **Wikidata QID 링킹**이며
+별도 과제로 남긴다. 대신 유니코드 폴딩 키로 전역 통합 + 표면형을 별칭으로 보존.
+(엔티티 해소 자체도 축약률 1.0% 뿐 — 추출기가 문서당 표면형을 거의 하나만 뱉어 **병합할 게 없다**.)
+
+**적재 결과 (Neo4j, `DR_` 라벨 네임스페이스로 기존 실험 그래프 보존)**
+
+| 항목 | 값 |
+| --- | --- |
+| A-Box | 엔티티 3,177 · 관계 2,846 · 출처(DR_Doc) 연결 |
+| T-Box | 클래스 6 · 속성 96 · DOMAIN/RANGE · **subPropertyOf 82** |
+| ① 제약검증(Cypher, SHACL-lite) | 도메인/레인지 위반 **1/2,846** |
+| ② **subsumption 질의** | `P276(location)` 직접 27 → **하위 속성 포함 734** |
+| ③ 다중홉 | 2홉으로 닿는 엔티티쌍 1,851 |
+| ④ 허브 | United States[LOC] 40 · Fyllingen Fotball[ORG] 25 · Rage Against the Machine[ORG] 22 |
+
+- **★ ②가 이 트랙에서 온톨로지가 실제로 일하는 유일한 장면이다** — "location 관계를 다 보여줘"에
+  직접 매칭은 27건이지만 **추론을 켜면 734건(27배)**. QA judge 는 못 올렸어도 **질의 능력은 자릿수로 바뀐다.**
+- **결론 갱신**: 온톨로지의 값어치는 **답변 정확도가 아니라 질의·검증·탐색**에 있다.
+  §(10)의 "값어치 미미"는 **RAG QA 기준**이라는 단서를 달아야 한다.
+- 남은 과제: **Wikidata QID 링킹**(진짜 cross-document 정체성) · GDS 커뮤니티/PageRank ·
+  SHACL 정식 검증(현재는 Cypher 로 흉내).
+- 실행: `docker compose up -d neo4j` → `python scripts/build_kg_neo4j.py` → http://localhost:7474
 - 결과: `results/local_eval/docred_{extraction,edge_gap}_2pass.txt` · [config/docred_2pass.yaml](../config/docred_2pass.yaml)
 
 - **→ 계획대로 Stage 2(형식 온톨로지·OWL/추론)는 진행하지 않는다.** 게이트는 "이득이 확인될 때만 승격"을 위해 있었고, 주기준이 실패했다.

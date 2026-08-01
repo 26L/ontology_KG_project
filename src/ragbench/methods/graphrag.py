@@ -139,7 +139,9 @@ class GraphRAGSchema(GraphRAG):
             possible_relations=rel,
             kg_validation_schema=validation,
             strict=False,
-            max_triplets_per_chunk=8,
+            # 청크당 트리플 상한. 기본 8은 gold 밀도(문서당 ~36관계)에 크게 못 미쳐
+            # "타입 스키마의 효과"가 아니라 "상한"을 재게 된다 → 설정으로 뺀다.
+            max_triplets_per_chunk=getattr(self.cfg, "max_triplets_per_chunk", 8),
             num_workers=2,
         )
 
