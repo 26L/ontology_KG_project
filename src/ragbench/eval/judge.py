@@ -44,3 +44,47 @@ def judge_answer(judge_llm: Any, question: str, reference: str | None, answer: s
         if ch in "01":
             return float(ch)
     return None
+
+
+_FAITH_PROMPT = """질문에 대한 모델 답변이 주어진 컨텍스트로 뒷받침되는지 채점한다. (도메인·언어 무관 — 근거 여부만; 정답 여부가 아님)
+질문 맥락에서 답변 내용이 컨텍스트에 근거가 있으면 1, 컨텍스트가 뒷받침하지 않거나 모순되면 0만 출력하라. 다른 말은 하지 마라.
+
+[질문]
+{question}
+
+[컨텍스트]
+{context}
+
+[모델 답변]
+{answer}
+
+판정(0 또는 1):"""
+
+
+def judge_faithful(judge_llm: Any, question: str, answer: str, contexts: list[str]) -> float | None:
+    """답변이 검색 컨텍스트로 뒷받침되는지(groundedness) 1.0/0.0 채점, 대상 없으면 None.
+
+    정답성(judge_answer)과 별개 축 — "맞았나"가 아니라 "**근거로 뒷받침됐나**"(환각 여부)를 본다.
+    짧은답(예: "linear")은 질문 없이 근거를 판정할 수 없으므로 질문을 함께 준다.
+    기권(NO_ANSWER)·무답이나 컨텍스트가 없으면 채점 대상이 아니므로 None.
+
+    입력: judge_llm — complete(prompt) 를 가진 채점 LLM / question — 질문 / answer — 모델 답변
+          contexts — 검색된 컨텍스트 텍스트 목록
+    출력: 1.0(근거 있음) · 0.0(뒷받침 안 됨/모순) · None(무답·기권·컨텍스트 없음·파싱 실패)
+    """
+    a = str(answer).strip()
+    if not a or a.upper().startswith("NO_ANSWER"):
+        return None
+    ctx = "\n\n".join(str(c) for c in contexts if c)
+    if not ctx:
+        return None
+    text = str(judge_llm.complete(
+        _FAITH_PROMPT.format(question=question, context=ctx[:12000], answer=a))).strip()
+    if "1" in text and "0" not in text:
+        return 1.0
+    if "0" in text and "1" not in text:
+        return 0.0
+    for ch in text:
+        if ch in "01":
+            return float(ch)
+    return None

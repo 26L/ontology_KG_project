@@ -11,7 +11,7 @@ from typing import Any, Sequence
 
 from ..core.interface import RagBackend
 from .dataset import EvalItem
-from .judge import judge_answer
+from .judge import judge_answer, judge_faithful
 from .metrics import (
     dedupe_preserve,
     exact_match,
@@ -22,7 +22,7 @@ from .metrics import (
 
 _AGG_KEYS = (
     "hit", "recall", "precision", "mrr", "keyword_recall", "judge_correct",
-    "em", "f1", "latency_s",
+    "faithful", "em", "f1", "latency_s",
 )
 
 
@@ -53,6 +53,7 @@ def run_eval(
     items: Sequence[EvalItem],
     k: int,
     judge_llm: Any | None = None,
+    faithful: bool = False,
 ) -> dict[str, Any]:
     """평가셋 전 문항을 백엔드에 돌리고 전체·유형별 지표를 집계한다.
 
@@ -81,6 +82,11 @@ def run_eval(
             "judge_correct": (
                 judge_answer(judge_llm, it.question, it.reference_answer, res.answer)
                 if judge_llm is not None
+                else None
+            ),
+            "faithful": (
+                judge_faithful(judge_llm, it.question, res.answer, [c.text for c in res.contexts])
+                if judge_llm is not None and faithful
                 else None
             ),
             "em": exact_match(res.answer, it.reference_answer),
