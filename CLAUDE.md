@@ -183,7 +183,8 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
   - **답변 품질(주력)**: **`judge_correct`(LLM-as-judge)** ← 아래 §6.0 · 보조 `keyword_recall`
   - 검색 품질(보조): `hit`, `recall@k`, `precision@k`, `MRR` — *그래프 계열엔 구조적 불리(§6.0)라 참고용*
   - 비용/성능: `latency_s`
-- **향후 후보(미구현)**: nDCG, faithfulness(근거 충실도), 인용 정확성, 토큰/API 비용, 인덱스 크기.
+- **평가 축 강화(브랜치 `feat/eval-criteria`)**: **faithfulness**(근거 충실도, `--faithful`)·**nDCG**(랭킹 품질) 구현 완료 → §10.17.
+- **향후 후보(미구현)**: 인용 정확성, negative rejection(RGB), 토큰/API 비용, 인덱스 크기.
 - **재현성**: 실험 설정과 결과를 `config/`·`results/`에 기록해 동일 조건 재실행 가능하게.
 
 ### 6.0 LLM-as-judge — 이 벤치마크의 주력 채점 기준 ★
@@ -626,6 +627,26 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 - **★ 최상위 3인방 = hybrid·HippoRAG2·RAPTOR** — 서로 다른 메커니즘(평면융합·PPR·계층요약)이 **전부 동급 최상위**. 그 아래 bm25·자체그래프. "그래프 저성능=구현 성숙도"(§10.12)에 이어 **"잘 구현된 비그래프 계층도 성숙 그래프와 동급"**.
 - **정직한 한계**: ① 계층의 **이론적 강점(종합·global sensemaking)** 은 이 핀포인트 벤치로 안 드러남 → 회사 코퍼스 global 축이 무대(다음). ② DocRED 는 4기법만(그래프 2종 미실행). ③ hotpot 인덱싱 MAX_TOKENS 버그(요약 출력 초과) 수정 후 완주 — 요약 전용 LLM(8192)+입력 3500토큰 캡.
 - 결과: `results/local_eval/raptor_{squad400,docred400,hotpot400}.json`.
+
+### 10.17 평가 축 강화 — faithfulness + nDCG (2026-07-31, 브랜치 `feat/eval-criteria`)
+> 본체(기법 비교)는 완료 → main 은 완결본. 평가 **축**을 파생 브랜치에서 강화. RAG 삼각의 최대 공백(faithfulness)과 랭킹 품질(nDCG)을 추가. main 재사용, 어댑터 아닌 **지표 함수만** 추가(§7 플러그형의 평가층 버전).
+
+**(1) faithfulness(근거 충실도)** — [eval/judge.py](src/ragbench/eval/judge.py) `judge_faithful` · `ragbench eval --faithful`
+- 정답성(judge_correct)과 **별개 축**: "맞았나"가 아니라 "**근거로 뒷받침됐나**"(환각 여부). judge LLM 에 「질문+컨텍스트+답변」을 주고 근거 여부만 0/1.
+- 짧은답("linear")은 질문 없이 근거 판정 불가 → **질문도 전달**(초기 버그: 질문 없이 전부 0.0 → 질문 추가 후 정상). 기권·무컨텍스트는 None.
+- **검증**: 틀렸지만 근거있는 답(judge=0·faithful=1)을 정상 분리 포착 — "엉뚱한 근거로 그럴듯하게" 답한 것을 잡는다. faithful≠correct 실증.
+
+**(2) nDCG@4(랭킹 품질)** — [eval/metrics.py](src/ragbench/eval/metrics.py) `retrieval_metrics`. 이진 관련성·log2 감쇠. **비용 0**(기존 결과의 `retrieved` 로 post-hoc). 랭크형만(무랭킹 그래프 2종 제외).
+
+| 기법 | 단일사실(SQuAD) | 다중홉(HotpotQA) | 관계(DocRED) |
+| --- | --- | --- | --- |
+| hybrid | **0.942** | 0.784 | **0.802** |
+| raptor | 0.922 | **0.816** | 0.724 |
+| bm25 | 0.924 | **0.705**↓ | 0.782 |
+| standard | 0.919 | 0.802 | 0.723 |
+
+- **judge 결론과 정합** — bm25 **다중홉 랭킹 최하(0.705)**(="bm25 열세는 다중홉 전용" 재확인), **RAPTOR 다중홉 랭킹 1위(0.816)**(judge 다중홉 1위와 일치 → 그 우위가 검색 랭킹에서 옴), hybrid 전반 최고. nDCG 가 judge 를 **검색층에서 설명**.
+- 결과: `results/local_eval/ndcg_table.json`. 남은 축: negative rejection(RGB)·인용 정확성·토큰비용.
 
 ## 11. 사용 프로필 (범용 vs 커뮤니티)
 > 결론은 "하나의 승자"가 아니라 **용도별 두 프로필**(§10.7~10.9). 상세·명령: [docs/RESULT.md](docs/RESULT.md).

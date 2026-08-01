@@ -63,7 +63,7 @@ def _fmt_agg(agg: dict) -> str:
     입력: agg — n·recall·precision·mrr·keyword_recall·judge_correct·latency_s 집계
     출력: "recall=0.8  mrr=0.7" 형태의 문자열
     """
-    keys = ("n", "recall", "precision", "mrr", "keyword_recall", "judge_correct",
+    keys = ("n", "recall", "precision", "mrr", "ndcg", "keyword_recall", "judge_correct",
             "faithful", "latency_s")
     return "  ".join(f"{k}={agg.get(k)}" for k in keys if agg.get(k) is not None)
 

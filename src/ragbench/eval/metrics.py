@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
 from typing import Sequence
@@ -38,14 +39,15 @@ def retrieval_metrics(
       - recall: len(found) / len(relevant) — 정답 근거 중 top-k 안에 든 비율
       - precision: len(found) / len(ranked) — top-k 중 정답 근거인 비율
       - mrr: 정답 근거가 처음 나온 순위의 역수(1/rank), 없으면 0.0
+      - ndcg: 순위 가중(log2 감쇠) 랭킹 품질. DCG/IDCG(이진 관련성). 정답을 위에 올릴수록 ↑
 
     입력: retrieved_sources — 검색된 출처(순위순) / relevant_sources — 정답 근거 파일명
           k — 상위 몇 개까지 볼지
-    출력: {"hit","recall","precision","mrr"} — relevant 가 비면 값이 전부 None
+    출력: {"hit","recall","precision","mrr","ndcg"} — relevant 가 비면 값이 전부 None
     """
     relevant = set(relevant_sources)
     if not relevant:
-        return {"hit": None, "recall": None, "precision": None, "mrr": None}
+        return {"hit": None, "recall": None, "precision": None, "mrr": None, "ndcg": None}
 
     ranked = dedupe_preserve(retrieved_sources)[:k]
     found = set(ranked) & relevant
@@ -56,11 +58,17 @@ def retrieval_metrics(
             mrr = 1.0 / rank
             break
 
+    # nDCG@k — 이진 관련성. DCG 는 순위 i(1-based)마다 rel_i/log2(i+1), IDCG 는 이상 배치.
+    dcg = sum(1.0 / math.log2(i + 1) for i, s in enumerate(ranked, start=1) if s in relevant)
+    idcg = sum(1.0 / math.log2(i + 1) for i in range(1, min(k, len(relevant)) + 1))
+    ndcg = dcg / idcg if idcg else 0.0
+
     return {
         "hit": 1.0 if found else 0.0,
         "recall": len(found) / len(relevant),
         "precision": len(found) / len(ranked) if ranked else 0.0,
         "mrr": mrr,
+        "ndcg": ndcg,
     }
 
 

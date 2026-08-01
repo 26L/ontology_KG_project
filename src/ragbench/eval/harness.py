@@ -21,7 +21,7 @@ from .metrics import (
 )
 
 _AGG_KEYS = (
-    "hit", "recall", "precision", "mrr", "keyword_recall", "judge_correct",
+    "hit", "recall", "precision", "mrr", "ndcg", "keyword_recall", "judge_correct",
     "faithful", "em", "f1", "latency_s",
 )
 
