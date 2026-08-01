@@ -368,6 +368,56 @@ Pass A 망라적 엔티티 추출(타입 풀을 gold 와 **같은** DocRED 6클�
 - **함의**: `noexh` 가 사실상 **onto 의 상위 호환**이다 — 엣지·라벨은 동급이고 spurious 는 더 낮으며
   LLM 출력도 짧다. 이 계열을 쓴다면 **망라 지시를 빼는 쪽**이 낫다.
 - 결과: `results/local_eval/docred_extraction_onto_noexh.txt`
+
+### (10) 형식 온톨로지(OWL + subsumption 추론) — 작동하지만 값어치는 미미 (2026-08-02)
+> **게이트를 넘어선 실행이다.** §(4) 게이트가 실패했으므로 원래는 Phase 2 로 가지 않는 것이 맞다.
+> 사용자 판단으로 진행했고, 결과는 **게이트의 판단을 뒷받침**했다.
+> [scripts/build_docred_owl.py](../scripts/build_docred_owl.py) → `config/docred_ontology.ttl` · `docred_subprop.json`
+
+**무엇을 만들었나 — 추측 없는 유일한 경로**
+- DocRED gold 에는 **클래스 is-a 계층이 없다**(6클래스 평면). 손으로 지으면 §7 위반이고 채점할
+  gold 도 없다 → **클래스 계층은 만들지 않았다**(형식 온톨로지의 절반은 여전히 비어 있다).
+- 대신 **관계 계층은 Wikidata `P1647(subproperty of)`** 에서 가져왔다 — 추측이 아니고, gold 가
+  P-ID 라서 **추론의 값어치를 직접 채점**할 수 있다. BFS(depth 4) + owlrl RDFS 폐포.
+- 산출: `owl:Class` 6 · `owl:ObjectProperty` 96(+`rdfs:domain`/`range`) · `rdfs:subPropertyOf`.
+  **63/96 이 상위 속성 보유**, 우리 96종 안에서만 **82쌍**의 subsumption 성립
+  (`P131 located in admin territorial entity ⊑ P276 location`, `P112 founder ⊑ P170 creator`).
+  단 Wikidata 자체 잡음도 섞인다(`P1056 ⊑ P156` 등).
+
+**(a) 채점에 추론 적용 — 이건 시스템 개선이 아니라 채점 완화다**
+
+| 팔 | 엄격 라벨 | +subsumption(예측이 하위) | Δ |
+| --- | --- | --- | --- |
+| e2b | 0.003 | 0.004 | +0.001 |
+| 2pass | 0.062 | 0.069 | +0.006 |
+| noexh | 0.121 | **0.135** | +0.014 |
+| onto | 0.120 | 0.135 | +0.015 |
+| onto+교정 | 0.129 | **0.145** | +0.016 |
+
+- 읽는 법: "우리 예측이 gold 보다 **더 구체적**이었던 ~110건을 엄격 매칭이 오답 처리했다"는 뜻이다.
+  **시스템이 좋아진 게 아니라 자(尺)가 계층을 인정한 것.** 온톨로지 팔에서 +12% 상대 개선.
+
+**(b) 파이프라인에 추론 적용 — 적합성 검증을 subsumption 으로 (진짜 검증)**
+> 예측 관계가 타입쌍에 직접 허용돼 있지 않아도 **상위 속성이 허용돼 있으면 적합**으로 본다.
+> 같은 추출 캐시, **적합성 규칙만 변수**(LLM 호출 0).
+
+| 지표 | noexh(엄격 적합성) | **owl(추론 적합성)** | McNemar |
+| --- | --- | --- | --- |
+| 무방향 엣지 수 | 2,720 | 2,842 (+122) | — |
+| 엣지 recall(무라벨) | 0.257 | **0.262** | p=3.6e-12 * (`noexh만 0`) |
+| 엣지 recall(+방향+라벨, 엄격) | 0.121 | 0.121 | 동일 |
+| 라벨+subsumption 채점 | 0.135 | **0.137** | p=6.1e-05 * (`noexh만 0`) |
+| spurious(상한) | 0.566 | **0.578** | 정밀도 악화 |
+| 타입 적합성 위반율 | 0.001 | 0.047 | 제약을 완화했으니 당연 |
+
+- **★ 추론은 엄격한 상위집합이다**(`noexh만 0건`) — 잃는 것 없이 39개 엣지·15개 라벨을 구제한다.
+  통계적으로 유의(p<1e-4)하지만 **절대값은 +0.005 / +0.002 로 미미**하고 **spurious 는 +0.012 악화**한다.
+- **결론 — 형식 온톨로지 추론은 작동한다. 다만 값어치가 실무적으로 무시할 수준이다.**
+  게이트 실패 판정(§(4))이 옳았음을 Phase 2 의 일부를 실제로 지어서 확인했다.
+  Neo4j·SHACL·엔티티 IRI 해소 같은 **나머지 무거운 인프라로 갈 근거는 여전히 없다.**
+- **여전히 검증 안 된 것**: 선행 5(**온톨로지 인지 검색**). 여기서 쓴 추론은 추출·채점에만 적용됐다.
+  온톨로지가 검색에 쓰이면 다를 수 있으나, 이번 결과는 그 기대치를 낮춘다.
+- 결과: `results/local_eval/docred_extraction_onto_owl.txt` · [config/docred_onto_owl.yaml](../config/docred_onto_owl.yaml)
 - 결과: `results/local_eval/docred_{extraction,edge_gap}_2pass.txt` · [config/docred_2pass.yaml](../config/docred_2pass.yaml)
 
 - **→ 계획대로 Stage 2(형식 온톨로지·OWL/추론)는 진행하지 않는다.** 게이트는 "이득이 확인될 때만 승격"을 위해 있었고, 주기준이 실패했다.

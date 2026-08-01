@@ -54,6 +54,7 @@ class Config:
     extract_workers: int = 1       # 그래프 추출 동시성. onto 는 문서당 2회 호출이라 상향 여지
     tbox_repair: bool = False      # 위반 트리플을 역방향이 적합하면 뒤집어 살릴지(애블레이션)
     extract_exhaustive: bool = True  # graphrag_onto 의 '망라 추출' 지시 사용 여부(요인 분리 애블레이션)
+    subsum_path: str | None = None   # subsumption 닫힘 JSON(build_docred_owl.py) — 적합성 검증에 추론 적용
 
     @classmethod
     def load(cls, path: str | None = None) -> "Config":

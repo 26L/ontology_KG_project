@@ -1,0 +1,1356 @@
+@prefix dr: <http://ragbench.local/docred#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+wd:P1001 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "applies to jurisdiction" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P13044,
+        wd:P2541,
+        wd:P276,
+        wd:P7153 .
+
+wd:P102 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "member of political party" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1416,
+        wd:P1889,
+        wd:P361,
+        wd:P463 .
+
+wd:P1056 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "product or material produced" ;
+    rdfs:domain dr:ORG ;
+    rdfs:range dr:Union_MISC_ORG ;
+    rdfs:subPropertyOf wd:P1536,
+        wd:P1542,
+        wd:P156 .
+
+wd:P108 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "employer" ;
+    rdfs:domain dr:PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P1416 .
+
+wd:P112 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "founder" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P170 .
+
+wd:P118 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "league or competition" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P1344,
+        wd:P1382,
+        wd:P1889,
+        wd:P361,
+        wd:P793 .
+
+wd:P1198 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "P1198" ;
+    rdfs:domain dr:LOC ;
+    rdfs:range dr:Union_NUM_TIME .
+
+wd:P123 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "publisher" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER .
+
+wd:P1336 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "territory claimed by" ;
+    rdfs:domain dr:Union_LOC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG .
+
+wd:P136 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "genre" ;
+    rdfs:domain dr:Union_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_MISC_ORG_TIME .
+
+wd:P1365 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "replaces" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P155 .
+
+wd:P1366 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "replaced by" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P156 .
+
+wd:P137 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "operator" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P1535 .
+
+wd:P1376 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "capital of" ;
+    rdfs:domain dr:Union_LOC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P131,
+        wd:P1382,
+        wd:P1889,
+        wd:P276,
+        wd:P361 .
+
+wd:P140 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "religion or worldview" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG .
+
+wd:P1412 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "languages spoken, written or signed" ;
+    rdfs:domain dr:Union_LOC_MISC_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG .
+
+wd:P1441 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "present in work" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_PER_TIME .
+
+wd:P150 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "contains the administrative territorial entity" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P527 .
+
+wd:P159 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "headquarters location" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P276,
+        wd:P7153 .
+
+wd:P161 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "cast member" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_MISC_PER ;
+    rdfs:subPropertyOf wd:P175,
+        wd:P3342,
+        wd:P710,
+        wd:P767 .
+
+wd:P162 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "producer" ;
+    rdfs:domain dr:Union_MISC_ORG_PER ;
+    rdfs:range dr:Union_MISC_ORG_PER .
+
+wd:P166 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "award received" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_MISC_ORG .
+
+wd:P171 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "parent taxon" ;
+    rdfs:domain dr:Union_LOC_MISC ;
+    rdfs:range dr:Union_LOC_MISC ;
+    rdfs:subPropertyOf wd:P279 .
+
+wd:P172 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "ethnic group" ;
+    rdfs:domain dr:Union_LOC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG .
+
+wd:P176 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "manufacturer" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_ORG .
+
+wd:P178 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "developer" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P170 .
+
+wd:P179 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "part of the series" ;
+    rdfs:domain dr:Union_LOC_MISC_NUM_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1889,
+        wd:P361 .
+
+wd:P19 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "place of birth" ;
+    rdfs:domain dr:Union_LOC_MISC_PER ;
+    rdfs:range dr:Union_LOC_ORG ;
+    rdfs:subPropertyOf wd:P276 .
+
+wd:P190 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "P190" ;
+    rdfs:domain dr:LOC ;
+    rdfs:range dr:LOC .
+
+wd:P194 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "legislative body" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG ;
+    rdfs:range dr:Union_LOC_MISC_ORG .
+
+wd:P20 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "place of death" ;
+    rdfs:domain dr:Union_LOC_MISC_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P276 .
+
+wd:P205 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "basin country" ;
+    rdfs:domain dr:LOC ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER .
+
+wd:P206 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "located in or next to body of water" ;
+    rdfs:domain dr:Union_LOC_MISC_NUM_ORG ;
+    rdfs:range dr:Union_LOC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1889,
+        wd:P276,
+        wd:P361,
+        wd:P706 .
+
+wd:P22 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "father" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1038,
+        wd:P3342,
+        wd:P8810 .
+
+wd:P241 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "military branch" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1889,
+        wd:P361 .
+
+wd:P25 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "mother" ;
+    rdfs:domain dr:Union_MISC_PER ;
+    rdfs:range dr:Union_MISC_PER ;
+    rdfs:subPropertyOf wd:P1038,
+        wd:P3342,
+        wd:P8810 .
+
+wd:P26 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "spouse" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1038,
+        wd:P3342 .
+
+wd:P264 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "record label" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER .
+
+wd:P27 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "country of citizenship" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P131,
+        wd:P1382,
+        wd:P17,
+        wd:P1889,
+        wd:P276,
+        wd:P361 .
+
+wd:P272 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "production company" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_MISC_ORG_PER .
+
+wd:P30 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "continent" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_ORG ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1889,
+        wd:P276,
+        wd:P361,
+        wd:P706 .
+
+wd:P31 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "instance of" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG .
+
+wd:P3373 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "sibling" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1038,
+        wd:P3342 .
+
+wd:P35 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "head of state" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1037,
+        wd:P3342,
+        wd:P488 .
+
+wd:P355 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "child organization or unit" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1830,
+        wd:P527 .
+
+wd:P36 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG ;
+    rdfs:range dr:Union_LOC_ORG_PER .
+
+wd:P364 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "original language of film or TV show" ;
+    rdfs:domain dr:Union_LOC_MISC_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P407 .
+
+wd:P37 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "official language" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P2936 .
+
+wd:P39 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "position held" ;
+    rdfs:domain dr:PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER .
+
+wd:P40 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "child" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1038,
+        wd:P3342 .
+
+wd:P400 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "platform" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_MISC_NUM_ORG .
+
+wd:P403 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "mouth of the watercourse" ;
+    rdfs:domain dr:Union_LOC_ORG ;
+    rdfs:range dr:LOC .
+
+wd:P449 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "original broadcaster" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P3301 .
+
+wd:P495 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "country of origin" ;
+    rdfs:domain dr:Union_MISC_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG ;
+    rdfs:subPropertyOf wd:P131,
+        wd:P1382,
+        wd:P17,
+        wd:P1889,
+        wd:P276,
+        wd:P361,
+        wd:P7153 .
+
+wd:P54 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "member of sports team" ;
+    rdfs:domain dr:Union_NUM_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1416,
+        wd:P1889,
+        wd:P361,
+        wd:P463 .
+
+wd:P551 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "residence" ;
+    rdfs:domain dr:Union_ORG_PER ;
+    rdfs:range dr:Union_LOC_ORG ;
+    rdfs:subPropertyOf wd:P276 .
+
+wd:P569 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "date of birth" ;
+    rdfs:domain dr:Union_LOC_MISC_NUM_ORG_PER ;
+    rdfs:range dr:TIME ;
+    rdfs:subPropertyOf wd:P571,
+        wd:P580,
+        wd:P585 .
+
+wd:P57 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "director" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:PER ;
+    rdfs:subPropertyOf wd:P170,
+        wd:P3342,
+        wd:P710,
+        wd:P767 .
+
+wd:P570 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "date of death" ;
+    rdfs:domain dr:Union_LOC_MISC_NUM_ORG_PER ;
+    rdfs:range dr:Union_LOC_TIME ;
+    rdfs:subPropertyOf wd:P576,
+        wd:P582,
+        wd:P585 .
+
+wd:P577 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "publication date" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:TIME ;
+    rdfs:subPropertyOf wd:P580,
+        wd:P585 .
+
+wd:P58 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "screenwriter" ;
+    rdfs:domain dr:Union_LOC_MISC_PER ;
+    rdfs:range dr:PER ;
+    rdfs:subPropertyOf wd:P170,
+        wd:P3092,
+        wd:P3342,
+        wd:P50 .
+
+wd:P6 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "head of government" ;
+    rdfs:domain dr:Union_LOC_ORG ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1037,
+        wd:P3342,
+        wd:P488 .
+
+wd:P607 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "participated in conflict" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_TIME ;
+    rdfs:subPropertyOf wd:P1344,
+        wd:P1382,
+        wd:P1889,
+        wd:P361,
+        wd:P793 .
+
+wd:P674 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "characters" ;
+    rdfs:domain dr:Union_LOC_MISC_PER_TIME ;
+    rdfs:range dr:Union_MISC_ORG_PER .
+
+wd:P676 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "lyricist" ;
+    rdfs:domain dr:MISC ;
+    rdfs:range dr:Union_ORG_PER ;
+    rdfs:subPropertyOf wd:P170,
+        wd:P50 .
+
+wd:P69 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "educated at" ;
+    rdfs:domain dr:PER ;
+    rdfs:range dr:Union_LOC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1416 .
+
+wd:P737 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "P737" ;
+    rdfs:domain dr:Union_MISC_ORG_PER ;
+    rdfs:range dr:Union_MISC_ORG_PER .
+
+wd:P740 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "location of formation" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_ORG_TIME ;
+    rdfs:subPropertyOf wd:P1071,
+        wd:P276,
+        wd:P7153 .
+
+wd:P749 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "parent organization or unit" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P127,
+        wd:P1382,
+        wd:P1889,
+        wd:P361 .
+
+wd:P800 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "notable work" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_NUM_ORG_PER_TIME .
+
+wd:P807 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "P807" ;
+    rdfs:domain dr:Union_LOC_ORG ;
+    rdfs:range dr:Union_LOC_ORG .
+
+wd:P840 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "P840" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_ORG ;
+    rdfs:subPropertyOf wd:P180,
+        wd:P276,
+        wd:P527,
+        wd:P7153 .
+
+wd:P86 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "composer" ;
+    rdfs:domain dr:Union_MISC_NUM_PER ;
+    rdfs:range dr:PER ;
+    rdfs:subPropertyOf wd:P170 .
+
+wd:P937 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "work location" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_ORG_PER ;
+    rdfs:subPropertyOf wd:P276,
+        wd:P7153 .
+
+dr:Union_LOC_ORG_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:LOC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:TIME ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:ORG ;
+                            rdf:rest () ] ] ] .
+
+dr:Union_MISC_NUM_ORG a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:NUM ;
+                            rdf:rest () ] ] ] .
+
+dr:Union_MISC_NUM_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:PER ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:NUM ;
+                            rdf:rest () ] ] ] .
+
+dr:Union_MISC_ORG_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:TIME ;
+                            rdf:rest () ] ] ] .
+
+dr:Union_NUM_ORG_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:PER ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:NUM ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:ORG ;
+                            rdf:rest () ] ] ] .
+
+dr:Union_NUM_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:NUM ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:TIME ;
+                    rdf:rest () ] ] .
+
+rdf:first a rdf:Property ;
+    rdfs:subPropertyOf rdf:first .
+
+rdf:rest a rdf:Property ;
+    rdfs:subPropertyOf rdf:rest .
+
+rdf:type a rdf:Property ;
+    rdfs:subPropertyOf rdf:type .
+
+rdfs:domain a rdf:Property ;
+    rdfs:subPropertyOf rdfs:domain .
+
+rdfs:label a rdf:Property ;
+    rdfs:subPropertyOf rdfs:label .
+
+rdfs:range a rdf:Property ;
+    rdfs:subPropertyOf rdfs:range .
+
+rdfs:subPropertyOf a rdf:Property ;
+    rdfs:subPropertyOf rdfs:subPropertyOf .
+
+owl:unionOf a rdf:Property ;
+    rdfs:subPropertyOf owl:unionOf .
+
+wd:P1071 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P276,
+        wd:P7153 .
+
+wd:P127 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "owned by" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER .
+
+wd:P13044 a rdfs:Resource,
+        owl:ObjectProperty .
+
+wd:P1535 a rdfs:Resource,
+        owl:ObjectProperty .
+
+wd:P1536 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P1542,
+        wd:P156 .
+
+wd:P155 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "follows" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_MISC_ORG_TIME .
+
+wd:P175 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "performer" ;
+    rdfs:domain dr:Union_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P3342,
+        wd:P710,
+        wd:P767 .
+
+wd:P180 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P527 .
+
+wd:P1830 a rdfs:Resource,
+        owl:ObjectProperty .
+
+wd:P2541 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P276 .
+
+wd:P279 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "subclass of" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_NUM_ORG .
+
+wd:P2936 a rdfs:Resource,
+        owl:ObjectProperty .
+
+wd:P3092 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P3342 .
+
+wd:P3301 a rdfs:Resource,
+        owl:ObjectProperty .
+
+wd:P407 a rdfs:Resource,
+        owl:ObjectProperty .
+
+wd:P571 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "inception" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_TIME ;
+    rdfs:subPropertyOf wd:P580,
+        wd:P585 .
+
+wd:P576 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "dissolved, abolished or demolished date" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:TIME ;
+    rdfs:subPropertyOf wd:P582,
+        wd:P585 .
+
+"LOC" a rdfs:Resource .
+
+"MISC" a rdfs:Resource .
+
+"NUM" a rdfs:Resource .
+
+"ORG" a rdfs:Resource .
+
+"P1198" a rdfs:Resource .
+
+"P190" a rdfs:Resource .
+
+"P737" a rdfs:Resource .
+
+"P807" a rdfs:Resource .
+
+"P840" a rdfs:Resource .
+
+"PER" a rdfs:Resource .
+
+"TIME" a rdfs:Resource .
+
+"applies to jurisdiction" a rdfs:Resource .
+
+"author" a rdfs:Resource .
+
+"award received" a rdfs:Resource .
+
+"basin country" a rdfs:Resource .
+
+"capital" a rdfs:Resource .
+
+"capital of" a rdfs:Resource .
+
+"cast member" a rdfs:Resource .
+
+"chairperson" a rdfs:Resource .
+
+"characters" a rdfs:Resource .
+
+"child" a rdfs:Resource .
+
+"child organization or unit" a rdfs:Resource .
+
+"composer" a rdfs:Resource .
+
+"contains the administrative territorial entity" a rdfs:Resource .
+
+"continent" a rdfs:Resource .
+
+"country" a rdfs:Resource .
+
+"country of citizenship" a rdfs:Resource .
+
+"country of origin" a rdfs:Resource .
+
+"creator" a rdfs:Resource .
+
+"date of birth" a rdfs:Resource .
+
+"date of death" a rdfs:Resource .
+
+"developer" a rdfs:Resource .
+
+"director" a rdfs:Resource .
+
+"dissolved, abolished or demolished date" a rdfs:Resource .
+
+"educated at" a rdfs:Resource .
+
+"employer" a rdfs:Resource .
+
+"end time" a rdfs:Resource .
+
+"ethnic group" a rdfs:Resource .
+
+"father" a rdfs:Resource .
+
+"followed by" a rdfs:Resource .
+
+"follows" a rdfs:Resource .
+
+"founder" a rdfs:Resource .
+
+"genre" a rdfs:Resource .
+
+"has part(s)" a rdfs:Resource .
+
+"head of government" a rdfs:Resource .
+
+"head of state" a rdfs:Resource .
+
+"headquarters location" a rdfs:Resource .
+
+"inception" a rdfs:Resource .
+
+"instance of" a rdfs:Resource .
+
+"languages spoken, written or signed" a rdfs:Resource .
+
+"league or competition" a rdfs:Resource .
+
+"legislative body" a rdfs:Resource .
+
+"located in or next to body of water" a rdfs:Resource .
+
+"located in the administrative territorial entity" a rdfs:Resource .
+
+"located in/on physical feature" a rdfs:Resource .
+
+"location" a rdfs:Resource .
+
+"location of formation" a rdfs:Resource .
+
+"lyricist" a rdfs:Resource .
+
+"manufacturer" a rdfs:Resource .
+
+"member of" a rdfs:Resource .
+
+"member of political party" a rdfs:Resource .
+
+"member of sports team" a rdfs:Resource .
+
+"military branch" a rdfs:Resource .
+
+"mother" a rdfs:Resource .
+
+"mouth of the watercourse" a rdfs:Resource .
+
+"notable work" a rdfs:Resource .
+
+"official language" a rdfs:Resource .
+
+"operator" a rdfs:Resource .
+
+"original broadcaster" a rdfs:Resource .
+
+"original language of film or TV show" a rdfs:Resource .
+
+"owned by" a rdfs:Resource .
+
+"parent organization or unit" a rdfs:Resource .
+
+"parent taxon" a rdfs:Resource .
+
+"part of" a rdfs:Resource .
+
+"part of the series" a rdfs:Resource .
+
+"participant" a rdfs:Resource .
+
+"participant in" a rdfs:Resource .
+
+"participated in conflict" a rdfs:Resource .
+
+"performer" a rdfs:Resource .
+
+"place of birth" a rdfs:Resource .
+
+"place of death" a rdfs:Resource .
+
+"platform" a rdfs:Resource .
+
+"point in time" a rdfs:Resource .
+
+"position held" a rdfs:Resource .
+
+"present in work" a rdfs:Resource .
+
+"producer" a rdfs:Resource .
+
+"product or material produced" a rdfs:Resource .
+
+"production company" a rdfs:Resource .
+
+"publication date" a rdfs:Resource .
+
+"publisher" a rdfs:Resource .
+
+"record label" a rdfs:Resource .
+
+"religion or worldview" a rdfs:Resource .
+
+"replaced by" a rdfs:Resource .
+
+"replaces" a rdfs:Resource .
+
+"residence" a rdfs:Resource .
+
+"screenwriter" a rdfs:Resource .
+
+"sibling" a rdfs:Resource .
+
+"spouse" a rdfs:Resource .
+
+"start time" a rdfs:Resource .
+
+"subclass of" a rdfs:Resource .
+
+"territory claimed by" a rdfs:Resource .
+
+"work location" a rdfs:Resource .
+
+dr:Union_LOC_MISC_NUM_ORG_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:LOC ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:ORG ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:TIME ;
+                                    rdf:rest [ a rdfs:Resource ;
+                                            rdf:first dr:NUM ;
+                                            rdf:rest () ] ] ] ] ] .
+
+dr:Union_LOC_MISC_PER_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:PER ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:LOC ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:TIME ;
+                                    rdf:rest () ] ] ] ] .
+
+dr:Union_LOC_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:TIME ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:LOC ;
+                    rdf:rest () ] ] .
+
+dr:Union_MISC_ORG a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest () ] ] .
+
+dr:Union_MISC_ORG_PER_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:PER ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:ORG ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:TIME ;
+                                    rdf:rest () ] ] ] ] .
+
+wd:P1344 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "participant in" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_NUM_ORG_TIME ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1889,
+        wd:P361,
+        wd:P793 .
+
+wd:P1542 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P156 .
+
+wd:P17 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain dr:Union_LOC_MISC_NUM_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P131,
+        wd:P1382,
+        wd:P1889,
+        wd:P276,
+        wd:P361 .
+
+wd:P463 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "member of" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1416,
+        wd:P1889,
+        wd:P361 .
+
+wd:P488 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "chairperson" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG ;
+    rdfs:range dr:PER ;
+    rdfs:subPropertyOf wd:P1037,
+        wd:P3342 .
+
+wd:P50 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "author" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P170 .
+
+wd:P582 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "end time" ;
+    rdfs:domain dr:Union_MISC_ORG_TIME ;
+    rdfs:range dr:TIME ;
+    rdfs:subPropertyOf wd:P585 .
+
+wd:P706 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "located in/on physical feature" ;
+    rdfs:domain dr:Union_LOC_MISC_NUM_ORG ;
+    rdfs:range dr:Union_LOC_MISC ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1889,
+        wd:P276,
+        wd:P361 .
+
+wd:P8810 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P1038,
+        wd:P3342 .
+
+dr:Union_LOC_MISC a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:LOC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:MISC ;
+                    rdf:rest () ] ] .
+
+dr:Union_LOC_MISC_NUM_ORG a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:LOC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:MISC ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:NUM ;
+                                    rdf:rest () ] ] ] ] .
+
+dr:Union_LOC_MISC_NUM_ORG_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:PER ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:LOC ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:MISC ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:ORG ;
+                                    rdf:rest [ a rdfs:Resource ;
+                                            rdf:first dr:NUM ;
+                                            rdf:rest () ] ] ] ] ] .
+
+dr:Union_LOC_MISC_NUM_ORG_PER_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:LOC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:MISC ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:PER ;
+                                    rdf:rest [ a rdfs:Resource ;
+                                            rdf:first dr:TIME ;
+                                            rdf:rest [ a rdfs:Resource ;
+                                                    rdf:first dr:NUM ;
+                                                    rdf:rest () ] ] ] ] ] ] .
+
+dr:Union_MISC_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:PER ;
+                    rdf:rest () ] ] .
+
+dr:Union_ORG_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:PER ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest () ] ] .
+
+wd:P1037 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P3342 .
+
+wd:P580 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "start time" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:range dr:TIME ;
+    rdfs:subPropertyOf wd:P585 .
+
+wd:P767 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P3342,
+        wd:P710 .
+
+wd:P793 a rdfs:Resource,
+        owl:ObjectProperty .
+
+dr:Union_LOC_MISC_ORG_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:MISC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:LOC ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:TIME ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:ORG ;
+                                    rdf:rest () ] ] ] ] .
+
+wd:P131 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "located in the administrative territorial entity" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1889,
+        wd:P276,
+        wd:P361 .
+
+wd:P156 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "followed by" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_TIME ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER_TIME .
+
+wd:P527 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has part(s)" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_MISC_NUM_ORG_PER_TIME .
+
+wd:P710 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "participant" ;
+    rdfs:domain dr:Union_LOC_MISC_NUM_ORG_TIME ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:subPropertyOf wd:P3342 .
+
+wd:P1416 a rdfs:Resource,
+        owl:ObjectProperty .
+
+dr:Union_LOC_MISC_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:PER ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:MISC ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:LOC ;
+                            rdf:rest () ] ] ] .
+
+wd:P1038 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P3342 .
+
+dr:Union_MISC_ORG_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:ORG ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:PER ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:MISC ;
+                            rdf:rest () ] ] ] .
+
+wd:P170 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "creator" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_ORG_PER .
+
+wd:P585 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "point in time" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER ;
+    rdfs:range dr:TIME .
+
+wd:P7153 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P276 .
+
+dr:NUM a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "NUM" .
+
+dr:Union_LOC_ORG_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:ORG ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:LOC ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:PER ;
+                            rdf:rest () ] ] ] .
+
+dr:Union_LOC_ORG a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:LOC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest () ] ] .
+
+dr:Union_LOC_MISC_ORG_PER_TIME a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:ORG ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:MISC ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:LOC ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:PER ;
+                                    rdf:rest [ a rdfs:Resource ;
+                                            rdf:first dr:TIME ;
+                                            rdf:rest () ] ] ] ] ] .
+
+dr:TIME a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "TIME" .
+
+wd:P361 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "part of" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:range dr:Union_LOC_MISC_ORG_PER_TIME ;
+    rdfs:subPropertyOf wd:P1382,
+        wd:P1889 .
+
+wd:P1382 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf wd:P1889 .
+
+wd:P3342 a rdfs:Resource,
+        owl:ObjectProperty .
+
+dr:MISC a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "MISC" .
+
+dr:ORG a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "ORG" .
+
+wd:P1889 a rdfs:Resource,
+        owl:ObjectProperty .
+
+wd:P276 a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain dr:Union_LOC_MISC_ORG ;
+    rdfs:range dr:Union_LOC_MISC_ORG .
+
+dr:LOC a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "LOC" .
+
+dr:PER a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "PER" .
+
+() a rdfs:Resource .
+
+dr:Union_LOC_MISC_ORG a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:LOC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:MISC ;
+                            rdf:rest () ] ] ] .
+
+owl:Class a rdfs:Resource .
+
+dr:Union_LOC_MISC_ORG_PER a rdfs:Resource,
+        owl:Class ;
+    owl:unionOf [ a rdfs:Resource ;
+            rdf:first dr:LOC ;
+            rdf:rest [ a rdfs:Resource ;
+                    rdf:first dr:ORG ;
+                    rdf:rest [ a rdfs:Resource ;
+                            rdf:first dr:MISC ;
+                            rdf:rest [ a rdfs:Resource ;
+                                    rdf:first dr:PER ;
+                                    rdf:rest () ] ] ] ] .
+
+owl:ObjectProperty a rdfs:Resource .
+

@@ -170,17 +170,22 @@ class TBox:
     쓰임 둘: ① Pass B 프롬프트의 후보 관계 가지치기 ② 후처리 적합성 검증(위반 트리플 폐기).
     """
 
-    def __init__(self, path: str) -> None:
+    def __init__(self, path: str, subsum_path: str | None = None) -> None:
         """T-Box JSON 을 읽어 조회 인덱스를 만든다.
 
-        입력: path — docred_tbox.json 경로
-        출력: 없음(self.allowed/label/name2pid 구성)
+        입력: path — docred_tbox.json / subsum_path — subsumption 닫힘 JSON(선택)
+        출력: 없음(self.allowed/label/name2pid/subsum 구성)
         """
         data = json.load(open(path, encoding="utf-8"))
         self.allowed: dict[str, list[str]] = data["allowed_by_pair"]
         self.label: dict[str, str] = {r: v["label"] for r, v in data["relations"].items()}
         # LLM 이 P-ID 대신 라벨명을 뱉는 경우를 되돌리기 위한 역인덱스
         self.name2pid = {v.lower(): r for r, v in self.label.items()}
+        # 형식 온톨로지(Wikidata rdfs:subPropertyOf 폐포) — 적합성 검증에 추론을 쓴다
+        self.subsum: dict[str, set[str]] = {}
+        if subsum_path and os.path.exists(subsum_path):
+            self.subsum = {k: set(v) for k, v in
+                           json.load(open(subsum_path, encoding="utf-8")).items()}
 
     def candidates(self, types: set[str]) -> list[str]:
         """문서에 실재하는 타입들이 만들 수 있는 관계 후보(빈도순 합집합).
@@ -197,8 +202,17 @@ class TBox:
         return out
 
     def conforms(self, ht: str, pid: str, tt: str) -> bool:
-        """트리플이 도메인/레인지를 지키는지 — 적합성 검증(온톨로지 선행 2)."""
-        return pid in self.allowed.get(f"{ht}|{tt}", ())
+        """트리플이 도메인/레인지를 지키는지 — 적합성 검증(온톨로지 선행 2).
+
+        subsumption 닫힘이 있으면 **추론을 적용**한다: 예측 관계가 그 타입쌍에 직접
+        허용돼 있지 않아도 **상위 속성이 허용돼 있으면 적합**으로 본다(P131 ⊑ P276 이고
+        P276 이 LOC|LOC 에 허용되면 P131 도 허용). 이게 형식 온톨로지가 파이프라인에서
+        실제로 하는 일이다 — 채점 완화가 아니라 **제약 판정에 추론을 쓰는 것**.
+        """
+        ok = self.allowed.get(f"{ht}|{tt}", ())
+        if pid in ok:
+            return True
+        return bool(self.subsum.get(pid, set()) & set(ok))
 
     def to_pid(self, label: str) -> str | None:
         """추출된 관계 표기를 P-ID 로 정규화한다(P-ID 그대로거나 라벨명이거나).
@@ -233,6 +247,7 @@ def _build_onto_extractor_cls():
 
         llm: LLM
         tbox_path: str
+        subsum_path: str = ""   # subsumption 닫힘 JSON — 주면 적합성 검증에 추론 적용
         num_workers: int = 1
         cache_path: str | None = None
         repair: bool = False     # 위반 트리플을 역방향이 적합하면 뒤집어 살린다(애블레이션)
@@ -253,7 +268,7 @@ def _build_onto_extractor_cls():
             """T-Box 를 한 번만 읽어 캐시한다(pydantic 필드가 아니라 클래스 속성에 보관)."""
             box = getattr(type(self), "_tbox_cache", None)
             if box is None:
-                box = TBox(self.tbox_path)
+                box = TBox(self.tbox_path, getattr(self, "subsum_path", None) or None)
                 type(self)._tbox_cache = box
             return box
 
@@ -441,6 +456,7 @@ class GraphRAGOnto(GraphRAGE2B):
         return _OntoExtractor(
             llm=self._big_llm(),
             tbox_path=tbox_path,
+            subsum_path=getattr(self.cfg, "subsum_path", None) or "",
             num_workers=getattr(self.cfg, "extract_workers", 1),
             cache_path=f"{self.persist_dir}_extract.jsonl",
             repair=bool(getattr(self.cfg, "tbox_repair", False)),

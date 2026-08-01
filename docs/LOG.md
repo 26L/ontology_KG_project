@@ -281,6 +281,25 @@
   [methods/graphrag_onto.py](../src/ragbench/methods/graphrag_onto.py) · `config/docred_{tbox.json,onto.yaml}`.
   확장: `eval_extraction.py`(라벨/방향/적합성/spurious — 기존 무라벨 recall 0.240 불변 확인).
 
+### 2026-08-02 (형식 온톨로지 — 게이트를 넘어 지어보고, 게이트가 옳았음을 확인)
+> 사용자 판단으로 Phase 2 일부를 실제로 구축. 상세 [DESIGN.md](DESIGN.md) §(10) · [ONTOLOGY.md](ONTOLOGY.md).
+
+- **추측 없는 유일한 경로를 골랐다** — DocRED gold 엔 **클래스 is-a 계층이 없어** 지어내면 §7 위반이고
+  채점도 불가하다. 대신 **Wikidata `P1647(subproperty of)`** 로 96개 P-ID 의 **관계 계층**을 가져왔다
+  (63/96 상위 보유, 우리 96종 안 82쌍: `P131 ⊑ P276`, `P112 ⊑ P170`). OWL/Turtle + owlrl RDFS 폐포.
+  **클래스 계층은 여전히 비어 있다** — 형식 온톨로지의 절반은 미완이다.
+- **채점에 추론 적용 → 라벨 recall 0.121→0.135**(+12% 상대). 단 이건 **시스템 개선이 아니라 채점 완화**다
+  ("예측이 gold 보다 더 구체적"인 건을 인정). 자를 바꾼 것이지 그래프가 좋아진 게 아니다.
+- **파이프라인에 추론 적용**(적합성 검증을 subsumption 으로, 같은 캐시·규칙만 변수·LLM 0):
+  **엄격한 상위집합**(`엄격만 0건`)으로 39엣지·15라벨 구제, p=3.6e-12 유의. 그러나 **절대값
+  +0.005 / +0.002 로 미미**하고 **spurious 0.566→0.578 악화**.
+- **★ 결론: 형식 온톨로지 추론은 작동하지만 값어치가 실무적으로 무시할 수준이다.**
+  게이트 실패 판정이 옳았음을 **Phase 2 를 실제로 지어서** 확인했다. Neo4j·SHACL·엔티티 IRI 해소로
+  갈 근거는 여전히 없다. 미검증으로 남은 것은 **선행 5(온톨로지 인지 검색)** 하나다.
+- 신규: [scripts/build_docred_owl.py](../scripts/build_docred_owl.py) ·
+  `config/docred_{ontology.ttl,subprop.json,onto_owl.yaml}` · `eval_extraction.py --owl`.
+  의존성 `rdflib`·`owlrl`(JVM 불필요).
+
 ### 핵심 결과 (누적)
 - **하이브리드 검색이 대체로 최고**, 다중 홉·노이즈가 공통 난점.
 - **GraphRAG는 현재 미결론** — 그래프가 빈약(노드 속성/임베딩/커뮤니티 요약 없음)해 공정 판정 불가(CLAUDE.md §10).

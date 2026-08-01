@@ -114,7 +114,14 @@ def main() -> None:
                     help="P-ID→라벨. 우리 라벨이 P-ID 든 이름이든 맞히게 양쪽 허용")
     ap.add_argument("--tbox", default=None,
                     help="T-Box JSON. 주면 타입 적합성 위반율을 함께 산출")
+    ap.add_argument("--owl", default=None,
+                    help="subsumption 닫힘 JSON(build_docred_owl.py). 주면 추론 적용 라벨 recall 추가")
     args = ap.parse_args()
+
+    # {하위 P-ID: {상위 P-ID…}} — 형식 온톨로지의 값어치를 재는 데 쓴다
+    subsum: dict[str, set[str]] = {}
+    if args.owl and os.path.exists(args.owl):
+        subsum = {k: set(v) for k, v in json.load(open(args.owl, encoding="utf-8")).items()}
 
     our_ents, our_edges, our_dir, our_type = load_our_graph(args.graph)
     gold_ents, gold_rels, gold_pids, gold_types = load_gold(args.gold)
@@ -129,6 +136,7 @@ def main() -> None:
 
     # 엣지: gold 관계쌍의 두 엔티티가 (a) 둘 다 우리 노드에 있고 (b) 우리 엣지로 연결됐나
     reachable = connected = directed_ok = labeled_ok = 0
+    sub_ok = both_ok = 0  # subsumption 적용(예측이 더 구체적 / 양방향)
     for (h, t), pid in zip(gold_rels, gold_pids):
         if not (ent_hit[h] and ent_hit[t]):
             continue
@@ -145,8 +153,21 @@ def main() -> None:
             directed_ok += 1
         # 라벨: P-ID 그대로거나 rel_info 의 라벨명과 일치하면 정답
         want = {norm(pid), norm(rel2name.get(pid, pid))} - {""}
-        if {norm(l) for l in labs} & want:
+        got_n = {norm(l) for l in labs}
+        exact = bool(got_n & want)
+        if exact:
             labeled_ok += 1
+        if subsum:
+            # 예측 P-ID 를 원형으로 복원(라벨명으로 맞힌 경우 포함)
+            name2pid = {norm(v): k for k, v in rel2name.items()}
+            preds = {l.strip().upper() if l.strip().upper() in rel2name else
+                     name2pid.get(norm(l), "") for l in labs} - {""}
+            # ① 예측이 gold 의 하위(더 구체적) → 정답 인정
+            sub = exact or any(pid in subsum.get(p, ()) for p in preds)
+            # ② 반대 방향(예측이 더 일반적)까지 인정 — 과소특정이라 참고용
+            both = sub or any(p in subsum.get(pid, ()) for p in preds)
+            sub_ok += int(sub)
+            both_ok += int(both)
     n_rel = len(gold_rels)
 
     def rate(x: int) -> str:
@@ -160,6 +181,9 @@ def main() -> None:
     print(f"엣지 recall(무라벨·무방향): {rate(connected)}")
     print(f"엣지 recall(+방향)      : {rate(directed_ok)}")
     print(f"엣지 recall(+방향+라벨) : {rate(labeled_ok)}   ← 온톨로지 직격 지표")
+    if subsum:
+        print(f"  +subsumption(예측이 하위): {rate(sub_ok)}   ← 형식 온톨로지(추론) 적용")
+        print(f"  +subsumption(양방향·참고) : {rate(both_ok)}")
     print("-" * 52)
 
     # ── spurious: 양끝이 gold 엔티티인데 gold 에 없는 엣지(판정 가능한 것만) ──
