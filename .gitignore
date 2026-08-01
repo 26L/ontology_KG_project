@@ -14,3 +14,4 @@ judge_labels.yaml
 storage_squad400/
 config/docred_gold.json
 storage_docred/
+.hf_cache/
