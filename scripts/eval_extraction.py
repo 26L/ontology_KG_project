@@ -155,7 +155,7 @@ def main() -> None:
     print(f"우리 그래프: 엔티티 {len(our_ents)} · 무방향 엣지 {len(our_edges)}")
     print(f"gold: 엔티티 {len(gold_ents)} · 관계 {n_rel}")
     print("-" * 52)
-    print(f"엔티티 recall           : {ent_recall:.3f}  ({sum(ent_hit)}/{len(gold_ents)})")
+    print(f"엔티티 recall(전역·과대) : {ent_recall:.3f}  ({sum(ent_hit)}/{len(gold_ents)})")
     print(f"엣지 도달가능(양끝잡음) : {rate(reachable)}")
     print(f"엣지 recall(무라벨·무방향): {rate(connected)}")
     print(f"엣지 recall(+방향)      : {rate(directed_ok)}")
@@ -204,6 +204,10 @@ def main() -> None:
     print("-" * 52)
     print("해석: 무라벨 recall 은 '아무 엣지나 있으면 정답'이라 관대하다. +방향+라벨 이 실질값이며")
     print("      온톨로지(허용 P-ID 제약)가 직접 올려야 하는 지표다. precision 은 gold 비망라라 생략.")
+    print("⚠️ 전역 병합 주의: 이 대조는 **코퍼스 단위 집합**이라 문서 A 의 노드가 문서 B 의 gold 를")
+    print("   맞힌 것으로 센다(gold 별칭 8.9% 가 2개 이상 엔티티에 공유 — 'two'·'american' 등).")
+    print("   엔티티 recall 은 실측 +0.03~0.06 과대계상. **문서 단위 실제값은**")
+    print("   `scripts/diagnose_edge_gap.py` 의 gold 타입별 표를 볼 것. spurious 도 같은 이유로 상한값.")
 
 
 if __name__ == "__main__":
