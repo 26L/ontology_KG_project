@@ -239,7 +239,7 @@ Phase 3  온톨로지 검색 ─ 타입제약 순회·subsumption 매칭 + 연�
 | `scripts/eval_extraction.py` | 추출 그래프 ↔ gold KG 대조(엔티티·엣지 recall) |
 | `scripts/build_docred_bench.py` · `config/docred_gold.json` · `docred_rel_info.json` | DocRED 코퍼스 + gold KG + P-ID 라벨 |
 | `config/docred_graph.yaml` | DocRED 그래프 인덱싱 설정(로컬 e5·Gemini·en) |
-| `graphrag_schema`(SchemaLLMPathExtractor) | 타입 제약 추출의 출발점 — **DocRED 에는 아직 미실행** |
+|  `graphrag_schema`(SchemaLLMPathExtractor) | 타입 제약 추출의 출발점 — **DocRED 에는 아직 미실행** |
 | `docker-compose.yml` (neo4j) | 형식 온톨로지 저장소(APOC+GDS) |
 
 **2026-08-01 추가 자산**

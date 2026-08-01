@@ -27,18 +27,17 @@ import os
 import re
 from typing import Any
 
-from ..onto.tbox import CLASSES, TBox, norm as _ir_norm, normalize_class
-from .graphrag_e2b import (
-    GraphRAGE2B,
-    _EXTRACT_RETRIES,
-    _EXTRACT_TIMEOUT_S,
-    _ExtractCache,
-    _log,
-    _cache_key,
+from ..extract import (
+    EXTRACT_RETRIES as _EXTRACT_RETRIES,
+    EXTRACT_TIMEOUT_S as _EXTRACT_TIMEOUT_S,
+    ExtractCache as _ExtractCache,
+    cache_key as _cache_key,
+    log as _log,
     normalize_name,
-    normalize_rel,
-    normalize_type,
 )
+from ..onto.tbox import CLASSES, TBox, norm as _ir_norm, normalize_class
+# 도메인별 정규화(사내 타입·관계 표면형)만 e2b 에서 — 인프라 의존은 위에서 끊었다
+from .graphrag_e2b import GraphRAGE2B, normalize_rel, normalize_type
 
 PROMPT_ENTITY = (
     "Extract EVERY entity mention from the document below. Be exhaustive: include every "

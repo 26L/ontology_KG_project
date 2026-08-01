@@ -29,8 +29,8 @@ from collections import Counter
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
+from ragbench.extract import cache_key, normalize_name  # noqa: E402
 from ragbench.onto import norm  # noqa: E402  — 정규화는 단일 정의
-from ragbench.methods.graphrag_e2b import _cache_key, normalize_name  # noqa: E402
 
 
 def toks(s: str) -> frozenset:
@@ -100,7 +100,7 @@ def main() -> None:
             missing_docs += 1
             continue
         # 이 문서의 원시 추출 결과(그래프가 아니라 LLM 출력 자체)
-        ents_raw, rels_raw = cache.get(_cache_key(text), ([], []))
+        ents_raw, rels_raw = cache.get(cache_key(text), ([], []))
         n_ext_rel += len(rels_raw)
         n_gold_rel_doc += len(g["relations"])
 
