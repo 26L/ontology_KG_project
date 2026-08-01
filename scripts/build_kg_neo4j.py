@@ -22,19 +22,15 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
-import unicodedata
+import sys
 from collections import defaultdict
 
 from llama_index.core.graph_stores import SimplePropertyGraphStore
 from neo4j import GraphDatabase
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-def key(s: str) -> str:
-    """전역 엔티티 키 — 유니코드 폴딩 + 소문자 + 구두점 제거(`U.S.`=`US`)."""
-    s = unicodedata.normalize("NFKD", str(s))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", re.sub(r"[^0-9a-z ]", " ", s.lower())).strip()
+from ragbench.onto import norm as key  # 전역 엔티티 키 = 표면형 정규화(단일 정의)
 
 
 def main() -> None:

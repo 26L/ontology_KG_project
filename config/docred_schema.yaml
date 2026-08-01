@@ -15,4 +15,5 @@ top_k: 4
 data_dir: data/docred
 storage_dir: storage_docred
 extract_lang: en
-tbox_path: config/docred_tbox.json   # 사내 스키마 대신 DocRED T-Box 사용(지침서 Step 3 이행)
+onto:   # 온톨로지 트랙 전용 설정
+  tbox: config/docred_tbox.json   # 사내 스키마 대신 DocRED T-Box 사용(지침서 Step 3 이행)

@@ -120,7 +120,7 @@ class GraphRAGSchema(GraphRAG):
 
         ents, rels = list(ENTITY_TYPES), list(RELATION_TYPES)
         validation = {e: rels for e in ents}  # 기본: 전조합 허용(도메인/레인지 미강제)
-        tbox_path = getattr(self.cfg, "tbox_path", None)
+        tbox_path = self.cfg.onto.tbox
         if tbox_path and os.path.exists(tbox_path):
             tbox = json.load(open(tbox_path, encoding="utf-8"))
             ents = list(tbox["classes"])

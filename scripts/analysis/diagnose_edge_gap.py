@@ -25,23 +25,12 @@ import json
 import os
 import re
 import sys
-import unicodedata
 from collections import Counter
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
+from ragbench.onto import norm  # noqa: E402  — 정규화는 단일 정의
 from ragbench.methods.graphrag_e2b import _cache_key, normalize_name  # noqa: E402
-
-
-def norm(s: str) -> str:
-    """엔티티 이름 정규화 — eval_extraction.py 와 동일 규칙(수치 비교 정합성).
-
-    유니코드 폴딩 포함: ASCII 만 남기면 `Fernández`→`fern ndez` 로 쪼개져 gold 의 ASCII
-    표기와 못 맞는다(채점기 결함). NFKD 분해 후 결합문자를 떼어 접는다.
-    """
-    s = unicodedata.normalize("NFKD", str(s))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", re.sub(r"[^0-9a-z ]", " ", s.lower())).strip()
 
 
 def toks(s: str) -> frozenset:

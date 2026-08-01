@@ -33,22 +33,14 @@ import argparse
 import json
 import os
 import re
-import unicodedata
+import sys
 
 from llama_index.core.graph_stores import SimplePropertyGraphStore
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-def norm(s: str) -> str:
-    """엔티티 이름 정규화 — 유니코드 폴딩 후 소문자·구두점 제거·공백 축약(표면형 매칭용).
+from ragbench.onto import norm  # 정규화는 단일 정의(ragbench/onto/tbox.py)
 
-    ★ 폴딩이 필요한 이유(2026-08-01 측정): ASCII 만 남기면 `Fernández` 가 `fern ndez` 로
-    쪼개져 gold 의 ASCII 표기 `Fernandez` 와 못 맞는다. **모델 결함이 아니라 채점기 결함**이며,
-    gold 표면형 154개·우리 노드 152개가 이 영향을 받았다. NFKD 분해 후 결합문자를 떼어
-    `á→a`, `ŏ→o`, `²→2` 로 접는다.
-    """
-    s = unicodedata.normalize("NFKD", str(s))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", re.sub(r"[^0-9a-z ]", " ", s.lower())).strip()
 
 
 def load_our_graph(persist: str):

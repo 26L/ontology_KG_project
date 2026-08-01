@@ -29,6 +29,21 @@ class EmbedConfig:
 
 
 @dataclass
+class OntoConfig:
+    """온톨로지 트랙 전용 설정 — 최상위에 흩어져 있던 5개 필드를 한 섹션으로 묶는다.
+
+    tbox: T-Box JSON(클래스·관계·도메인/레인지) / subsum: subsumption 닫힘(형식 온톨로지 추론)
+    rel_info: P-ID→라벨(질문 파싱·라벨 대조) / repair: 위반 트리플을 역방향이 적합하면 뒤집기
+    exhaustive: 엔티티 '망라 추출' 지시 사용 여부(요인 분리 애블레이션 — 실측상 이득 미미)
+    """
+    tbox: str | None = None
+    subsum: str | None = None
+    rel_info: str | None = None
+    repair: bool = False
+    exhaustive: bool = True
+
+
+@dataclass
 class Config:
     """실험 전체 설정 — LLM·임베딩 + 청킹(chunk_size/overlap)·검색(top_k)·경로(data_dir/storage_dir).
 
@@ -50,13 +65,9 @@ class Config:
     hipporag_llm_model: str | None = None     # 내부 LLM 모델. 기본 cfg.llm.model. NIM: meta/llama-3.3-70b-instruct
     hipporag_llm_key_env: str | None = None   # 내부 LLM API키 환경변수명. 기본 GEMINI_API_KEY. NIM: NVIDIA_API_KEY
     hipporag_openie_workers: int = 0           # OpenIE 동시성 상한(0=미적용). RPM 초과 청크 누락 방지용
-    tbox_path: str | None = None   # graphrag_onto 전용 — T-Box(클래스·도메인/레인지) JSON 경로
-    extract_workers: int = 1       # 그래프 추출 동시성. onto 는 문서당 2회 호출이라 상향 여지
-    tbox_repair: bool = False      # 위반 트리플을 역방향이 적합하면 뒤집어 살릴지(애블레이션)
-    extract_exhaustive: bool = True  # graphrag_onto 의 '망라 추출' 지시 사용 여부(요인 분리 애블레이션)
-    subsum_path: str | None = None   # subsumption 닫힘 JSON(build_docred_owl.py) — 적합성 검증에 추론 적용
-    rel_info_path: str | None = None # P-ID→라벨 매핑(온톨로지 인지 검색의 질문 파싱용)
+    extract_workers: int = 1         # 그래프 추출 동시성. 2패스 계열은 문서당 2회 호출이라 상향 여지
     max_triplets_per_chunk: int = 8  # graphrag/schema 계열 청크당 트리플 상한(gold 밀도에 맞춰 조정)
+    onto: OntoConfig = field(default_factory=OntoConfig)  # 온톨로지 트랙 전용(§DESIGN 온톨로지)
 
     @classmethod
     def load(cls, path: str | None = None) -> "Config":
@@ -70,5 +81,6 @@ class Config:
             data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
         llm = LLMConfig(**(data.get("llm") or {}))
         embed = EmbedConfig(**(data.get("embed") or {}))
-        top = {k: v for k, v in data.items() if k not in ("llm", "embed")}
-        return cls(llm=llm, embed=embed, **top)
+        onto = OntoConfig(**(data.get("onto") or {}))
+        top = {k: v for k, v in data.items() if k not in ("llm", "embed", "onto")}
+        return cls(llm=llm, embed=embed, onto=onto, **top)

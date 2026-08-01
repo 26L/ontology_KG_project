@@ -169,7 +169,7 @@
 ### 온톨로지 가설 검증 — 경량 T-Box 강제 추출(graphrag_onto) (2026-08-01)
 > 위 「다음 실측」 실행. **처방 전 진단 → T-Box 유도 → 추출기 구현 → 사전등록 게이트** 순으로,
 > "온톨로지가 엣지 recall 을 올리는가"를 **반증 가능하게** 판정했다.
-> [scripts/diagnose_edge_gap.py](../scripts/diagnose_edge_gap.py) · [scripts/build_docred_tbox.py](../scripts/build_docred_tbox.py) · [methods/graphrag_onto.py](../src/ragbench/methods/graphrag_onto.py)
+> [scripts/analysis/diagnose_edge_gap.py](../scripts/analysis/diagnose_edge_gap.py) · [scripts/build_docred_tbox.py](../scripts/build_docred_tbox.py) · [methods/graphrag_onto.py](../src/ragbench/methods/graphrag_onto.py)
 
 **(0) 진단 — 가설의 절반은 틀렸다.** 48%p 격차의 원인을 분해(문서 단위, 원시 추출 캐시 대조):
 
@@ -460,7 +460,7 @@ Pass A 망라적 엔티티 추출(타입 풀을 gold 와 **같은** DocRED 6클�
 ### (12) KG 로 승격 — T-Box·A-Box 동거, 그리고 온톨로지가 실제로 일하는 곳 (2026-08-02)
 > **목표가 바뀌면 판단도 바뀐다.** §(4)~(11)의 결론("온톨로지는 QA 를 못 올린다")은 **RAG 벤치 기준**이다.
 > **질의 가능한 KG 산출물**은 별개의 값어치이고, 여기서는 결과가 다르다.
-> [scripts/resolve_entities.py](../scripts/resolve_entities.py) · [scripts/build_kg_neo4j.py](../scripts/build_kg_neo4j.py)
+> [scripts/analysis/resolve_entities.py](../scripts/analysis/resolve_entities.py) · [scripts/build_kg_neo4j.py](../scripts/build_kg_neo4j.py)
 
 **형태는 KG 였지만 KG 로 쓰고 있지 않았다** — 진단:
 

@@ -30,18 +30,13 @@ import json
 import os
 import re
 import sys
-import unicodedata
 from collections import defaultdict
 from itertools import combinations
 
 from llama_index.core.graph_stores import SimplePropertyGraphStore
 
-
-def norm(s: str) -> str:
-    """표면형 정규화 — 유니코드 폴딩 + 소문자 + 구두점 제거(채점기와 동일 규칙)."""
-    s = unicodedata.normalize("NFKD", str(s))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", re.sub(r"[^0-9a-z ]", " ", s.lower())).strip()
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
+from ragbench.onto import norm  # noqa: E402  — 정규화는 단일 정의
 
 
 def seq(s: str) -> list[str]:

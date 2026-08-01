@@ -16,6 +16,7 @@ top_k: 4
 data_dir: data/docred
 storage_dir: storage_docred_noexh
 extract_lang: en
-tbox_path: config/docred_tbox.json   # scripts/build_docred_tbox.py 산출(train split 유도)
 extract_workers: 4                   # 문서당 2회 호출이라 동시성으로 벽시계 시간을 줄인다
-extract_exhaustive: false   # 망라 지시 제거 — 타입 정렬 vs 망라 지시 요인 분리용
+onto:   # 온톨로지 트랙 전용 설정
+  tbox: config/docred_tbox.json   # scripts/build_docred_tbox.py 산출(train split 유도)
+  exhaustive: false   # 망라 지시 제거 — 타입 정렬 vs 망라 지시 요인 분리용

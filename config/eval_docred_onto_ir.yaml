@@ -16,8 +16,9 @@ top_k: 4
 data_dir: data/docred
 storage_dir: storage_docred
 extract_lang: en
-tbox_path: config/docred_tbox.json   # scripts/build_docred_tbox.py 산출(train split 유도)
 extract_workers: 4                   # 문서당 2회 호출이라 동시성으로 벽시계 시간을 줄인다
 answer_style: short   # 공개벤치 EM/F1·judge 비교용 — 평면 3종(docred400.yaml)과 동일 조건
-subsum_path: config/docred_subprop.json    # 검색 시 하위 속성까지 순회
-rel_info_path: config/docred_rel_info.json # 질문에서 관계 P-ID 복원
+onto:   # 온톨로지 트랙 전용 설정
+  tbox: config/docred_tbox.json   # scripts/build_docred_tbox.py 산출(train split 유도)
+  subsum: config/docred_subprop.json    # 검색 시 하위 속성까지 순회
+  rel_info: config/docred_rel_info.json # 질문에서 관계 P-ID 복원

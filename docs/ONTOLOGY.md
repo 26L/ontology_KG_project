@@ -186,7 +186,7 @@ Phase 3  온톨로지 검색 ─ 타입제약 순회·subsumption 매칭 + 연�
 ```
 
 > **실행 결과 — `graphrag_schema` 는 쓰지 않았고, 이 스텝은 문자 그대로는 미실행이다.**
-> 진단([scripts/diagnose_edge_gap.py](../scripts/diagnose_edge_gap.py)) 결과 미연결 격차가
+> 진단([scripts/analysis/diagnose_edge_gap.py](../scripts/analysis/diagnose_edge_gap.py)) 결과 미연결 격차가
 > **D1 엔티티 미포착 38.4% + D3 관계 미추출 29.3% = 67.7% 의 망라성 문제**로 나와, 타입만 강제하는
 > `SchemaLLMPathExtractor` 로는 안 고쳐진다고 판단했다(§10-1 이 경고한 과제약 위험도 근거).
 > 대신 **2패스 추출기 `graphrag_onto`**(망라 엔티티 추출 → T-Box 허용 P-ID 중 관계 선택 → 적합성 검증)를
@@ -247,7 +247,7 @@ Phase 3  온톨로지 검색 ─ 타입제약 순회·subsumption 매칭 + 연�
 | 자산 | 역할 |
 | --- | --- |
 | `scripts/build_docred_tbox.py` → `config/docred_tbox.json` | train split 유도 T-Box(6클래스·96관계·33타입쌍) |
-| `scripts/diagnose_edge_gap.py` | 미연결 gold 관계를 D1/D2/D3 로 분해 + gold 타입별 recall(문서 단위) |
+| `scripts/analysis/diagnose_edge_gap.py` | 미연결 gold 관계를 D1/D2/D3 로 분해 + gold 타입별 recall(문서 단위) |
 | `scripts/eval_extraction.py --tbox` | 라벨·방향·타입적합성·spurious 지표 |
 | `graphrag_onto`(`config/docred_onto{,_repair,_noexh}.yaml`) | T-Box 강제 2패스 추출 · 방향교정 · 망라지시 제거 애블레이션 |
 | **`graphrag_2pass`**(`config/docred_2pass.yaml`) | **대조군 — 귀속 분리에 필수. 온톨로지 팔과 항상 같이 돌릴 것** |

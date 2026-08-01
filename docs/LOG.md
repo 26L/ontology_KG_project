@@ -276,7 +276,7 @@
     **"빠짐없이 뽑아라" 지시는 헛수고** — 엔티티 346개 더 뽑지만 엣지·라벨 기여 0, spurious 악화
     (0.566→0.579). 잡음만 늘렸다. → `noexh` 가 `onto` 의 **상위 호환**(엣지·라벨 동급, spurious 낮음).
     프롬프트에 망라 지시를 넣는 흔한 관행이 측정에선 값어치가 없었다.
-- 신규: [scripts/diagnose_edge_gap.py](../scripts/diagnose_edge_gap.py) ·
+- 신규: [scripts/analysis/diagnose_edge_gap.py](../scripts/analysis/diagnose_edge_gap.py) ·
   [scripts/build_docred_tbox.py](../scripts/build_docred_tbox.py) ·
   [methods/graphrag_onto.py](../src/ragbench/methods/graphrag_onto.py) · `config/docred_{tbox.json,onto.yaml}`.
   확장: `eval_extraction.py`(라벨/방향/적합성/spurious — 기존 무라벨 recall 0.240 불변 확인).
@@ -325,7 +325,7 @@
   ⚠️ **CLAUDE.md §10.7 의 `graphrag_schema` judge 0.083(최하위)도 같은 캡으로 측정** — 캡 해제
   재측정 전까지 인용 금지.
 - 신규: [scripts/build_kg_neo4j.py](../scripts/build_kg_neo4j.py) ·
-  [scripts/resolve_entities.py](../scripts/resolve_entities.py) ·
+  [scripts/analysis/resolve_entities.py](../scripts/analysis/resolve_entities.py) ·
   `config/docred_schema{,40}.yaml` · `graphrag_schema` 의 `max_triplets_per_chunk` 설정화.
 
 ### 2026-08-02 (외부 검증 — 문헌과 같은 자로 재기)

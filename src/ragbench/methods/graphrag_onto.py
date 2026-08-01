@@ -1,6 +1,6 @@
 """graphrag_onto — T-Box(경량 온톨로지) 강제 추출 그래프.
 
-왜 이 설계인가 — 진단(scripts/diagnose_edge_gap.py)이 처방을 정했다:
+왜 이 설계인가 — 진단(scripts/analysis/diagnose_edge_gap.py)이 처방을 정했다:
   · 라벨 정확 recall **0.003** — 연결된 쌍조차 자유 서술형 라벨(1,865종: "located in",
     "is a" …)이라 gold Wikidata P-ID 와 맞을 수가 없다 → **허용 P-ID 로 제약**해야 한다.
   · D1 엔티티 미포착 38.4%(그 중 62%가 LOC) · D3 관계 미추출 29.3% — 합쳐 67.7% 가
@@ -27,6 +27,7 @@ import os
 import re
 from typing import Any
 
+from ..onto.tbox import CLASSES, TBox, norm as _ir_norm, normalize_class
 from .graphrag_e2b import (
     GraphRAGE2B,
     _EXTRACT_RETRIES,
@@ -38,18 +39,6 @@ from .graphrag_e2b import (
     normalize_rel,
     normalize_type,
 )
-
-# gold(DocRED) 와 동일한 클래스 체계 — 채점 정합성을 위해 임의로 늘리지 않는다.
-CLASSES = ("PER", "ORG", "LOC", "TIME", "NUM", "MISC")
-_CLASS_ALIAS = {
-    "PERSON": "PER", "PEOPLE": "PER", "HUMAN": "PER",
-    "ORGANIZATION": "ORG", "ORGANISATION": "ORG", "COMPANY": "ORG", "GROUP": "ORG",
-    "LOCATION": "LOC", "PLACE": "LOC", "GPE": "LOC", "COUNTRY": "LOC", "CITY": "LOC",
-    "DATE": "TIME", "YEAR": "TIME", "TIMES": "TIME",
-    "NUMBER": "NUM", "QUANTITY": "NUM", "CARDINAL": "NUM",
-    "WORK": "MISC", "EVENT": "MISC", "CONCEPT": "MISC", "PRODUCT": "MISC",
-    "LANGUAGE": "MISC", "NATIONALITY": "MISC", "OTHER": "MISC",
-}
 
 PROMPT_ENTITY = (
     "Extract EVERY entity mention from the document below. Be exhaustive: include every "
@@ -150,81 +139,6 @@ def parse_lines(resp: str, want: int) -> list[tuple[str, ...]]:
             continue  # 프롬프트의 형식 예시를 그대로 받아친 줄
         out.append(tuple(parts[:want]))
     return out
-
-
-def normalize_class(typ: str) -> str:
-    """LLM 이 붙인 타입 → DocRED 6클래스. 모르는 값은 MISC 로 접는다.
-
-    입력: typ — 추출된 타입 문자열
-    출력: CLASSES 중 하나
-    """
-    t = re.sub(r"[^A-Za-z]", "", (typ or "")).upper()
-    if t in CLASSES:
-        return t
-    return _CLASS_ALIAS.get(t, "MISC")
-
-
-class TBox:
-    """경량 온톨로지 — 클래스·관계·도메인/레인지 허용쌍(scripts/build_docred_tbox.py 산출).
-
-    쓰임 둘: ① Pass B 프롬프트의 후보 관계 가지치기 ② 후처리 적합성 검증(위반 트리플 폐기).
-    """
-
-    def __init__(self, path: str, subsum_path: str | None = None) -> None:
-        """T-Box JSON 을 읽어 조회 인덱스를 만든다.
-
-        입력: path — docred_tbox.json / subsum_path — subsumption 닫힘 JSON(선택)
-        출력: 없음(self.allowed/label/name2pid/subsum 구성)
-        """
-        data = json.load(open(path, encoding="utf-8"))
-        self.allowed: dict[str, list[str]] = data["allowed_by_pair"]
-        self.label: dict[str, str] = {r: v["label"] for r, v in data["relations"].items()}
-        # LLM 이 P-ID 대신 라벨명을 뱉는 경우를 되돌리기 위한 역인덱스
-        self.name2pid = {v.lower(): r for r, v in self.label.items()}
-        # 형식 온톨로지(Wikidata rdfs:subPropertyOf 폐포) — 적합성 검증에 추론을 쓴다
-        self.subsum: dict[str, set[str]] = {}
-        if subsum_path and os.path.exists(subsum_path):
-            self.subsum = {k: set(v) for k, v in
-                           json.load(open(subsum_path, encoding="utf-8")).items()}
-
-    def candidates(self, types: set[str]) -> list[str]:
-        """문서에 실재하는 타입들이 만들 수 있는 관계 후보(빈도순 합집합).
-
-        입력: types — 이 문서에서 관측된 클래스 집합
-        출력: P-ID 리스트. 타입쌍이 허용하지 않는 관계는 애초에 제시하지 않는다.
-        """
-        out: list[str] = []
-        for a in types:
-            for b in types:
-                for r in self.allowed.get(f"{a}|{b}", []):
-                    if r not in out:
-                        out.append(r)
-        return out
-
-    def conforms(self, ht: str, pid: str, tt: str) -> bool:
-        """트리플이 도메인/레인지를 지키는지 — 적합성 검증(온톨로지 선행 2).
-
-        subsumption 닫힘이 있으면 **추론을 적용**한다: 예측 관계가 그 타입쌍에 직접
-        허용돼 있지 않아도 **상위 속성이 허용돼 있으면 적합**으로 본다(P131 ⊑ P276 이고
-        P276 이 LOC|LOC 에 허용되면 P131 도 허용). 이게 형식 온톨로지가 파이프라인에서
-        실제로 하는 일이다 — 채점 완화가 아니라 **제약 판정에 추론을 쓰는 것**.
-        """
-        ok = self.allowed.get(f"{ht}|{tt}", ())
-        if pid in ok:
-            return True
-        return bool(self.subsum.get(pid, set()) & set(ok))
-
-    def to_pid(self, label: str) -> str | None:
-        """추출된 관계 표기를 P-ID 로 정규화한다(P-ID 그대로거나 라벨명이거나).
-
-        입력: label — 추출된 관계 문자열
-        출력: P-ID. 어느 쪽으로도 해석 안 되면 None(폐기 대상)
-        """
-        s = (label or "").strip()
-        m = re.search(r"\bP\d+\b", s, re.I)
-        if m and m.group(0).upper() in self.label:
-            return m.group(0).upper()
-        return self.name2pid.get(s.lower())
 
 
 def _build_onto_extractor_cls():
@@ -456,7 +370,7 @@ class GraphRAGOnto(GraphRAGE2B):
 
         출력: _OntoExtractor. T-Box 경로는 cfg.tbox_path(없으면 기본 경로)에서 읽는다.
         """
-        tbox_path = getattr(self.cfg, "tbox_path", None) or "config/docred_tbox.json"
+        tbox_path = self.cfg.onto.tbox or "config/docred_tbox.json"
         if not os.path.exists(tbox_path):
             raise FileNotFoundError(
                 f"T-Box 가 없습니다: {tbox_path}. "
@@ -465,11 +379,11 @@ class GraphRAGOnto(GraphRAGE2B):
         return _OntoExtractor(
             llm=self._big_llm(),
             tbox_path=tbox_path,
-            subsum_path=getattr(self.cfg, "subsum_path", None) or "",
+            subsum_path=self.cfg.onto.subsum or "",
             num_workers=getattr(self.cfg, "extract_workers", 1),
             cache_path=f"{self.persist_dir}_extract.jsonl",
-            repair=bool(getattr(self.cfg, "tbox_repair", False)),
-            exhaustive=bool(getattr(self.cfg, "extract_exhaustive", True)),
+            repair=bool(self.cfg.onto.repair),
+            exhaustive=bool(self.cfg.onto.exhaustive),
         )
 
 
@@ -565,14 +479,6 @@ def _build_onto_retriever_cls():
     return OntoRetriever
 
 
-def _ir_norm(s: str) -> str:
-    """검색용 이름 정규화 — 채점기(eval_extraction.norm)와 같은 규칙."""
-    import unicodedata
-    s = unicodedata.normalize("NFKD", str(s))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", re.sub(r"[^0-9a-z ]", " ", s.lower())).strip()
-
-
 _OntoRetriever = _build_onto_retriever_cls()
 
 
@@ -602,9 +508,9 @@ class GraphRAGOntoIR(GraphRAGOnto):
         from .graphrag_e2b import _E5Rerank
 
         pool = max(self.cfg.top_k * self._RETRIEVE_MULT, self._RETRIEVE_MIN)
-        tbox = TBox(getattr(self.cfg, "tbox_path", None) or "config/docred_tbox.json",
-                    getattr(self.cfg, "subsum_path", None) or None)
-        rel_info = getattr(self.cfg, "rel_info_path", None) or "config/docred_rel_info.json"
+        tbox = TBox(self.cfg.onto.tbox or "config/docred_tbox.json",
+                    self.cfg.onto.subsum or None)
+        rel_info = self.cfg.onto.rel_info or "config/docred_rel_info.json"
         rel2name = _json.load(open(rel_info, encoding="utf-8")) if os.path.exists(rel_info) else {}
         ret = _OntoRetriever(
             base=self._index.as_retriever(similarity_top_k=pool),
