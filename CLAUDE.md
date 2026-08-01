@@ -659,7 +659,17 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 | standard | 0.919 | 0.802 | 0.723 |
 
 - **judge 결론과 정합** — bm25 **다중홉 랭킹 최하(0.705)**(="bm25 열세는 다중홉 전용" 재확인), **RAPTOR 다중홉 랭킹 1위(0.816)**(judge 다중홉 1위와 일치 → 그 우위가 검색 랭킹에서 옴), hybrid 전반 최고. nDCG 가 judge 를 **검색층에서 설명**.
-- 결과: `results/local_eval/ndcg_table.json`. 남은 축: negative rejection(RGB)·인용 정확성·토큰비용.
+- 결과: `results/local_eval/ndcg_table.json`.
+
+**(3) negative rejection(RGB) — 정답 없을 때 올바르게 기권하나** — SQuAD 인덱스에 HotpotQA 질문(SQuAD 코퍼스엔 무답) n=100. 판정 불필요(NO_ANSWER 카운트) → 저비용.
+
+| 기법 | 올바른 거부율(NO_ANSWER) | 환각(답변) |
+| --- | --- | --- |
+| standard · bm25 · hybrid · raptor | **100%** | 0% |
+
+- **★ 전 기법 100% 거부** — 짧은답 프롬프트의 "근거 없으면 기권"이 **완벽 작동**(환각 0). faithfulness(답할 때 근거있나)와 **짝** — 프롬프트가 **양방향(답함·안답함)으로 잘 보정**됨을 실증.
+- **정직한 한계**: 크로스도메인(SQuAD↔HotpotQA)이라 컨텍스트 불일치가 명백 → **쉬운 테스트, 기법 변별 없음**(전부 100%). 동일도메인 near-miss distractor 로 하면 변별력↑(다음 과제). `results/local_eval/{method}_negrej.json`.
+- 남은 축: 인용 정확성·토큰/$ per query.
 
 ## 11. 사용 프로필 (범용 vs 커뮤니티)
 > 결론은 "하나의 승자"가 아니라 **용도별 두 프로필**(§10.7~10.9). 상세·명령: [docs/RESULT.md](docs/RESULT.md).
