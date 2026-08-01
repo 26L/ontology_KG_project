@@ -16,7 +16,7 @@ from .methods.graphrag_e2b import (
     GraphRAGE2BHybrid,
     GraphRAGE2BL5,
 )
-from .methods.graphrag_onto import GraphRAGOnto, GraphRAGTwoPass
+from .methods.graphrag_onto import GraphRAGOnto, GraphRAGOntoIR, GraphRAGTwoPass
 from .methods.hipporag import HippoRAGBackend
 from .methods.hybrid import HybridRAG
 from .methods.raptor import RAPTOR
@@ -35,6 +35,7 @@ METHODS: dict[str, type[RagBackend]] = {
     "graphrag_e2b_hybrid": GraphRAGE2BHybrid,      # 검색층 하이브리드(그래프+직접벡터 RRF)
     "graphrag_onto": GraphRAGOnto,        # 그래프 — T-Box(도메인/레인지) 강제 2패스 추출
     "graphrag_2pass": GraphRAGTwoPass,    # 위의 대조군 — 2패스로 쪼개기만(온톨로지 없음)
+    "graphrag_onto_ir": GraphRAGOntoIR,   # 위 + 온톨로지 인지 검색(타입제약 순회+subsumption)
     "hipporag": HippoRAGBackend,          # OpenIE KG + Personalized PageRank (공식 hipporag)
     "raptor": RAPTOR,                     # 계층 — 재귀 클러스터+요약 트리 (collapsed 검색)
     # "lightrag": LightRAG,

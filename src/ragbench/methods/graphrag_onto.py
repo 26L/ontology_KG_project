@@ -265,12 +265,20 @@ def _build_onto_extractor_cls():
 
         @property
         def _tbox(self) -> TBox:
-            """T-Box 를 한 번만 읽어 캐시한다(pydantic 필드가 아니라 클래스 속성에 보관)."""
-            box = getattr(type(self), "_tbox_cache", None)
-            if box is None:
-                box = TBox(self.tbox_path, getattr(self, "subsum_path", None) or None)
-                type(self)._tbox_cache = box
-            return box
+            """T-Box 를 캐시한다(pydantic 필드가 아니라 클래스 속성에 보관).
+
+            **경로별로 캐시한다** — 한 프로세스에서 tbox/subsum 이 다른 설정을 연달아 쓰면
+            (예: docred_onto.yaml → docred_onto_owl.yaml) 단일 캐시는 앞의 T-Box 를 재사용해
+            추론 적용 여부가 조용히 뒤바뀐다.
+            """
+            key = (self.tbox_path, getattr(self, "subsum_path", "") or "")
+            cache = getattr(type(self), "_tbox_cache", None)
+            if cache is None:
+                cache = {}
+                type(self)._tbox_cache = cache
+            if key not in cache:
+                cache[key] = TBox(key[0], key[1] or None)
+            return cache[key]
 
         async def _ask(self, prompt: str) -> str:
             """LLM 호출을 타임아웃·재시도로 감싼다(한 청크가 전체를 멈추지 못하게).
@@ -417,6 +425,7 @@ def _build_onto_extractor_cls():
 
         async def acall(self, nodes, show_progress: bool = False, **kwargs):
             """모든 청크를 추출한다. 체크포인트로 중단 후 재개를 지원한다."""
+            _STATS.update(kept=0, dropped=0, flipped=0)  # 한 프로세스에서 2회 인덱싱 시 누적 방지
             _CACHE.open(self.cache_path, total=len(nodes))
             try:
                 jobs = [self._aextract(n) for n in nodes]
@@ -462,6 +471,149 @@ class GraphRAGOnto(GraphRAGE2B):
             repair=bool(getattr(self.cfg, "tbox_repair", False)),
             exhaustive=bool(getattr(self.cfg, "extract_exhaustive", True)),
         )
+
+
+def _build_onto_retriever_cls():
+    """런타임에 온톨로지 인지 retriever 를 만든다(상위 import 순서 의존 회피).
+
+    출력: OntoRetriever 클래스
+    """
+    from llama_index.core.retrievers import BaseRetriever
+    from llama_index.core.schema import NodeWithScore, QueryBundle
+
+    class OntoRetriever(BaseRetriever):
+        """온톨로지 인지 검색(선행 5) — 질문에서 (관계, head) 를 복원해 **타입 제약 순회**.
+
+        DocRED QA 는 `What is the {관계명} of {head}?` 템플릿이라 질문에서 **P-ID 와 head 를
+        결정론적으로 복원**할 수 있다. 그러면 벡터 유사도 대신 **그래프를 직접 탄다**:
+        head 노드의 엣지 중 라벨이 P **또는 P 의 하위 속성**(subsumption 하향 폐포)인 것을
+        골라 그 근거 청크를 최상위로 올린다. 못 찾으면 기존 그래프+E5 검색으로 폴백한다.
+
+        이게 온톨로지가 **검색에서** 하는 일이다 — 지금까지는 추출·채점에만 썼다.
+        """
+
+        def __init__(self, base, rerank, graph_store, docstore, tbox, rel2name, top_k):
+            """온톨로지 조회 인덱스를 미리 만들어 둔다(질의마다 그래프를 훑지 않게).
+
+            입력: base — 폴백 retriever / rerank — E5 재순위 / graph_store · docstore /
+              tbox — TBox(subsumption 포함) / rel2name — P-ID→라벨 / top_k
+            출력: 없음
+            """
+            super().__init__()
+            self._base, self._rerank, self._top_k = base, rerank, top_k
+            self._tbox, self._rel2name = tbox, rel2name
+            # 라벨(소문자) → P-ID. 긴 라벨부터 매칭해야 'country' 가 'country of citizenship' 을 가로채지 않는다
+            self._label2pid = sorted(((v.lower(), k) for k, v in rel2name.items()),
+                                     key=lambda x: -len(x[0]))
+            # P-ID → 하위 속성 집합(subsum 은 하위→상위이므로 역인덱스)
+            self._desc: dict[str, set[str]] = {}
+            for child, parents in tbox.subsum.items():
+                for par in parents:
+                    self._desc.setdefault(par, set()).add(child)
+            # 파일명 → 청크 노드(문서당 1청크 전제)
+            self._chunk = {}
+            for n in docstore.docs.values():
+                fn = n.metadata.get("file_name")
+                if fn and fn not in self._chunk:
+                    self._chunk[fn] = n
+            # 정규화 엔티티명 → 그 이름이 나온 (라벨, 상대, 파일명) 목록
+            self._out: dict[str, list[tuple[str, str, str]]] = {}
+            for rel in graph_store.graph.relations.values():
+                fn = (rel.properties or {}).get("file_name")
+                if not fn:
+                    continue
+                a, b = _ir_norm(rel.source_id), _ir_norm(rel.target_id)
+                self._out.setdefault(a, []).append((rel.label or "", b, fn))
+                self._out.setdefault(b, []).append((rel.label or "", a, fn))  # 방향 오류 대비
+
+        def _parse(self, q: str):
+            """`What is the {관계명} of {head}?` 에서 (P-ID, head) 를 복원한다.
+
+            입력: q — 질문 원문
+            출력: (P-ID, head 정규화명) 또는 None(템플릿이 아니면)
+            """
+            s = q.strip().rstrip("?").strip()
+            low = s.lower()
+            if not low.startswith("what is the "):
+                return None
+            rest = s[len("what is the "):]
+            for lab, pid in self._label2pid:
+                if rest.lower().startswith(lab + " of "):
+                    return pid, _ir_norm(rest[len(lab) + 4:])
+            return None
+
+        def _retrieve(self, query_bundle: QueryBundle):
+            """온톨로지 조회 결과를 앞에 두고, 나머지는 그래프+E5 검색으로 채운다."""
+            base = self._rerank.postprocess_nodes(
+                self._base.retrieve(query_bundle), query_bundle=query_bundle)
+            parsed = self._parse(query_bundle.query_str)
+            if parsed is None:
+                return base[: self._top_k]
+            pid, head = parsed
+            want = {pid} | self._desc.get(pid, set())
+            files: list[str] = []
+            for lab, _other, fn in self._out.get(head, []):
+                if lab in want and fn not in files:
+                    files.append(fn)
+            # 부분일치 폴백은 쓰지 않는다 — 실측 정밀도 0.04(2/45)로 잡음이었다.
+            # 정확일치만 쓰면 정밀도 1.00(22/22). 못 찾으면 그냥 폴백 검색에 맡긴다.
+            hits = [NodeWithScore(node=self._chunk[f], score=1.0)
+                    for f in files[:2] if f in self._chunk]
+            seen = {h.node.node_id for h in hits}
+            return (hits + [b for b in base if b.node.node_id not in seen])[: self._top_k]
+
+    return OntoRetriever
+
+
+def _ir_norm(s: str) -> str:
+    """검색용 이름 정규화 — 채점기(eval_extraction.norm)와 같은 규칙."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(s))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", re.sub(r"[^0-9a-z ]", " ", s.lower())).strip()
+
+
+_OntoRetriever = _build_onto_retriever_cls()
+
+
+class GraphRAGOntoIR(GraphRAGOnto):
+    """온톨로지 인지 검색(선행 5) — 추출 그래프는 재사용하고 **검색만** 온톨로지로 바꾼다.
+
+    persist_dir 을 기존 graphrag_onto 인덱스로 되돌려 **재추출 없이** 검색 전략만 비교한다
+    (GraphRAGE2BL5 와 같은 관례). 변수는 검색층 하나.
+    """
+
+    name = "graphrag_onto_ir"
+
+    def __init__(self, cfg: Any, llm: Any, embed_model: Any):
+        """검색만 바꾸므로 인덱스 경로를 graphrag_onto 로 고정한다."""
+        super().__init__(cfg, llm, embed_model)
+        self.persist_dir = os.path.join(cfg.storage_dir, "graphrag_onto")
+
+    def _make_engine(self) -> Any:
+        """온톨로지 조회 + 그래프/E5 폴백을 합친 질의 엔진."""
+        import json as _json
+
+        import nest_asyncio
+
+        nest_asyncio.apply()
+        from llama_index.core.query_engine import RetrieverQueryEngine
+
+        from .graphrag_e2b import _E5Rerank
+
+        pool = max(self.cfg.top_k * self._RETRIEVE_MULT, self._RETRIEVE_MIN)
+        tbox = TBox(getattr(self.cfg, "tbox_path", None) or "config/docred_tbox.json",
+                    getattr(self.cfg, "subsum_path", None) or None)
+        rel_info = getattr(self.cfg, "rel_info_path", None) or "config/docred_rel_info.json"
+        rel2name = _json.load(open(rel_info, encoding="utf-8")) if os.path.exists(rel_info) else {}
+        ret = _OntoRetriever(
+            base=self._index.as_retriever(similarity_top_k=pool),
+            rerank=_E5Rerank(embed_model=self.embed_model, top_n=self.cfg.top_k),
+            graph_store=self._index.property_graph_store,
+            docstore=self._index.storage_context.docstore,
+            tbox=tbox, rel2name=rel2name, top_k=self.cfg.top_k,
+        )
+        return RetrieverQueryEngine.from_args(ret, llm=self._big_llm())
 
 
 class GraphRAGTwoPass(GraphRAGE2B):

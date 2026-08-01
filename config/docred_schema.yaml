@@ -1,0 +1,18 @@
+# Re-DocRED 온톨로지 검증 — 그래프 추출(graphrag_e2b). gold KG 대조용.
+# squad_graph400 과 동일 조건, data/storage 만 DocRED 로 교체. 영어 코퍼스.
+llm:
+  provider: google
+  model: gemini-2.5-flash
+  temperature: 0.1
+  max_tokens: 4096
+  thinking: false
+embed:
+  provider: local
+  model: intfloat/multilingual-e5-small
+chunk_size: 1024
+chunk_overlap: 64
+top_k: 4
+data_dir: data/docred
+storage_dir: storage_docred
+extract_lang: en
+tbox_path: config/docred_tbox.json   # 사내 스키마 대신 DocRED T-Box 사용(지침서 Step 3 이행)
