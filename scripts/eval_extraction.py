@@ -3,11 +3,13 @@
 무엇을 재나: 우리 그래프 기법이 **문서의 정답 엔티티·연결을 재현하나**. §10.1 진단
 ("엔티티 이름만·연결 없음")을 gold 로 정량화한다.
 
-★ 정직한 지표 선택 — **recall 중심**:
-  DocRED gold 는 **관계에 등장하는 엔티티만** 주석(비망라적)이라, 우리가 gold 에 없는
-  정당한 엔티티·엣지도 많이 뽑는다 → **precision 은 구조적으로 불공정**(참고용). 반면
-  "gold 엔티티/연결을 우리가 잡았나"(recall)는 공정하다. (Re-DocRED 는 재현율 개선판이라
-  precision 도 그나마 의미 있으나, 여전히 하한으로만 읽을 것.)
+★ 지표 선택 — recall 중심이되 **F1 도 낸다(2026-08-02 정정)**:
+  원래 이 스크립트는 "DocRED gold 는 비망라적이라 precision 이 구조적으로 불공정"이라며
+  precision 을 생략했다. 그런데 **우리가 쓰는 건 Re-DocRED** — false negative 를 고치려고
+  재주석한 판이다. 원 DocRED 시절 전제를 그대로 물려받은 것이었다.
+  공개 문헌은 F1 으로 보고하므로(**지도학습 SOTA ~0.78 · GPT-5-mini zero-shot 0.186 ·
+  GPT-3.5 zero-shot 0.067**) 외부 비교를 하려면 F1 이 필요하다. precision 은 여전히
+  하한으로 읽되(gold 밖 엔티티가 낀 트리플은 분모에서 제외), F1 은 문헌과 같은 자다.
 
 지표:
   · 엔티티 recall — gold 엔티티(별칭 포함) 중 우리 노드에 나타난 비율
@@ -186,11 +188,40 @@ def main() -> None:
         print(f"  +subsumption(양방향·참고) : {rate(both_ok)}")
     print("-" * 52)
 
-    # ── spurious: 양끝이 gold 엔티티인데 gold 에 없는 엣지(판정 가능한 것만) ──
+    # ── 외부 비교용 precision/F1 (라벨·방향 포함) ──────────────────────
+    # ★ 왜 precision 을 내나: 이 스크립트는 원래 "DocRED gold 는 비망라적이라 precision 이
+    # 불공정"이라 생략했는데, **우리가 쓰는 건 Re-DocRED**(false negative 를 고치려 재주석한 판)다.
+    # 원 DocRED 시절 전제를 물려받은 것이었다. 공개 문헌은 F1 으로 보고하므로(지도학습 SOTA
+    # ~77.8, GPT-3.5 zero-shot 6.68, GPT-5-mini 18.6) 비교하려면 F1 이 필요하다.
     alias2gid: dict[str, int] = {}
     for gid, al in enumerate(gold_ents):
         for a in al:
             alias2gid.setdefault(a, gid)
+    gold_triples = {(h, t, pid) for (h, t), pid in zip(gold_rels, gold_pids)}
+    name2pid = {norm(v): k for k, v in rel2name.items()}
+    pred, pred_hit = 0, 0
+    for (a, b), labs in our_dir.items():
+        ga, gb = alias2gid.get(a), alias2gid.get(b)
+        for l in labs:
+            lp = l.strip().upper()
+            if not re.fullmatch(r"P\d+", lp):      # P-ID 로 해석 안 되면 gold 와 대조 불가
+                lp = name2pid.get(norm(l), "")
+            if not lp:
+                pred += 1                          # 자유 서술형 라벨 → 오답으로 계산(관대하지 않게)
+                continue
+            if ga is None or gb is None:
+                continue                           # gold 밖 엔티티는 정오 판정 불가 → 분모 제외
+            pred += 1
+            if (ga, gb, lp) in gold_triples:
+                pred_hit += 1
+    prec = pred_hit / pred if pred else 0.0
+    rec_lab = labeled_ok / n_rel if n_rel else 0.0
+    f1 = 2 * prec * rec_lab / (prec + rec_lab) if prec + rec_lab else 0.0
+    print(f"라벨·방향 P/R/F1(외부 비교용): P={prec:.3f} R={rec_lab:.3f} **F1={f1:.3f}**")
+    print(f"  참고 공개수치 — 지도학습 SOTA ~0.78 · GPT-5-mini zero-shot 0.186 · GPT-3.5 0.067")
+    print("-" * 52)
+
+    # ── spurious: 양끝이 gold 엔티티인데 gold 에 없는 엣지(판정 가능한 것만) ──
     gold_pairs = {frozenset((h, t)) for h, t in gold_rels}
     judgeable = spurious = 0
     for e in our_edges:
