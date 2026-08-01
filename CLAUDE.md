@@ -669,7 +669,19 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 
 - **★ 전 기법 100% 거부** — 짧은답 프롬프트의 "근거 없으면 기권"이 **완벽 작동**(환각 0). faithfulness(답할 때 근거있나)와 **짝** — 프롬프트가 **양방향(답함·안답함)으로 잘 보정**됨을 실증.
 - **정직한 한계**: 크로스도메인(SQuAD↔HotpotQA)이라 컨텍스트 불일치가 명백 → **쉬운 테스트, 기법 변별 없음**(전부 100%). 동일도메인 near-miss distractor 로 하면 변별력↑(다음 과제). `results/local_eval/{method}_negrej.json`.
-- 남은 축: 인용 정확성·토큰/$ per query.
+
+**(4) 귀속 정확성(attribution) — 맞은 답이 gold 문서에서 나왔나** — [scripts/attribution.py](scripts/attribution.py), 기존 결과 재계산(비용 0). judge=1 문항 중 gold 출처가 top-k 에 든 비율.
+
+| 기법 | 단일사실 | 다중홉 | 관계 |
+| --- | --- | --- | --- |
+| standard | 100% | 99.6% | 99.4% |
+| bm25 | 100% | 99.5% | 100% |
+| hybrid | 100% | 99.6% | 100% |
+| raptor | 99.2% | 100% | 96.5% |
+
+- **★ 전반 ~99~100%** — 정답은 거의 항상 gold 근거에서 나옴 → **사전지식 누수·우연 정답이 아님** 실증. faithfulness·negative rejection 과 함께 "프롬프트+검색이 잘 보정됨"의 세 번째 근거.
+- RAPTOR 관계 96.5% 는 결함 아님 — collapsed 가 **요약 노드(file_name=None)** 를 반환해 gold '파일'이 top-k 에 없어도 답은 요약에 근거. RAPTOR 특유 아티팩트.
+- `results/local_eval/attribution_table.json`. 남은 축: 토큰/$ per query.
 
 ## 11. 사용 프로필 (범용 vs 커뮤니티)
 > 결론은 "하나의 승자"가 아니라 **용도별 두 프로필**(§10.7~10.9). 상세·명령: [docs/RESULT.md](docs/RESULT.md).
