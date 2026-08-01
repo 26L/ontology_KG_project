@@ -121,18 +121,29 @@ def main() -> None:
                  MATCH (e:DR_Entity {key: r.k}), (d:DR_Doc {name: r.d})
                  MERGE (e)-[:MENTIONED_IN]->(d)""",
               rows=[{"k": k, "d": d} for d, ks in docs.items() for k in ks])
-        # 관계는 단일 :REL 타입 + pid 속성 — 동적 타입(APOC)은 이식성이 낮아 피한다
-        s.run("""UNWIND $rows AS r
-                 MATCH (a:DR_Entity {key: r.a}), (b:DR_Entity {key: r.b})
-                 MERGE (a)-[x:REL {pid: r.p}]->(b) SET x.doc = r.d""",
-              rows=[{"a": a, "p": p, "b": b, "d": d} for a, p, b, d in triples])
+        # 관계 타입: APOC 이 있으면 **P-ID 를 타입으로** 쓴다 — 전부 :REL 이면 브라우저
+        # 시각화에서 관계가 구분되지 않아 KG 로서 읽히지 않는다. 없으면 단일 :REL 로 폴백.
+        has_apoc = s.run("SHOW PROCEDURES YIELD name "
+                         "WHERE name = 'apoc.create.relationship' RETURN count(*) AS c"
+                         ).single()["c"] > 0
+        rows = [{"a": a, "p": p, "b": b, "d": d} for a, p, b, d in triples]
+        if has_apoc:
+            # 관계는 타입이 하나뿐이라 라벨을 덧붙일 수 없다 → 타입=P-ID, 조회용 pid 속성 병기
+            s.run("""UNWIND $rows AS r
+                     MATCH (a:DR_Entity {key: r.a}), (b:DR_Entity {key: r.b})
+                     CALL apoc.merge.relationship(a, r.p, {pid: r.p}, {doc: r.d}, b, {}) YIELD rel
+                     RETURN count(rel)""", rows=rows)
+        else:
+            s.run("""UNWIND $rows AS r
+                     MATCH (a:DR_Entity {key: r.a}), (b:DR_Entity {key: r.b})
+                     MERGE (a)-[x:REL {pid: r.p}]->(b) SET x.doc = r.d""", rows=rows)
 
         # ── KG 로서 실제로 뭘 할 수 있나 — 질의로 확인 ──
         def one(q, **kw):
             return s.run(q, **kw).single()
 
         n_e = one("MATCH (n:DR_Entity) RETURN count(n) AS c")["c"]
-        n_r = one("MATCH ()-[x:REL]->() RETURN count(x) AS c")["c"]
+        n_r = one("MATCH (:DR_Entity)-[x]->(:DR_Entity) RETURN count(x) AS c")["c"]
         n_c = one("MATCH (n:DR_Class) RETURN count(n) AS c")["c"]
         n_p = one("MATCH (n:DR_Property) RETURN count(n) AS c")["c"]
         n_s = one("MATCH (:DR_Property)-[x:SUBPROPERTY_OF]->() RETURN count(x) AS c")["c"]
@@ -140,32 +151,32 @@ def main() -> None:
 
         # ① 제약검증(SHACL-lite) — T-Box 도메인/레인지를 어기는 인스턴스 트리플
         bad = one("""
-            MATCH (a:DR_Entity)-[x:REL]->(b:DR_Entity), (p:DR_Property {pid: x.pid})
+            MATCH (a:DR_Entity)-[x]->(b:DR_Entity), (p:DR_Property {pid: x.pid})
             WHERE NOT EXISTS { MATCH (p)-[:DOMAIN]->(:DR_Class {name: a.class}) }
                OR NOT EXISTS { MATCH (p)-[:RANGE]->(:DR_Class {name: b.class}) }
             RETURN count(x) AS c""")["c"]
         print(f"① 제약검증(Cypher): 도메인/레인지 위반 트리플 {bad}/{n_r} ({bad / max(n_r, 1):.3f})")
 
         # ② subsumption 추론 — 하위 속성까지 포함한 관계 조회(P276 location 계열)
-        base = one("MATCH ()-[x:REL {pid:'P276'}]->() RETURN count(x) AS c")["c"]
+        base = one("MATCH (:DR_Entity)-[x {pid:'P276'}]->(:DR_Entity) RETURN count(x) AS c")["c"]
         infer = one("""
             MATCH (p:DR_Property)-[:SUBPROPERTY_OF*0..3]->(:DR_Property {pid:'P276'})
             WITH collect(DISTINCT p.pid) AS pids
-            MATCH ()-[x:REL]->() WHERE x.pid IN pids RETURN count(x) AS c""")["c"]
+            MATCH (:DR_Entity)-[x]->(:DR_Entity) WHERE x.pid IN pids RETURN count(x) AS c""")["c"]
         print(f"② subsumption 질의: P276 직접 {base} → 하위 속성 포함 {infer} (추론 이득 {infer - base})")
 
         # ③ 다중홉 — 2홉으로 닿는 엔티티쌍(그래프를 그래프로 쓰는 능력)
-        two = one("""MATCH (a:DR_Entity)-[:REL]->()-[:REL]->(b:DR_Entity)
+        two = one("""MATCH (a:DR_Entity)-[]->(:DR_Entity)-[]->(b:DR_Entity)
                      WHERE a <> b RETURN count(DISTINCT [a.key, b.key]) AS c""")["c"]
         print(f"③ 다중홉: 2홉으로 닿는 엔티티쌍 {two} (1홉 {n_r})")
 
         # ④ 허브 — 연결이 가장 많은 엔티티(탐색·시각화의 진입점)
-        hubs = s.run("""MATCH (e:DR_Entity)-[x:REL]-() RETURN e.name AS n, e.class AS c,
+        hubs = s.run("""MATCH (e:DR_Entity)-[x]-(:DR_Entity) RETURN e.name AS n, e.class AS c,
                         count(x) AS deg ORDER BY deg DESC LIMIT 5""").data()
         print("④ 허브:", ", ".join(f"{h['n']}[{h['c']}]:{h['deg']}" for h in hubs))
     drv.close()
     print("→ Neo4j 브라우저: http://localhost:7474  (neo4j/ragbench123)")
-    print("   예: MATCH (a:DR_Entity)-[x:REL]->(b:DR_Entity) RETURN a,x,b LIMIT 50")
+    print("   예: MATCH (a:DR_Entity)-[x]->(b:DR_Entity) RETURN a,x,b LIMIT 50")
 
 
 if __name__ == "__main__":

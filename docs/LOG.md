@@ -300,6 +300,34 @@
   `config/docred_{ontology.ttl,subprop.json,onto_owl.yaml}` · `eval_extraction.py --owl`.
   의존성 `rdflib`·`owlrl`(JVM 불필요).
 
+### 2026-08-02 (KG 승격 + 시각화가 드러낸 결함 + 지침서 Step 3 판정 뒤집힘)
+> 상세 [DESIGN.md](DESIGN.md) §(12)(13)(14) · [ONTOLOGY.md](ONTOLOGY.md).
+
+- **KG 로 승격** — T-Box·A-Box 를 Neo4j 한 저장소에(엔티티 3,177·관계 2,846·클래스 6·속성 96·
+  subPropertyOf 82). 기존 실험 그래프 9,759 노드는 `DR_` 네임스페이스로 보존.
+  **★ 온톨로지가 실제로 일하는 곳은 질의였다** — `P276(location)` 직접 27건 → 하위 속성 추론 시
+  **734건(27배)**. QA judge 는 못 올렸어도 질의 능력은 자릿수로 바뀐다.
+- **엔티티 해소는 하려다 접었다(실측)** — 교차문서 중복 노드 6.4%, 그 중 gold 가 "다른 대상"이라
+  한 15.3% 도 대부분 표기 차이(`u s`→`U.S`/`the United States`). **문서 스코프는 쪼개는 손해가 크다.**
+  해소 자체도 축약률 1.0% — 추출기가 문서당 표면형을 거의 하나만 뱉어 병합할 게 없다.
+- **시각화가 결함을 드러냈다** — 관계가 전부 `:REL` 이라 안 읽혀 APOC 동적 타입(P-ID)으로 교체.
+  그러자 눈에 보인 것: ① `US -P131-> United States` 같은 **동어반복 3건**(약어 미병합의 산물 →
+  QID 링킹 필요의 구체적 증거) ② `P800` **방향 오류 12건(21%)** 을 T-Box 가 못 걸름(유도된
+  range 가 6클래스 전부라 제약이 공허).
+- **★ 자기 지적 — "타입 적합성 위반 0.001" 은 순환논증이었다.** onto 계열은 **그 T-Box 로 위반을
+  버려서** 만들어졌다. 같은 자로 걸러 같은 자로 잰 값이라 품질 근거가 아니다. 엄격 T-Box
+  (`min_count=5`)를 사후 적용하면 **13.2% 위반**. 의미 있는 위반율은 T-Box 로 만들지 않은 팔에서만
+  나온다(`schema40` 0.157). **제약으로 걸러 만든 산출물을 같은 제약으로 채점하지 마라.**
+- **★ 지침서 Step 3 판정이 뒤집혔다** — `graphrag_schema` 1차 결과(무라벨 엣지 0.138, e2b 0.241 보다
+  나쁨)는 **전적으로 `max_triplets_per_chunk=8` 캡 아티팩트**였다(gold 밀도 ~36관계/문서). 캡을 40 으로
+  풀자 **0.265 로 e2b 를 유의하게 앞선다(p=9.7e-08)** → **"타입 스키마를 강제하면 엣지 recall 이 오른다"**.
+  단 라벨은 우리 2패스가 낫고(0.099 vs 0.121), `strict=False` 라 적합성 강제는 이름뿐(위반 0.157).
+  ⚠️ **CLAUDE.md §10.7 의 `graphrag_schema` judge 0.083(최하위)도 같은 캡으로 측정** — 캡 해제
+  재측정 전까지 인용 금지.
+- 신규: [scripts/build_kg_neo4j.py](../scripts/build_kg_neo4j.py) ·
+  [scripts/resolve_entities.py](../scripts/resolve_entities.py) ·
+  `config/docred_schema{,40}.yaml` · `graphrag_schema` 의 `max_triplets_per_chunk` 설정화.
+
 ### 핵심 결과 (누적)
 - **하이브리드 검색이 대체로 최고**, 다중 홉·노이즈가 공통 난점.
 - **GraphRAG는 현재 미결론** — 그래프가 빈약(노드 속성/임베딩/커뮤니티 요약 없음)해 공정 판정 불가(CLAUDE.md §10).
