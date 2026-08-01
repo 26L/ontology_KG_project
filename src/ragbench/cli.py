@@ -5,6 +5,9 @@
 """
 from __future__ import annotations
 
+import os
+import sys
+
 import argparse
 
 from dotenv import load_dotenv
@@ -28,6 +31,54 @@ def _make_backend(args):
     return cfg, build_backend(args.method, cfg, llm, embed)
 
 
+def _corpus_size(data_dir: str) -> int:
+    """코퍼스 디렉토리의 문서 파일 수(하위 디렉토리 포함). 못 세면 0."""
+    try:
+        return sum(1 for _, _, fs in os.walk(data_dir) for f in fs
+                   if f.endswith((".md", ".txt")))
+    except Exception:
+        return 0
+
+
+def _indexed_docs(backend) -> int | None:
+    """인덱스가 실제로 담고 있는 **고유 문서 수**를 센다(못 세면 None).
+
+    왜 필요한가(2026-08-02 사고): §10.7 매트릭스의 10기법 중 3개가 코퍼스의 1~12%만 담긴
+    인덱스로 평가돼 있었다(graphrag·graphrag_schema 는 210문서 중 **2개**). 인덱싱이 중간에
+    끊겨도 저장은 되고, 평가는 그걸 조용히 재사용한다. **"재추출 없이 기존 인덱스 재사용"이
+    가장 위험한 지점**이므로 만든 직후와 쓰기 직전에 각각 센다.
+
+    입력: backend — RagBackend(LlamaIndex 계열이면 docstore 를 들여다본다)
+    출력: 고유 file_name 수. 구조가 달라 못 세면 None(예: HippoRAG)
+    """
+    try:
+        from llama_index.core.storage.docstore import SimpleDocumentStore
+
+        # 인덱스 전체(벡터 포함)를 로드하지 않고 docstore 만 읽는다 — 싸고 실패에 강하다.
+        ds = SimpleDocumentStore.from_persist_dir(backend.persist_dir)
+        files = {n.metadata.get("file_name") for n in ds.docs.values()}
+        files.discard(None)
+        return len(files) or None
+    except Exception:
+        return None
+
+
+def _warn_incomplete(backend, expected: int, where: str) -> None:
+    """인덱스가 코퍼스보다 적게 담고 있으면 경고한다(실패시키지는 않는다).
+
+    입력: backend / expected — 코퍼스 문서 수 / where — 경고 문구에 넣을 맥락
+    출력: 없음(stderr 경고)
+    """
+    got = _indexed_docs(backend)
+    if got is None or expected <= 0 or got >= expected:
+        return
+    print(
+        f"\n⚠️  인덱스 불완전: 코퍼스 {expected}문서 중 **{got}문서**만 담겨 있습니다 ({where}).\n"
+        f"    이 상태로 평가하면 다른 기법과 비교가 성립하지 않습니다. 재인덱싱을 권합니다.",
+        file=sys.stderr,
+    )
+
+
 def cmd_index(args):
     """`index` 서브커맨드 — 문서 디렉토리를 로드해 해당 기법으로 인덱싱·영속화한다.
 
@@ -40,6 +91,7 @@ def cmd_index(args):
     print(f"'{data_dir}' 에서 문서 {len(docs)}개 로드. '{args.method}' 기법으로 인덱싱 중...")
     backend.index(docs)
     print(f"인덱스 저장 완료 → {cfg.storage_dir}/{args.method}")
+    _warn_incomplete(backend, len(docs), "인덱싱 직후")
 
 
 def cmd_query(args):
@@ -80,6 +132,7 @@ def cmd_eval(args):
     from .eval.harness import run_eval
 
     cfg, backend = _make_backend(args)
+    _warn_incomplete(backend, _corpus_size(cfg.data_dir), f"평가 전 · 코퍼스 {cfg.data_dir}")
     judge_llm = build_llm(cfg) if args.judge else None
     items = load_eval_set(args.eval_set)
     print(

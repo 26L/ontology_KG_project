@@ -1,0 +1,18 @@
+# Gemini 엔티티·관계 추출 검증용 — 추출 LLM만 gemini로, 임베딩은 e5 유지(변수 격리).
+llm:
+  provider: google
+  model: gemini-2.5-flash
+  temperature: 0.1
+  max_tokens: 4096
+  thinking: false
+embed:
+  provider: local
+  model: intfloat/multilingual-e5-small
+chunk_size: 1024
+chunk_overlap: 64
+top_k: 4
+data_dir: data/company
+storage_dir: storage_company
+# §10.7 재검증 — 당시 graphrag_schema/graphrag/dynamic 인덱스가 코퍼스의 1~12%만 담고 있었다.
+# gemini_extract.yaml 과 **완전히 동일**하고 storage_dir 만 다르다(우리 커스텀 캡·T-Box 미적용).
+# → 변수는 "인덱스 완전성" 하나.
