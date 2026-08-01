@@ -265,7 +265,17 @@
     **LLM 은 이미 Wikidata 어휘를 알았고 1패스 프롬프트가 장황한 서술형을 유도했을 뿐.**
   - **반대로 엔티티 이득은 온전히 온톨로지 덕**(2패스 효과 0, 추출 엔티티 수도 e2b 와 동일한 3,337).
     T-Box 는 spurious 도 억제(2pass 0.611 → onto 0.579).
-  - 남은 미해결: 온톨로지 패키지 내 **타입 풀 정렬 vs 망라 지시** 분리는 추가 애블레이션 필요.
+  - **★ 요인 분리 완결(08-02)** — 망라 지시만 뺀 팔(`noexh`)로 갈랐다:
+
+    | 축 | 2패스 | **타입 정렬** | **망라 지시** |
+    | --- | --- | --- | --- |
+    | 엔티티 recall | 없음(p=0.63) | **+0.101 (p=5e-74)** | +0.021 (p=2.8e-09) |
+    | +방향+라벨 | +0.059 | **+0.059 (p=1e-59)** | **±0.000 (p=0.69)** |
+
+    **진짜 레버는 "타입 풀을 gold 체계와 정렬"** — 엔티티 이득 83%·라벨의 온톨로지 몫 전부.
+    **"빠짐없이 뽑아라" 지시는 헛수고** — 엔티티 346개 더 뽑지만 엣지·라벨 기여 0, spurious 악화
+    (0.566→0.579). 잡음만 늘렸다. → `noexh` 가 `onto` 의 **상위 호환**(엣지·라벨 동급, spurious 낮음).
+    프롬프트에 망라 지시를 넣는 흔한 관행이 측정에선 값어치가 없었다.
 - 신규: [scripts/diagnose_edge_gap.py](../scripts/diagnose_edge_gap.py) ·
   [scripts/build_docred_tbox.py](../scripts/build_docred_tbox.py) ·
   [methods/graphrag_onto.py](../src/ragbench/methods/graphrag_onto.py) · `config/docred_{tbox.json,onto.yaml}`.

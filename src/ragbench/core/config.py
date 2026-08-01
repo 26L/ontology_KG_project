@@ -53,6 +53,7 @@ class Config:
     tbox_path: str | None = None   # graphrag_onto 전용 — T-Box(클래스·도메인/레인지) JSON 경로
     extract_workers: int = 1       # 그래프 추출 동시성. onto 는 문서당 2회 호출이라 상향 여지
     tbox_repair: bool = False      # 위반 트리플을 역방향이 적합하면 뒤집어 살릴지(애블레이션)
+    extract_exhaustive: bool = True  # graphrag_onto 의 '망라 추출' 지시 사용 여부(요인 분리 애블레이션)
 
     @classmethod
     def load(cls, path: str | None = None) -> "Config":

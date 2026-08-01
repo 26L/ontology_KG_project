@@ -16,3 +16,4 @@ config/docred_gold.json
 storage_docred/
 storage_docred_repair/
 .hf_cache/
+storage_docred_noexh/

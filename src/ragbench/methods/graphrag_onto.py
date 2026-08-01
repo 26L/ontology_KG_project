@@ -68,6 +68,24 @@ PROMPT_ENTITY = (
     "문서:\n{text}\n"
 )
 
+# 애블레이션 — PROMPT_ENTITY 에서 **망라 지시만** 뺀 것(타입 풀 정렬은 유지).
+# onto 의 엔티티 이득(2pass 0.772 → onto 0.894)이 ②타입 정렬 때문인지 ③망라 지시 때문인지
+# 갈라야 한다. 이 프롬프트로 재추출하면 2pass → noexh → onto 계단으로 두 요인이 분리된다.
+PROMPT_ENTITY_TYPED = (
+    "Extract the key entities from the document below.\n\n"
+    "Output ONLY lines in this exact format, no other text:\n"
+    "[엔티티]\n"
+    "name | TYPE | one-line description\n\n"
+    "TYPE must be exactly one of:\n"
+    "  PER  — a person\n"
+    "  ORG  — organization, company, band, team, institution, government body\n"
+    "  LOC  — country, city, state, region, or any geographic place\n"
+    "  TIME — date, year, month, or time period\n"
+    "  NUM  — number, count, quantity, or measurement\n"
+    "  MISC — any other named thing (work of art, event, nationality, language, product)\n\n"
+    "문서:\n{text}\n"
+)
+
 PROMPT_RELATION = (
     "Below is a document and the entities found in it. State the relations that the document "
     "EXPLICITLY supports between these entities.\n\n"
@@ -217,8 +235,9 @@ def _build_onto_extractor_cls():
         tbox_path: str
         num_workers: int = 1
         cache_path: str | None = None
-        repair: bool = False    # 위반 트리플을 역방향이 적합하면 뒤집어 살린다(애블레이션)
-        ontology: bool = True   # False = 대조군(2패스만 적용, 온톨로지 제약 없음)
+        repair: bool = False     # 위반 트리플을 역방향이 적합하면 뒤집어 살린다(애블레이션)
+        ontology: bool = True    # False = 대조군(2패스만 적용, 온톨로지 제약 없음)
+        exhaustive: bool = True  # False = 망라 지시만 제거(타입 정렬은 유지) — 요인 분리용
 
         @classmethod
         def class_name(cls) -> str:
@@ -264,7 +283,10 @@ def _build_onto_extractor_cls():
             입력: text — 청크 본문
             출력: (엔티티[(이름,클래스,설명)], 관계[(출발,P-ID,도착)])
             """
-            p_ent = PROMPT_ENTITY if self.ontology else PROMPT_ENTITY_FREE
+            if not self.ontology:
+                p_ent = PROMPT_ENTITY_FREE
+            else:
+                p_ent = PROMPT_ENTITY if self.exhaustive else PROMPT_ENTITY_TYPED
             ents_raw = parse_lines(await self._ask(p_ent.format(text=text)), 3)
             ents = []
             seen = set()
@@ -422,6 +444,7 @@ class GraphRAGOnto(GraphRAGE2B):
             num_workers=getattr(self.cfg, "extract_workers", 1),
             cache_path=f"{self.persist_dir}_extract.jsonl",
             repair=bool(getattr(self.cfg, "tbox_repair", False)),
+            exhaustive=bool(getattr(self.cfg, "extract_exhaustive", True)),
         )
 
 
