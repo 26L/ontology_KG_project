@@ -636,6 +636,19 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 - 짧은답("linear")은 질문 없이 근거 판정 불가 → **질문도 전달**(초기 버그: 질문 없이 전부 0.0 → 질문 추가 후 정상). 기권·무컨텍스트는 None.
 - **검증**: 틀렸지만 근거있는 답(judge=0·faithful=1)을 정상 분리 포착 — "엉뚱한 근거로 그럴듯하게" 답한 것을 잡는다. faithful≠correct 실증.
 
+**faithfulness 실측 (HotpotQA 다중홉, n=100, 4기법)** — `results/local_eval/{method}_hotpot100_faith.json`
+
+| 기법 | judge | faithful | nDCG@4 | 기권 | 답변judge |
+| --- | --- | --- | --- | --- | --- |
+| raptor | 0.550 | 0.919 | **0.804** | 38% | **0.887** |
+| hybrid | 0.550 | 0.895 | 0.773 | 33% | 0.821 |
+| standard | 0.550 | 0.866 | 0.796 | 33% | 0.821 |
+| bm25 | **0.490** | **0.965** | 0.708 | **43%** | 0.860 |
+
+- **★ faithful 전반 높음(0.87~0.97) → 짧은답 프롬프트가 근거를 강제**함이 실측(환각 억제 검증). 프롬프트 설계의 정당성.
+- **★ bm25 = 최고 faithful(0.965)·최저 judge(0.49)·최다 기권(43%)** → 검색 약해 더 기권하고 답할 때만 근거있게 → **높은 근거성 ≠ 높은 정답성**(faithful⊥judge 완벽 실증).
+- **모든 기법 faithful ≫ judge(0.9 vs 0.5)** → "근거로 답했으나 틀림"이 다중홉 전형 실패양식. raptor 는 답변judge 0.887 로 답할 땐 가장 정확.
+
 **(2) nDCG@4(랭킹 품질)** — [eval/metrics.py](src/ragbench/eval/metrics.py) `retrieval_metrics`. 이진 관련성·log2 감쇠. **비용 0**(기존 결과의 `retrieved` 로 post-hoc). 랭크형만(무랭킹 그래프 2종 제외).
 
 | 기법 | 단일사실(SQuAD) | 다중홉(HotpotQA) | 관계(DocRED) |
