@@ -1,0 +1,828 @@
+- question: What is the performer of Year of tha Boomerang?
+  type: relational
+  relevant_sources:
+  - List_of_songs_recorded_by_Rage_Against_the_Machine_71e892.md
+  answer_keywords:
+  - Against
+  - Machine
+  - Rage
+  - Rocha
+  - Zack
+  - de
+  - la
+  reference_answer: Rage Against the Machine; Zack de la Rocha
+- question: What is the located in the administrative territorial entity of Danish?
+  type: relational
+  relevant_sources:
+  - Great_Belt_Fixed_Link_1b9c82.md
+  answer_keywords:
+  - Denmark
+  reference_answer: Denmark
+- question: What is the country of the United States?
+  type: relational
+  relevant_sources:
+  - U_S_European_Command_State_Partnership_Program_741c3f.md
+  answer_keywords:
+  - S
+  - U
+  reference_answer: U.S.
+- question: What is the publication date of Skylake CPUs?
+  type: relational
+  relevant_sources:
+  - Skylake_microarchitecture_e18a23.md
+  answer_keywords:
+  - '2015'
+  - August
+  reference_answer: August 2015
+- question: What is the part of of Kasavinte Thattamittu?
+  type: relational
+  relevant_sources:
+  - Vineeth_Sreenivasan_d1de1f.md
+  answer_keywords:
+  - Kilichundan
+  - Mampazham
+  reference_answer: Kilichundan Mampazham
+- question: What is the located in the administrative territorial entity of Neighbourhood
+    5?
+  type: relational
+  relevant_sources:
+  - Cy_Becker_Edmonton_38e9a6.md
+  answer_keywords:
+  - Alberta
+  - Canada
+  reference_answer: Alberta; Canada
+- question: What is the instance of of French Resistance?
+  type: relational
+  relevant_sources:
+  - French_Resistance_47a7df.md
+  answer_keywords:
+  - Maquis
+  reference_answer: Maquis
+- question: What is the league or competition of Beijing Shougang?
+  type: relational
+  relevant_sources:
+  - Beijing_Ducks_20aa93.md
+  answer_keywords:
+  - Association
+  - Basketball
+  - CBA
+  - Chinese
+  - Division
+  - North
+  reference_answer: CBA; North Division of the Chinese Basketball Association
+- question: What is the part of of MPs?
+  type: relational
+  relevant_sources:
+  - Jonathan_Sayeed_94bbc6.md
+  answer_keywords:
+  - Parliament
+  reference_answer: Parliament
+- question: What is the applies to jurisdiction of Edmonton City Council?
+  type: relational
+  relevant_sources:
+  - Cy_Becker_Edmonton_38e9a6.md
+  answer_keywords:
+  - City
+  - Edmonton
+  reference_answer: City of Edmonton; Edmonton
+- question: What is the continent of Roosevelt Island?
+  type: relational
+  relevant_sources:
+  - Daniel_Ajayi_Adeniran_1bfff9.md
+  answer_keywords:
+  - America
+  - North
+  reference_answer: North America
+- question: What is the contains the administrative territorial entity of Russia?
+  type: relational
+  relevant_sources:
+  - Lappeenranta_2d3958.md
+  answer_keywords:
+  - Petersburg
+  - St
+  reference_answer: St. Petersburg
+- question: What is the located in the administrative territorial entity of East Coast?
+  type: relational
+  relevant_sources:
+  - Elwood_Buchanan_791cea.md
+  answer_keywords:
+  - American
+  reference_answer: American
+- question: What is the publication date of They Shoot Horses , Do n't They?
+  type: relational
+  relevant_sources:
+  - They_Shoot_Horses_Don_t_They_film_a9650a.md
+  answer_keywords:
+  - '1935'
+  - '1969'
+  reference_answer: 1935; 1969
+- question: What is the located in the administrative territorial entity of Gatineau
+    Rivers?
+  type: relational
+  relevant_sources:
+  - Kitigan_Zibi_21248f.md
+  answer_keywords:
+  - Canada
+  - Quebec
+  reference_answer: Canada; Quebec
+- question: What is the original language of film or TV show of Thira?
+  type: relational
+  relevant_sources:
+  - Vineeth_Sreenivasan_d1de1f.md
+  answer_keywords:
+  - Malayalam
+  - cinema
+  reference_answer: Malayalam cinema
+- question: What is the country of citizenship of Jonathan Sayeed?
+  type: relational
+  relevant_sources:
+  - Jonathan_Sayeed_94bbc6.md
+  answer_keywords:
+  - Kingdom
+  - United
+  reference_answer: United Kingdom
+- question: What is the date of death of Jean Guillaume Bruguière?
+  type: relational
+  relevant_sources:
+  - Christian_Hee_Hwass_c85f76.md
+  answer_keywords:
+  - '1798'
+  reference_answer: '1798'
+- question: What is the located in/on physical feature of Mount Elbert?
+  type: relational
+  relevant_sources:
+  - Independence_Pass_Colorado_6f6927.md
+  answer_keywords:
+  - Mountains
+  - Range
+  - Rocky
+  - Sawatch
+  reference_answer: Rocky Mountains; Sawatch Range
+- question: What is the date of death of Peadar Bracken?
+  type: relational
+  relevant_sources:
+  - Peadar_Bracken_0fe9fd.md
+  answer_keywords:
+  - '19'
+  - '1961'
+  - January
+  reference_answer: January 19 , 1961; January 19, 1961
+- question: What is the author of Life's Little Comedies?
+  type: relational
+  relevant_sources:
+  - Jimmy_Frise_09dc03.md
+  answer_keywords:
+  - Frise
+  - James
+  - Jimmy
+  - Llewellyn
+  reference_answer: James Llewellyn " Jimmy " Frise
+- question: What is the child organization or unit of Ubisoft?
+  type: relational
+  relevant_sources:
+  - Beyond_Good_amp_Evil_video_game_a06291.md
+  answer_keywords:
+  - Pictures
+  - Ubisoft
+  reference_answer: Ubisoft Pictures
+- question: What is the contains the administrative territorial entity of Hubei?
+  type: relational
+  relevant_sources:
+  - Panlongcheng_96b59e.md
+  answer_keywords:
+  - Huangpi
+  - Wuhan
+  reference_answer: Huangpi; Wuhan
+- question: What is the member of of U.S.?
+  type: relational
+  relevant_sources:
+  - U_S_European_Command_State_Partnership_Program_741c3f.md
+  answer_keywords:
+  - NATO
+  reference_answer: NATO
+- question: What is the country of Guantanamo?
+  type: relational
+  relevant_sources:
+  - Abdul_Jabar_Sabet_60ca86.md
+  answer_keywords:
+  - S
+  - U
+  reference_answer: U.S.
+- question: What is the located in the administrative territorial entity of the United
+    States?
+  type: relational
+  relevant_sources:
+  - U_S_European_Command_State_Partnership_Program_741c3f.md
+  answer_keywords:
+  - S
+  - U
+  reference_answer: U.S.
+- question: What is the country of Hunter Pass?
+  type: relational
+  relevant_sources:
+  - Independence_Pass_Colorado_6f6927.md
+  answer_keywords:
+  - States
+  - United
+  reference_answer: the United States
+- question: What is the point in time of The Cry of Dolores?
+  type: relational
+  relevant_sources:
+  - Miguel_Hidalgo_y_Costilla_e3c2e9.md
+  answer_keywords:
+  - '1810'
+  reference_answer: '1810'
+- question: What is the has part(s) of Isles?
+  type: relational
+  relevant_sources:
+  - John_of_Islay_Earl_of_Ross_144f50.md
+  answer_keywords:
+  - Isles
+  - Western
+  reference_answer: Western Isles
+- question: What is the located in the administrative territorial entity of Big Muddy
+    Badlands?
+  type: relational
+  relevant_sources:
+  - Big_Muddy_Creek_Missouri_River_tributary_5b20f3.md
+  answer_keywords:
+  - Canada
+  - Montana
+  - S
+  - Saskatchewan
+  - U
+  reference_answer: Canada; Montana; Saskatchewan; U.S.
+- question: What is the participant of Miss World?
+  type: relational
+  relevant_sources:
+  - Vanya_Mishra_b0ea69.md
+  answer_keywords:
+  - Mishra
+  - Vanya
+  reference_answer: Vanya Mishra
+- question: What is the country of MAPAR?
+  type: relational
+  relevant_sources:
+  - Christine_Razanamahasoa_ad31aa.md
+  answer_keywords:
+  - Malagasy
+  reference_answer: Malagasy
+- question: What is the contains the administrative territorial entity of Spanish?
+  type: relational
+  relevant_sources:
+  - Raimundo_Fern_ndez_Villaverde_Marquis_of_Pozo_Rubi_9019fd.md
+  answer_keywords:
+  - Caldas
+  reference_answer: Caldas
+- question: What is the has part(s) of Parliament?
+  type: relational
+  relevant_sources:
+  - Jonathan_Sayeed_94bbc6.md
+  answer_keywords:
+  - Commons
+  - House
+  - MPs
+  reference_answer: House of Commons; MPs
+- question: What is the country of County Route 501?
+  type: relational
+  relevant_sources:
+  - Bound_Brook_Raritan_River_tributary_d5264d.md
+  answer_keywords:
+  - States
+  - United
+  reference_answer: the United States
+- question: What is the country of Reno?
+  type: relational
+  relevant_sources:
+  - The_Sacramento_Bee_e67b11.md
+  answer_keywords:
+  - States
+  - United
+  reference_answer: the United States
+- question: What is the date of birth of Raymond Maroutian?
+  type: relational
+  relevant_sources:
+  - Raymond_Hermantier_cbe2e1.md
+  answer_keywords:
+  - '13'
+  - '1924'
+  - January
+  reference_answer: 13 January 1924
+- question: What is the country of Sandy Point?
+  type: relational
+  relevant_sources:
+  - Angleton_High_School_bc3f03.md
+  answer_keywords:
+  - States
+  - United
+  reference_answer: United States
+- question: What is the country of Berlin Capitals?
+  type: relational
+  relevant_sources:
+  - Martin_Ulrich_0ac216.md
+  answer_keywords:
+  - Germany
+  reference_answer: Germany
+- question: What is the inception of Latin American School of Medicine?
+  type: relational
+  relevant_sources:
+  - ELAM_Latin_American_School_of_Medicine_Cuba_c2788a.md
+  answer_keywords:
+  - '1999'
+  reference_answer: '1999'
+- question: What is the headquarters location of Tehran University?
+  type: relational
+  relevant_sources:
+  - Hooshang_Seyhoun_6292e4.md
+  answer_keywords:
+  - Tehran
+  reference_answer: Tehran
+- question: What is the country of Oder?
+  type: relational
+  relevant_sources:
+  - Bohum_n_24c7b9.md
+  answer_keywords:
+  - Czech
+  - Poland
+  - Republic
+  reference_answer: Czech Republic; Poland
+- question: What is the contains the administrative territorial entity of Nova Scotia?
+  type: relational
+  relevant_sources:
+  - Rufus_Carter_00083e.md
+  answer_keywords:
+  - County
+  - Cumberland
+  reference_answer: Cumberland County
+- question: What is the country of BBC?
+  type: relational
+  relevant_sources:
+  - Nicky_Ladanowski_c0c3ff.md
+  answer_keywords:
+  - UK
+  reference_answer: UK
+- question: What is the country of Venetian?
+  type: relational
+  relevant_sources:
+  - Faliero_coup_543bd4.md
+  answer_keywords:
+  - Italy
+  reference_answer: Italy
+- question: What is the country of citizenship of Chrysostom Blashkevich?
+  type: relational
+  relevant_sources:
+  - Chrysostom_Blashkevich_80ae44.md
+  answer_keywords:
+  - Federation
+  - Russian
+  reference_answer: Russian; Russian Federation
+- question: What is the located in the administrative territorial entity of Büyük
+    Menderes River?
+  type: relational
+  relevant_sources:
+  - Tire_zmir_610ff1.md
+  answer_keywords:
+  - Turkey
+  reference_answer: Turkey
+- question: What is the country of Lasalle?
+  type: relational
+  relevant_sources:
+  - Vicente_Genaro_de_Quesada_aaebd1.md
+  answer_keywords:
+  - French
+  reference_answer: French
+- question: 'What is the developer of Titanfall : Assault?'
+  type: relational
+  relevant_sources:
+  - Titanfall_Assault_378e17.md
+  answer_keywords:
+  - City
+  - Particle
+  - Respawn
+  reference_answer: Particle City; Respawn
+- question: What is the country of Senate?
+  type: relational
+  relevant_sources:
+  - United_States_Ambassadors_appointed_by_Donald_Trum_bd8101.md
+  answer_keywords:
+  - States
+  - United
+  reference_answer: United States; the United States
+- question: What is the military branch of Torpedo Squadron 8?
+  type: relational
+  relevant_sources:
+  - Robert_K_Huntington_1e1c20.md
+  answer_keywords:
+  - Navy
+  - States
+  - United
+  reference_answer: the United States Navy
+- question: What is the dissolved, abolished or demolished date of Soviet Union?
+  type: relational
+  relevant_sources:
+  - U_S_European_Command_State_Partnership_Program_741c3f.md
+  answer_keywords:
+  - '1991'
+  - '26'
+  - December
+  reference_answer: December 26, 1991
+- question: What is the publication date of Walking Far from Home?
+  type: relational
+  relevant_sources:
+  - Kiss_Each_Other_Clean_8ec5d0.md
+  answer_keywords:
+  - '2011'
+  - '25'
+  - '26'
+  - January
+  - November
+  reference_answer: January 25 , 2011; November 26
+- question: What is the located in the administrative territorial entity of Connecticut?
+  type: relational
+  relevant_sources:
+  - List_of_colleges_and_universities_in_Connecticut_dfd49c.md
+  answer_keywords:
+  - S
+  - U
+  reference_answer: U.S.
+- question: What is the located in the administrative territorial entity of Flemish
+    Belgian?
+  type: relational
+  relevant_sources:
+  - Paul_Beli_n_8d31d6.md
+  answer_keywords:
+  - Belgium
+  reference_answer: Belgium
+- question: What is the part of of Inland Sea?
+  type: relational
+  relevant_sources:
+  - Osaka_Bay_144ea3.md
+  answer_keywords:
+  - Ocean
+  - Pacific
+  reference_answer: Pacific Ocean
+- question: What is the located in the administrative territorial entity of British
+    Columbia?
+  type: relational
+  relevant_sources:
+  - CKNL_FM_02bd27.md
+  answer_keywords:
+  - Canada
+  - Canadian
+  reference_answer: Canada; Canadian
+- question: What is the subclass of of World Champion?
+  type: relational
+  relevant_sources:
+  - Tigran_Petrosian_09a4fa.md
+  answer_keywords:
+  - Championship
+  - World
+  reference_answer: World Championship
+- question: What is the date of death of Carl Gösta Björn Joachim von der Esch?
+  type: relational
+  relevant_sources:
+  - Bj_rn_von_der_Esch_926986.md
+  answer_keywords:
+  - '10'
+  - '2010'
+  - March
+  reference_answer: 10 March 2010
+- question: What is the country of Seto Inland Sea National Park?
+  type: relational
+  relevant_sources:
+  - Osaka_Bay_144ea3.md
+  answer_keywords:
+  - Japan
+  reference_answer: Japan
+- question: What is the member of political party of Adachi Kenzō?
+  type: relational
+  relevant_sources:
+  - Kokumin_D_mei_190c96.md
+  answer_keywords:
+  - D
+  - Kokumin
+  - mei
+  reference_answer: Kokumin Dōmei
+- question: What is the father of Yi Seok?
+  type: relational
+  relevant_sources:
+  - Yi_Seok_de93d5.md
+  answer_keywords:
+  - Kang
+  - Prince
+  - Yi
+  reference_answer: Prince Yi Kang
+- question: What is the has part(s) of Wrangell Mountains?
+  type: relational
+  relevant_sources:
+  - Regal_Mountain_05b4d9.md
+  answer_keywords:
+  - Atna
+  - Blackburn
+  - Mount
+  - Mountain
+  - Peaks
+  - Regal
+  reference_answer: Atna Peaks; Mount Blackburn; Regal Mountain
+- question: What is the country of citizenship of Tadhg Kennelly?
+  type: relational
+  relevant_sources:
+  - Irish_experiment_6ec16d.md
+  answer_keywords:
+  - Ireland
+  - Irishman
+  reference_answer: Ireland; Irishman
+- question: What is the subclass of of Silvan?
+  type: relational
+  relevant_sources:
+  - Silvan_Elves_1dc68f.md
+  answer_keywords:
+  - Elves
+  reference_answer: Elves
+- question: What is the publication date of Ludwig²?
+  type: relational
+  relevant_sources:
+  - Christopher_Franke_170800.md
+  answer_keywords:
+  - '2005'
+  reference_answer: '2005'
+- question: What is the point in time of Xuanwu Gate?
+  type: relational
+  relevant_sources:
+  - Li_Jiancheng_3036d4.md
+  answer_keywords:
+  - '626'
+  reference_answer: '626'
+- question: What is the publication date of Load?
+  type: relational
+  relevant_sources:
+  - Load_album_e40dd7.md
+  answer_keywords:
+  - '1996'
+  - '4'
+  - June
+  reference_answer: June 4, 1996
+- question: What is the located in the administrative territorial entity of U.S. Congress?
+  type: relational
+  relevant_sources:
+  - Amos_Hochstein_8e4a5d.md
+  answer_keywords:
+  - S
+  - U
+  reference_answer: U.S.
+- question: What is the creator of Lórien?
+  type: relational
+  relevant_sources:
+  - Silvan_Elves_1dc68f.md
+  answer_keywords:
+  - J
+  - R
+  - Tolkien
+  reference_answer: J.R.R.; Tolkien
+- question: What is the performer of Between Five and Seven?
+  type: relational
+  relevant_sources:
+  - Between_Five_and_Seven_031be3.md
+  answer_keywords:
+  - Gorka
+  - John
+  reference_answer: John Gorka
+- question: What is the participated in conflict of Walloon Guard?
+  type: relational
+  relevant_sources:
+  - Vicente_Genaro_de_Quesada_aaebd1.md
+  answer_keywords:
+  - Peninsular
+  - War
+  reference_answer: Peninsular War
+- question: What is the creator of Guerrillero Heroico?
+  type: relational
+  relevant_sources:
+  - Bombtrack_0538ae.md
+  answer_keywords:
+  - Alberto
+  - Korda
+  reference_answer: Alberto Korda
+- question: What is the country of citizenship of Asif Ali Zardari?
+  type: relational
+  relevant_sources:
+  - Memogate_Pakistan_4556c3.md
+  answer_keywords:
+  - Pakistani
+  reference_answer: Pakistani
+- question: What is the country of Milk River?
+  type: relational
+  relevant_sources:
+  - Big_Muddy_Creek_Missouri_River_tributary_5b20f3.md
+  answer_keywords:
+  - Canada
+  reference_answer: Canada
+- question: What is the located in the administrative territorial entity of National
+    Security?
+  type: relational
+  relevant_sources:
+  - Memogate_Pakistan_4556c3.md
+  answer_keywords:
+  - US
+  reference_answer: US
+- question: What is the contains the administrative territorial entity of Czech Republic?
+  type: relational
+  relevant_sources:
+  - Bohum_n_24c7b9.md
+  answer_keywords:
+  - Cieszyn
+  - District
+  - Karvin
+  - Moravian
+  - Region
+  - Silesia
+  - Silesian
+  reference_answer: Cieszyn Silesia; Karviná District; Moravian - Silesian Region
+- question: What is the located in the administrative territorial entity of Senate?
+  type: relational
+  relevant_sources:
+  - United_States_Ambassadors_appointed_by_Donald_Trum_bd8101.md
+  answer_keywords:
+  - States
+  - United
+  reference_answer: United States; the United States
+- question: What is the located in the administrative territorial entity of Fall Out
+    Boy?
+  type: relational
+  relevant_sources:
+  - Young_Wild_Things_Tour_2a4a64.md
+  answer_keywords:
+  - America
+  reference_answer: America
+- question: What is the educated at of David Bohigian?
+  type: relational
+  relevant_sources:
+  - David_Bohigian_ef5941.md
+  answer_keywords:
+  - Lee
+  - University
+  - Washington
+  reference_answer: Washington & Lee; Washington University
+- question: What is the country of Chiesa Matrice?
+  type: relational
+  relevant_sources:
+  - Mola_di_Bari_90b792.md
+  answer_keywords:
+  - Italian
+  reference_answer: Italian
+- question: What is the cast member of Epitaph?
+  type: relational
+  relevant_sources:
+  - Ko_Joo_yeon_5f15ce.md
+  answer_keywords:
+  - Joo
+  - Ko
+  - yeon
+  reference_answer: Ko Joo-yeon
+- question: What is the date of birth of Leandro Mbomio Nsue Edú-Aguong?
+  type: relational
+  relevant_sources:
+  - Leandro_Mbomio_Nsue_4ec131.md
+  answer_keywords:
+  - '1938'
+  - '5'
+  - January
+  reference_answer: 5 January 1938
+- question: What is the publisher of The Secret of Monkey Island?
+  type: relational
+  relevant_sources:
+  - Guybrush_Threepwood_9e327b.md
+  answer_keywords:
+  - LucasArts
+  reference_answer: LucasArts
+- question: What is the applies to jurisdiction of Phraya Manopakorn Nititada?
+  type: relational
+  relevant_sources:
+  - List_of_Prime_Ministers_of_Thailand_ef37c1.md
+  answer_keywords:
+  - Thailand
+  reference_answer: Thailand
+- question: What is the contains the administrative territorial entity of Mexico?
+  type: relational
+  relevant_sources:
+  - Malpai_Borderlands_3da703.md
+  answer_keywords:
+  - Chihuahua
+  - Sonora
+  reference_answer: Chihuahua; Sonora
+- question: What is the located in the administrative territorial entity of Clark
+    Lake?
+  type: relational
+  relevant_sources:
+  - Clark_Lake_Gogebic_County_Michigan_028e6a.md
+  answer_keywords:
+  - County
+  - Gogebic
+  - Michigan
+  - S
+  - U
+  reference_answer: Gogebic County; Michigan; U.S.
+- question: What is the located in the administrative territorial entity of Cape Town?
+  type: relational
+  relevant_sources:
+  - Think_Bike_acd949.md
+  answer_keywords:
+  - Africa
+  - South
+  reference_answer: South Africa
+- question: What is the located in the administrative territorial entity of Lake Saimaa?
+  type: relational
+  relevant_sources:
+  - Lappeenranta_2d3958.md
+  answer_keywords:
+  - Finnish
+  - Karelia
+  - South
+  reference_answer: Finnish; South Karelia
+- question: What is the has part(s) of US Army?
+  type: relational
+  relevant_sources:
+  - Camp_Caves_1a2ee7.md
+  answer_keywords:
+  - 24th
+  - Division
+  - Infantry
+  reference_answer: 24th Infantry Division
+- question: What is the country of Courier - Journal?
+  type: relational
+  relevant_sources:
+  - Samuel_C_Brightman_0f6587.md
+  answer_keywords:
+  - American
+  reference_answer: American
+- question: What is the located in the administrative territorial entity of Liberal?
+  type: relational
+  relevant_sources:
+  - Vicente_Genaro_de_Quesada_aaebd1.md
+  answer_keywords:
+  - Spanish
+  reference_answer: Spanish
+- question: What is the point in time of Battle of Homs?
+  type: relational
+  relevant_sources:
+  - First_Battle_of_Homs_1244d6.md
+  answer_keywords:
+  - '10'
+  - '1260'
+  - December
+  reference_answer: December 10, 1260
+- question: What is the country of citizenship of Ding Yang?
+  type: relational
+  relevant_sources:
+  - Luan_Bo_07d237.md
+  answer_keywords:
+  - China
+  reference_answer: China
+- question: What is the notable work of Kurt Vonnegut?
+  type: relational
+  relevant_sources:
+  - Historiographic_metafiction_e815ef.md
+  answer_keywords:
+  - Five
+  - Slaughterhouse
+  reference_answer: Slaughterhouse - Five
+- question: What is the legislative body of Australia?
+  type: relational
+  relevant_sources:
+  - Australia_Chile_Free_Trade_Agreement_14c210.md
+  answer_keywords:
+  - Australian
+  - Parliament
+  reference_answer: Australian Parliament
+- question: What is the country of GSACUS?
+  type: relational
+  relevant_sources:
+  - Great_South_Australian_Coastal_Upwelling_System_12fbef.md
+  answer_keywords:
+  - Australia
+  reference_answer: Australia
+- question: What is the located in the administrative territorial entity of Interstate
+    680?
+  type: relational
+  relevant_sources:
+  - Sunol_Valley_3fe87f.md
+  answer_keywords:
+  - California
+  - States
+  - United
+  reference_answer: California; United States
+- question: What is the present in work of George Tucker?
+  type: relational
+  relevant_sources:
+  - Scott_Porter_aaeef4.md
+  answer_keywords:
+  - Dixie
+  - Hart
+  reference_answer: Hart of Dixie
+- question: What is the country of Metropolitan City of Bari?
+  type: relational
+  relevant_sources:
+  - Mola_di_Bari_90b792.md
+  answer_keywords:
+  - Italian
+  reference_answer: Italian

@@ -1,0 +1,19 @@
+# 온톨로지 애블레이션 대조군 — e2b 를 2패스로 쪼개기만(온톨로지 제약 없음).
+# docred_graph.yaml / docred_onto.yaml 과 LLM·임베딩·청킹·top_k 동일 → 변수는 "패스 수" 하나.
+llm:
+  provider: google
+  model: gemini-2.5-flash
+  temperature: 0.1
+  max_tokens: 4096
+  thinking: false
+embed:
+  provider: local
+  model: intfloat/multilingual-e5-small
+chunk_size: 1024
+chunk_overlap: 64
+top_k: 4
+data_dir: data/docred
+storage_dir: storage_docred
+extract_lang: en
+extract_workers: 4
+answer_style: short   # 공개벤치 EM/F1·judge 비교용 — 평면 3종(docred400.yaml)과 동일 조건

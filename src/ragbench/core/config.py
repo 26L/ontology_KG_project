@@ -50,6 +50,9 @@ class Config:
     hipporag_llm_model: str | None = None     # 내부 LLM 모델. 기본 cfg.llm.model. NIM: meta/llama-3.3-70b-instruct
     hipporag_llm_key_env: str | None = None   # 내부 LLM API키 환경변수명. 기본 GEMINI_API_KEY. NIM: NVIDIA_API_KEY
     hipporag_openie_workers: int = 0           # OpenIE 동시성 상한(0=미적용). RPM 초과 청크 누락 방지용
+    tbox_path: str | None = None   # graphrag_onto 전용 — T-Box(클래스·도메인/레인지) JSON 경로
+    extract_workers: int = 1       # 그래프 추출 동시성. onto 는 문서당 2회 호출이라 상향 여지
+    tbox_repair: bool = False      # 위반 트리플을 역방향이 적합하면 뒤집어 살릴지(애블레이션)
 
     @classmethod
     def load(cls, path: str | None = None) -> "Config":

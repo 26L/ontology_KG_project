@@ -1,0 +1,2981 @@
+{
+ "source": "tonytan48/Re-DocRED[train]",
+ "min_count": 1,
+ "classes": [
+  "LOC",
+  "MISC",
+  "NUM",
+  "ORG",
+  "PER",
+  "TIME"
+ ],
+ "relations": {
+  "P131": {
+   "label": "located in the administrative territorial entity",
+   "count": 20402,
+   "domain": {
+    "LOC": 15093,
+    "ORG": 5114,
+    "MISC": 181,
+    "PER": 14
+   },
+   "range": {
+    "LOC": 20264,
+    "ORG": 88,
+    "MISC": 47,
+    "PER": 3
+   },
+   "pairs": {
+    "LOC|LOC": 14982,
+    "ORG|LOC": 5091,
+    "MISC|LOC": 178,
+    "LOC|ORG": 65,
+    "LOC|MISC": 44,
+    "ORG|ORG": 20,
+    "PER|LOC": 13,
+    "LOC|PER": 2,
+    "ORG|MISC": 2,
+    "MISC|ORG": 2,
+    "MISC|MISC": 1,
+    "PER|ORG": 1,
+    "ORG|PER": 1
+   }
+  },
+  "P17": {
+   "label": "country",
+   "count": 14401,
+   "domain": {
+    "LOC": 9129,
+    "ORG": 3958,
+    "MISC": 1228,
+    "PER": 69,
+    "TIME": 10,
+    "NUM": 7
+   },
+   "range": {
+    "LOC": 14257,
+    "MISC": 84,
+    "ORG": 59,
+    "PER": 1
+   },
+   "pairs": {
+    "LOC|LOC": 9037,
+    "ORG|LOC": 3920,
+    "MISC|LOC": 1214,
+    "PER|LOC": 69,
+    "LOC|MISC": 52,
+    "LOC|ORG": 39,
+    "ORG|MISC": 24,
+    "ORG|ORG": 14,
+    "TIME|LOC": 10,
+    "MISC|MISC": 8,
+    "NUM|LOC": 7,
+    "MISC|ORG": 6,
+    "LOC|PER": 1
+   }
+  },
+  "P27": {
+   "label": "country of citizenship",
+   "count": 4665,
+   "domain": {
+    "PER": 4588,
+    "LOC": 34,
+    "ORG": 28,
+    "MISC": 15
+   },
+   "range": {
+    "LOC": 4576,
+    "MISC": 47,
+    "ORG": 36,
+    "PER": 6
+   },
+   "pairs": {
+    "PER|LOC": 4499,
+    "PER|MISC": 47,
+    "PER|ORG": 36,
+    "LOC|LOC": 34,
+    "ORG|LOC": 28,
+    "MISC|LOC": 15,
+    "PER|PER": 6
+   }
+  },
+  "P150": {
+   "label": "contains the administrative territorial entity",
+   "count": 3369,
+   "domain": {
+    "LOC": 3312,
+    "ORG": 47,
+    "MISC": 9,
+    "PER": 1
+   },
+   "range": {
+    "LOC": 3333,
+    "ORG": 25,
+    "MISC": 8,
+    "PER": 3
+   },
+   "pairs": {
+    "LOC|LOC": 3277,
+    "ORG|LOC": 46,
+    "LOC|ORG": 24,
+    "MISC|LOC": 9,
+    "LOC|MISC": 8,
+    "LOC|PER": 3,
+    "PER|LOC": 1,
+    "ORG|ORG": 1
+   }
+  },
+  "P800": {
+   "label": "notable work",
+   "count": 3055,
+   "domain": {
+    "PER": 2169,
+    "ORG": 813,
+    "MISC": 65,
+    "LOC": 8
+   },
+   "range": {
+    "MISC": 2853,
+    "PER": 155,
+    "ORG": 24,
+    "LOC": 20,
+    "TIME": 2,
+    "NUM": 1
+   },
+   "pairs": {
+    "PER|MISC": 1975,
+    "ORG|MISC": 808,
+    "PER|PER": 151,
+    "MISC|MISC": 62,
+    "PER|ORG": 21,
+    "PER|LOC": 20,
+    "LOC|MISC": 8,
+    "ORG|ORG": 2,
+    "MISC|PER": 2,
+    "ORG|PER": 2,
+    "MISC|ORG": 1,
+    "ORG|TIME": 1,
+    "PER|NUM": 1,
+    "PER|TIME": 1
+   }
+  },
+  "P527": {
+   "label": "has part(s)",
+   "count": 2313,
+   "domain": {
+    "ORG": 903,
+    "MISC": 838,
+    "LOC": 535,
+    "PER": 25,
+    "TIME": 12
+   },
+   "range": {
+    "MISC": 782,
+    "PER": 665,
+    "LOC": 609,
+    "ORG": 246,
+    "TIME": 10,
+    "NUM": 1
+   },
+   "pairs": {
+    "MISC|MISC": 716,
+    "ORG|PER": 611,
+    "LOC|LOC": 502,
+    "ORG|ORG": 216,
+    "MISC|LOC": 62,
+    "MISC|PER": 45,
+    "ORG|LOC": 41,
+    "ORG|MISC": 35,
+    "LOC|ORG": 17,
+    "LOC|MISC": 16,
+    "PER|MISC": 14,
+    "MISC|ORG": 13,
+    "PER|PER": 9,
+    "TIME|TIME": 9,
+    "PER|LOC": 2,
+    "TIME|LOC": 2,
+    "MISC|NUM": 1,
+    "MISC|TIME": 1,
+    "TIME|MISC": 1
+   }
+  },
+  "P361": {
+   "label": "part of",
+   "count": 2112,
+   "domain": {
+    "PER": 663,
+    "LOC": 608,
+    "MISC": 588,
+    "ORG": 243,
+    "TIME": 10
+   },
+   "range": {
+    "ORG": 902,
+    "MISC": 651,
+    "LOC": 533,
+    "PER": 14,
+    "TIME": 12
+   },
+   "pairs": {
+    "PER|ORG": 611,
+    "MISC|MISC": 536,
+    "LOC|LOC": 502,
+    "ORG|ORG": 216,
+    "LOC|MISC": 61,
+    "PER|MISC": 43,
+    "LOC|ORG": 41,
+    "MISC|ORG": 34,
+    "ORG|LOC": 17,
+    "MISC|LOC": 14,
+    "ORG|MISC": 10,
+    "PER|PER": 9,
+    "TIME|TIME": 9,
+    "MISC|PER": 3,
+    "LOC|PER": 2,
+    "LOC|TIME": 2,
+    "TIME|MISC": 1,
+    "MISC|TIME": 1
+   }
+  },
+  "P175": {
+   "label": "performer",
+   "count": 1773,
+   "domain": {
+    "MISC": 1629,
+    "PER": 128,
+    "ORG": 15,
+    "TIME": 1
+   },
+   "range": {
+    "PER": 904,
+    "ORG": 805,
+    "MISC": 57,
+    "LOC": 7
+   },
+   "pairs": {
+    "MISC|ORG": 800,
+    "MISC|PER": 766,
+    "PER|PER": 126,
+    "MISC|MISC": 56,
+    "ORG|PER": 12,
+    "MISC|LOC": 7,
+    "ORG|ORG": 2,
+    "PER|ORG": 2,
+    "ORG|MISC": 1,
+    "TIME|ORG": 1
+   }
+  },
+  "P577": {
+   "label": "publication date",
+   "count": 1621,
+   "domain": {
+    "MISC": 1596,
+    "ORG": 13,
+    "PER": 9,
+    "LOC": 3
+   },
+   "range": {
+    "TIME": 1621
+   },
+   "pairs": {
+    "MISC|TIME": 1596,
+    "ORG|TIME": 13,
+    "PER|TIME": 9,
+    "LOC|TIME": 3
+   }
+  },
+  "P463": {
+   "label": "member of",
+   "count": 1299,
+   "domain": {
+    "PER": 993,
+    "LOC": 266,
+    "ORG": 37,
+    "MISC": 3
+   },
+   "range": {
+    "ORG": 1213,
+    "LOC": 45,
+    "MISC": 33,
+    "PER": 8
+   },
+   "pairs": {
+    "PER|ORG": 933,
+    "LOC|ORG": 245,
+    "ORG|ORG": 32,
+    "PER|MISC": 31,
+    "PER|LOC": 21,
+    "LOC|LOC": 20,
+    "PER|PER": 8,
+    "ORG|LOC": 4,
+    "MISC|ORG": 3,
+    "LOC|MISC": 1,
+    "ORG|MISC": 1
+   }
+  },
+  "P1001": {
+   "label": "applies to jurisdiction",
+   "count": 1207,
+   "domain": {
+    "PER": 600,
+    "ORG": 515,
+    "MISC": 73,
+    "LOC": 19
+   },
+   "range": {
+    "LOC": 1160,
+    "ORG": 37,
+    "MISC": 10
+   },
+   "pairs": {
+    "PER|LOC": 584,
+    "ORG|LOC": 488,
+    "MISC|LOC": 70,
+    "ORG|ORG": 23,
+    "LOC|LOC": 18,
+    "PER|ORG": 12,
+    "ORG|MISC": 4,
+    "PER|MISC": 4,
+    "MISC|ORG": 2,
+    "MISC|MISC": 1,
+    "LOC|MISC": 1
+   }
+  },
+  "P569": {
+   "label": "date of birth",
+   "count": 1172,
+   "domain": {
+    "PER": 1161,
+    "LOC": 4,
+    "MISC": 4,
+    "ORG": 2,
+    "NUM": 1
+   },
+   "range": {
+    "TIME": 1172
+   },
+   "pairs": {
+    "PER|TIME": 1161,
+    "LOC|TIME": 4,
+    "MISC|TIME": 4,
+    "ORG|TIME": 2,
+    "NUM|TIME": 1
+   }
+  },
+  "P710": {
+   "label": "participant",
+   "count": 1168,
+   "domain": {
+    "MISC": 1134,
+    "LOC": 17,
+    "ORG": 15,
+    "TIME": 1,
+    "NUM": 1
+   },
+   "range": {
+    "PER": 614,
+    "ORG": 277,
+    "LOC": 234,
+    "MISC": 43
+   },
+   "pairs": {
+    "MISC|PER": 599,
+    "MISC|ORG": 274,
+    "MISC|LOC": 219,
+    "MISC|MISC": 42,
+    "LOC|LOC": 8,
+    "LOC|PER": 7,
+    "ORG|PER": 7,
+    "ORG|LOC": 7,
+    "LOC|ORG": 2,
+    "TIME|MISC": 1,
+    "NUM|PER": 1,
+    "ORG|ORG": 1
+   }
+  },
+  "P1344": {
+   "label": "participant in",
+   "count": 1168,
+   "domain": {
+    "PER": 614,
+    "ORG": 277,
+    "LOC": 234,
+    "MISC": 43
+   },
+   "range": {
+    "MISC": 1134,
+    "LOC": 17,
+    "ORG": 15,
+    "TIME": 1,
+    "NUM": 1
+   },
+   "pairs": {
+    "PER|MISC": 599,
+    "ORG|MISC": 274,
+    "LOC|MISC": 219,
+    "MISC|MISC": 42,
+    "LOC|LOC": 8,
+    "PER|LOC": 7,
+    "PER|ORG": 7,
+    "LOC|ORG": 7,
+    "ORG|LOC": 2,
+    "MISC|TIME": 1,
+    "PER|NUM": 1,
+    "ORG|ORG": 1
+   }
+  },
+  "P570": {
+   "label": "date of death",
+   "count": 1000,
+   "domain": {
+    "PER": 988,
+    "MISC": 5,
+    "LOC": 4,
+    "ORG": 2,
+    "NUM": 1
+   },
+   "range": {
+    "TIME": 999,
+    "LOC": 1
+   },
+   "pairs": {
+    "PER|TIME": 988,
+    "MISC|TIME": 5,
+    "LOC|TIME": 4,
+    "ORG|TIME": 1,
+    "NUM|TIME": 1,
+    "ORG|LOC": 1
+   }
+  },
+  "P495": {
+   "label": "country of origin",
+   "count": 948,
+   "domain": {
+    "MISC": 935,
+    "PER": 13
+   },
+   "range": {
+    "LOC": 944,
+    "MISC": 3,
+    "ORG": 1
+   },
+   "pairs": {
+    "MISC|LOC": 931,
+    "PER|LOC": 13,
+    "MISC|MISC": 3,
+    "MISC|ORG": 1
+   }
+  },
+  "P264": {
+   "label": "record label",
+   "count": 923,
+   "domain": {
+    "MISC": 538,
+    "PER": 254,
+    "ORG": 129,
+    "LOC": 2
+   },
+   "range": {
+    "ORG": 896,
+    "MISC": 21,
+    "LOC": 4,
+    "PER": 2
+   },
+   "pairs": {
+    "MISC|ORG": 524,
+    "PER|ORG": 247,
+    "ORG|ORG": 123,
+    "MISC|MISC": 10,
+    "PER|MISC": 7,
+    "ORG|MISC": 4,
+    "MISC|LOC": 3,
+    "LOC|ORG": 2,
+    "MISC|PER": 1,
+    "ORG|PER": 1,
+    "ORG|LOC": 1
+   }
+  },
+  "P161": {
+   "label": "cast member",
+   "count": 919,
+   "domain": {
+    "MISC": 884,
+    "PER": 23,
+    "ORG": 7,
+    "LOC": 4,
+    "TIME": 1
+   },
+   "range": {
+    "PER": 915,
+    "MISC": 3,
+    "LOC": 1
+   },
+   "pairs": {
+    "MISC|PER": 882,
+    "PER|PER": 21,
+    "ORG|PER": 7,
+    "LOC|PER": 4,
+    "PER|MISC": 2,
+    "TIME|PER": 1,
+    "MISC|LOC": 1,
+    "MISC|MISC": 1
+   }
+  },
+  "P571": {
+   "label": "inception",
+   "count": 868,
+   "domain": {
+    "ORG": 461,
+    "LOC": 226,
+    "MISC": 177,
+    "PER": 3,
+    "TIME": 1
+   },
+   "range": {
+    "TIME": 867,
+    "LOC": 1
+   },
+   "pairs": {
+    "ORG|TIME": 461,
+    "LOC|TIME": 225,
+    "MISC|TIME": 177,
+    "PER|TIME": 3,
+    "TIME|TIME": 1,
+    "LOC|LOC": 1
+   }
+  },
+  "P30": {
+   "label": "continent",
+   "count": 761,
+   "domain": {
+    "LOC": 739,
+    "ORG": 16,
+    "MISC": 5,
+    "PER": 1
+   },
+   "range": {
+    "LOC": 759,
+    "ORG": 2
+   },
+   "pairs": {
+    "LOC|LOC": 737,
+    "ORG|LOC": 16,
+    "MISC|LOC": 5,
+    "LOC|ORG": 2,
+    "PER|LOC": 1
+   }
+  },
+  "P3373": {
+   "label": "sibling",
+   "count": 712,
+   "domain": {
+    "PER": 706,
+    "ORG": 2,
+    "LOC": 2,
+    "MISC": 2
+   },
+   "range": {
+    "PER": 706,
+    "ORG": 2,
+    "LOC": 2,
+    "MISC": 2
+   },
+   "pairs": {
+    "PER|PER": 702,
+    "ORG|ORG": 2,
+    "PER|LOC": 2,
+    "LOC|PER": 2,
+    "MISC|PER": 2,
+    "PER|MISC": 2
+   }
+  },
+  "P40": {
+   "label": "child",
+   "count": 703,
+   "domain": {
+    "PER": 678,
+    "MISC": 14,
+    "LOC": 9,
+    "ORG": 2
+   },
+   "range": {
+    "PER": 686,
+    "MISC": 14,
+    "LOC": 2,
+    "ORG": 1
+   },
+   "pairs": {
+    "PER|PER": 671,
+    "MISC|MISC": 9,
+    "LOC|PER": 8,
+    "PER|MISC": 5,
+    "MISC|PER": 5,
+    "ORG|PER": 2,
+    "PER|ORG": 1,
+    "LOC|LOC": 1,
+    "PER|LOC": 1
+   }
+  },
+  "P19": {
+   "label": "place of birth",
+   "count": 692,
+   "domain": {
+    "PER": 687,
+    "LOC": 4,
+    "MISC": 1
+   },
+   "range": {
+    "LOC": 691,
+    "ORG": 1
+   },
+   "pairs": {
+    "PER|LOC": 686,
+    "LOC|LOC": 4,
+    "PER|ORG": 1,
+    "MISC|LOC": 1
+   }
+  },
+  "P1441": {
+   "label": "present in work",
+   "count": 669,
+   "domain": {
+    "PER": 606,
+    "MISC": 32,
+    "ORG": 17,
+    "LOC": 14
+   },
+   "range": {
+    "MISC": 638,
+    "PER": 19,
+    "LOC": 11,
+    "TIME": 1
+   },
+   "pairs": {
+    "PER|MISC": 580,
+    "MISC|MISC": 27,
+    "ORG|MISC": 17,
+    "PER|PER": 15,
+    "LOC|MISC": 14,
+    "PER|LOC": 10,
+    "MISC|PER": 4,
+    "MISC|LOC": 1,
+    "PER|TIME": 1
+   }
+  },
+  "P26": {
+   "label": "spouse",
+   "count": 640,
+   "domain": {
+    "PER": 631,
+    "MISC": 5,
+    "LOC": 3,
+    "ORG": 1
+   },
+   "range": {
+    "PER": 631,
+    "MISC": 5,
+    "LOC": 3,
+    "ORG": 1
+   },
+   "pairs": {
+    "PER|PER": 622,
+    "MISC|PER": 5,
+    "PER|MISC": 5,
+    "PER|LOC": 3,
+    "LOC|PER": 3,
+    "PER|ORG": 1,
+    "ORG|PER": 1
+   }
+  },
+  "P607": {
+   "label": "participated in conflict",
+   "count": 575,
+   "domain": {
+    "PER": 286,
+    "ORG": 233,
+    "MISC": 32,
+    "LOC": 24
+   },
+   "range": {
+    "MISC": 564,
+    "LOC": 9,
+    "TIME": 1,
+    "ORG": 1
+   },
+   "pairs": {
+    "PER|MISC": 278,
+    "ORG|MISC": 231,
+    "MISC|MISC": 31,
+    "LOC|MISC": 24,
+    "PER|LOC": 7,
+    "ORG|LOC": 2,
+    "MISC|TIME": 1,
+    "PER|ORG": 1
+   }
+  },
+  "P156": {
+   "label": "followed by",
+   "count": 506,
+   "domain": {
+    "MISC": 401,
+    "ORG": 54,
+    "LOC": 45,
+    "TIME": 6
+   },
+   "range": {
+    "MISC": 395,
+    "ORG": 59,
+    "LOC": 45,
+    "TIME": 6,
+    "PER": 1
+   },
+   "pairs": {
+    "MISC|MISC": 393,
+    "ORG|ORG": 54,
+    "LOC|LOC": 42,
+    "TIME|TIME": 6,
+    "MISC|ORG": 4,
+    "MISC|LOC": 3,
+    "LOC|MISC": 2,
+    "MISC|PER": 1,
+    "LOC|ORG": 1
+   }
+  },
+  "P155": {
+   "label": "follows",
+   "count": 506,
+   "domain": {
+    "MISC": 395,
+    "ORG": 59,
+    "LOC": 45,
+    "TIME": 6,
+    "PER": 1
+   },
+   "range": {
+    "MISC": 401,
+    "ORG": 54,
+    "LOC": 45,
+    "TIME": 6
+   },
+   "pairs": {
+    "MISC|MISC": 393,
+    "ORG|ORG": 54,
+    "LOC|LOC": 42,
+    "TIME|TIME": 6,
+    "ORG|MISC": 4,
+    "LOC|MISC": 3,
+    "MISC|LOC": 2,
+    "PER|MISC": 1,
+    "ORG|LOC": 1
+   }
+  },
+  "P69": {
+   "label": "educated at",
+   "count": 503,
+   "domain": {
+    "PER": 503
+   },
+   "range": {
+    "ORG": 468,
+    "LOC": 34,
+    "PER": 1
+   },
+   "pairs": {
+    "PER|ORG": 468,
+    "PER|LOC": 34,
+    "PER|PER": 1
+   }
+  },
+  "P50": {
+   "label": "author",
+   "count": 489,
+   "domain": {
+    "MISC": 467,
+    "PER": 14,
+    "LOC": 4,
+    "ORG": 3,
+    "TIME": 1
+   },
+   "range": {
+    "PER": 485,
+    "MISC": 2,
+    "LOC": 1,
+    "ORG": 1
+   },
+   "pairs": {
+    "MISC|PER": 463,
+    "PER|PER": 14,
+    "LOC|PER": 4,
+    "ORG|PER": 3,
+    "MISC|MISC": 2,
+    "MISC|LOC": 1,
+    "MISC|ORG": 1,
+    "TIME|PER": 1
+   }
+  },
+  "P22": {
+   "label": "father",
+   "count": 466,
+   "domain": {
+    "PER": 458,
+    "MISC": 5,
+    "LOC": 2,
+    "ORG": 1
+   },
+   "range": {
+    "PER": 453,
+    "MISC": 6,
+    "LOC": 5,
+    "ORG": 2
+   },
+   "pairs": {
+    "PER|PER": 450,
+    "PER|LOC": 4,
+    "MISC|MISC": 4,
+    "PER|ORG": 2,
+    "PER|MISC": 2,
+    "ORG|PER": 1,
+    "LOC|LOC": 1,
+    "MISC|PER": 1,
+    "LOC|PER": 1
+   }
+  },
+  "P400": {
+   "label": "platform",
+   "count": 460,
+   "domain": {
+    "MISC": 448,
+    "PER": 10,
+    "ORG": 1,
+    "LOC": 1
+   },
+   "range": {
+    "MISC": 450,
+    "ORG": 9,
+    "NUM": 1
+   },
+   "pairs": {
+    "MISC|MISC": 438,
+    "PER|MISC": 10,
+    "MISC|ORG": 9,
+    "MISC|NUM": 1,
+    "ORG|MISC": 1,
+    "LOC|MISC": 1
+   }
+  },
+  "P206": {
+   "label": "located in or next to body of water",
+   "count": 431,
+   "domain": {
+    "LOC": 423,
+    "ORG": 5,
+    "MISC": 2,
+    "NUM": 1
+   },
+   "range": {
+    "LOC": 429,
+    "PER": 1,
+    "ORG": 1
+   },
+   "pairs": {
+    "LOC|LOC": 421,
+    "ORG|LOC": 5,
+    "MISC|LOC": 2,
+    "LOC|PER": 1,
+    "LOC|ORG": 1,
+    "NUM|LOC": 1
+   }
+  },
+  "P108": {
+   "label": "employer",
+   "count": 421,
+   "domain": {
+    "PER": 421
+   },
+   "range": {
+    "ORG": 403,
+    "LOC": 15,
+    "MISC": 3
+   },
+   "pairs": {
+    "PER|ORG": 403,
+    "PER|LOC": 15,
+    "PER|MISC": 3
+   }
+  },
+  "P170": {
+   "label": "creator",
+   "count": 410,
+   "domain": {
+    "PER": 208,
+    "MISC": 181,
+    "LOC": 15,
+    "ORG": 5,
+    "TIME": 1
+   },
+   "range": {
+    "PER": 386,
+    "ORG": 24
+   },
+   "pairs": {
+    "PER|PER": 193,
+    "MISC|PER": 173,
+    "PER|ORG": 15,
+    "LOC|PER": 15,
+    "MISC|ORG": 8,
+    "ORG|PER": 4,
+    "ORG|ORG": 1,
+    "TIME|PER": 1
+   }
+  },
+  "P102": {
+   "label": "member of political party",
+   "count": 403,
+   "domain": {
+    "PER": 397,
+    "LOC": 4,
+    "MISC": 1,
+    "ORG": 1
+   },
+   "range": {
+    "ORG": 392,
+    "MISC": 8,
+    "PER": 2,
+    "LOC": 1
+   },
+   "pairs": {
+    "PER|ORG": 387,
+    "PER|MISC": 8,
+    "LOC|ORG": 4,
+    "MISC|ORG": 1,
+    "PER|LOC": 1,
+    "PER|PER": 1,
+    "ORG|PER": 1
+   }
+  },
+  "P178": {
+   "label": "developer",
+   "count": 402,
+   "domain": {
+    "MISC": 390,
+    "ORG": 7,
+    "PER": 4,
+    "LOC": 1
+   },
+   "range": {
+    "ORG": 380,
+    "PER": 21,
+    "MISC": 1
+   },
+   "pairs": {
+    "MISC|ORG": 368,
+    "MISC|PER": 21,
+    "ORG|ORG": 7,
+    "PER|ORG": 4,
+    "LOC|ORG": 1,
+    "MISC|MISC": 1
+   }
+  },
+  "P127": {
+   "label": "owned by",
+   "count": 389,
+   "domain": {
+    "ORG": 211,
+    "MISC": 111,
+    "LOC": 66,
+    "PER": 1
+   },
+   "range": {
+    "ORG": 351,
+    "LOC": 18,
+    "PER": 15,
+    "MISC": 5
+   },
+   "pairs": {
+    "ORG|ORG": 198,
+    "MISC|ORG": 105,
+    "LOC|ORG": 47,
+    "LOC|LOC": 16,
+    "ORG|PER": 9,
+    "MISC|PER": 3,
+    "MISC|MISC": 3,
+    "LOC|PER": 3,
+    "ORG|LOC": 2,
+    "ORG|MISC": 2,
+    "PER|ORG": 1
+   }
+  },
+  "P54": {
+   "label": "member of sports team",
+   "count": 379,
+   "domain": {
+    "PER": 367,
+    "NUM": 9,
+    "ORG": 3
+   },
+   "range": {
+    "ORG": 357,
+    "LOC": 17,
+    "MISC": 2,
+    "PER": 2,
+    "TIME": 1
+   },
+   "pairs": {
+    "PER|ORG": 348,
+    "PER|LOC": 16,
+    "NUM|ORG": 6,
+    "ORG|ORG": 3,
+    "PER|MISC": 1,
+    "PER|PER": 1,
+    "NUM|LOC": 1,
+    "NUM|PER": 1,
+    "NUM|MISC": 1,
+    "PER|TIME": 1
+   }
+  },
+  "P674": {
+   "label": "characters",
+   "count": 370,
+   "domain": {
+    "MISC": 346,
+    "PER": 15,
+    "LOC": 8,
+    "TIME": 1
+   },
+   "range": {
+    "PER": 350,
+    "MISC": 18,
+    "ORG": 2
+   },
+   "pairs": {
+    "MISC|PER": 330,
+    "MISC|MISC": 14,
+    "PER|PER": 11,
+    "LOC|PER": 8,
+    "PER|MISC": 4,
+    "MISC|ORG": 2,
+    "TIME|PER": 1
+   }
+  },
+  "P6": {
+   "label": "head of government",
+   "count": 368,
+   "domain": {
+    "LOC": 364,
+    "ORG": 4
+   },
+   "range": {
+    "PER": 362,
+    "LOC": 3,
+    "MISC": 2,
+    "ORG": 1
+   },
+   "pairs": {
+    "LOC|PER": 358,
+    "ORG|PER": 4,
+    "LOC|LOC": 3,
+    "LOC|MISC": 2,
+    "LOC|ORG": 1
+   }
+  },
+  "P1412": {
+   "label": "languages spoken, written or signed",
+   "count": 366,
+   "domain": {
+    "PER": 353,
+    "LOC": 11,
+    "MISC": 2
+   },
+   "range": {
+    "MISC": 243,
+    "LOC": 122,
+    "ORG": 1
+   },
+   "pairs": {
+    "PER|MISC": 236,
+    "PER|LOC": 116,
+    "LOC|MISC": 6,
+    "LOC|LOC": 5,
+    "MISC|MISC": 1,
+    "MISC|LOC": 1,
+    "PER|ORG": 1
+   }
+  },
+  "P140": {
+   "label": "religion or worldview",
+   "count": 357,
+   "domain": {
+    "PER": 260,
+    "ORG": 48,
+    "LOC": 42,
+    "MISC": 7
+   },
+   "range": {
+    "ORG": 323,
+    "LOC": 21,
+    "MISC": 13
+   },
+   "pairs": {
+    "PER|ORG": 232,
+    "ORG|ORG": 46,
+    "LOC|ORG": 38,
+    "PER|LOC": 16,
+    "PER|MISC": 12,
+    "MISC|ORG": 7,
+    "LOC|LOC": 4,
+    "ORG|MISC": 1,
+    "ORG|LOC": 1
+   }
+  },
+  "P118": {
+   "label": "league or competition",
+   "count": 356,
+   "domain": {
+    "ORG": 336,
+    "LOC": 10,
+    "PER": 7,
+    "MISC": 3
+   },
+   "range": {
+    "ORG": 314,
+    "MISC": 36,
+    "LOC": 6
+   },
+   "pairs": {
+    "ORG|ORG": 297,
+    "ORG|MISC": 33,
+    "LOC|ORG": 8,
+    "ORG|LOC": 6,
+    "PER|ORG": 6,
+    "MISC|ORG": 3,
+    "LOC|MISC": 2,
+    "PER|MISC": 1
+   }
+  },
+  "P57": {
+   "label": "director",
+   "count": 341,
+   "domain": {
+    "MISC": 331,
+    "PER": 4,
+    "LOC": 3,
+    "ORG": 3
+   },
+   "range": {
+    "PER": 341
+   },
+   "pairs": {
+    "MISC|PER": 331,
+    "PER|PER": 4,
+    "LOC|PER": 3,
+    "ORG|PER": 3
+   }
+  },
+  "P166": {
+   "label": "award received",
+   "count": 340,
+   "domain": {
+    "PER": 284,
+    "MISC": 47,
+    "LOC": 5,
+    "ORG": 4
+   },
+   "range": {
+    "MISC": 331,
+    "ORG": 9
+   },
+   "pairs": {
+    "PER|MISC": 279,
+    "MISC|MISC": 43,
+    "PER|ORG": 5,
+    "LOC|MISC": 5,
+    "ORG|MISC": 4,
+    "MISC|ORG": 4
+   }
+  },
+  "P276": {
+   "label": "location",
+   "count": 336,
+   "domain": {
+    "MISC": 334,
+    "LOC": 1,
+    "ORG": 1
+   },
+   "range": {
+    "LOC": 327,
+    "ORG": 6,
+    "MISC": 3
+   },
+   "pairs": {
+    "MISC|LOC": 327,
+    "MISC|ORG": 4,
+    "MISC|MISC": 3,
+    "LOC|ORG": 1,
+    "ORG|ORG": 1
+   }
+  },
+  "P194": {
+   "label": "legislative body",
+   "count": 305,
+   "domain": {
+    "LOC": 290,
+    "ORG": 14,
+    "MISC": 1
+   },
+   "range": {
+    "ORG": 295,
+    "MISC": 7,
+    "LOC": 3
+   },
+   "pairs": {
+    "LOC|ORG": 280,
+    "ORG|ORG": 14,
+    "LOC|MISC": 7,
+    "LOC|LOC": 3,
+    "MISC|ORG": 1
+   }
+  },
+  "P123": {
+   "label": "publisher",
+   "count": 298,
+   "domain": {
+    "MISC": 276,
+    "PER": 12,
+    "ORG": 8,
+    "LOC": 2
+   },
+   "range": {
+    "ORG": 273,
+    "MISC": 15,
+    "PER": 9,
+    "LOC": 1
+   },
+   "pairs": {
+    "MISC|ORG": 254,
+    "MISC|MISC": 15,
+    "PER|ORG": 12,
+    "MISC|PER": 7,
+    "ORG|ORG": 5,
+    "ORG|PER": 2,
+    "LOC|ORG": 2,
+    "ORG|LOC": 1
+   }
+  },
+  "P706": {
+   "label": "located in/on physical feature",
+   "count": 293,
+   "domain": {
+    "LOC": 280,
+    "MISC": 8,
+    "ORG": 3,
+    "NUM": 2
+   },
+   "range": {
+    "LOC": 292,
+    "MISC": 1
+   },
+   "pairs": {
+    "LOC|LOC": 279,
+    "MISC|LOC": 8,
+    "ORG|LOC": 3,
+    "NUM|LOC": 2,
+    "LOC|MISC": 1
+   }
+  },
+  "P35": {
+   "label": "head of state",
+   "count": 292,
+   "domain": {
+    "LOC": 280,
+    "ORG": 8,
+    "MISC": 4
+   },
+   "range": {
+    "PER": 287,
+    "ORG": 2,
+    "LOC": 2,
+    "MISC": 1
+   },
+   "pairs": {
+    "LOC|PER": 275,
+    "ORG|PER": 8,
+    "MISC|PER": 4,
+    "LOC|ORG": 2,
+    "LOC|LOC": 2,
+    "LOC|MISC": 1
+   }
+  },
+  "P20": {
+   "label": "place of death",
+   "count": 281,
+   "domain": {
+    "PER": 278,
+    "LOC": 2,
+    "MISC": 1
+   },
+   "range": {
+    "LOC": 274,
+    "MISC": 6,
+    "ORG": 1
+   },
+   "pairs": {
+    "PER|LOC": 271,
+    "PER|MISC": 6,
+    "LOC|LOC": 2,
+    "PER|ORG": 1,
+    "MISC|LOC": 1
+   }
+  },
+  "P37": {
+   "label": "official language",
+   "count": 281,
+   "domain": {
+    "LOC": 260,
+    "ORG": 12,
+    "MISC": 8,
+    "PER": 1
+   },
+   "range": {
+    "MISC": 205,
+    "LOC": 74,
+    "ORG": 2
+   },
+   "pairs": {
+    "LOC|MISC": 191,
+    "LOC|LOC": 67,
+    "ORG|MISC": 11,
+    "MISC|LOC": 5,
+    "MISC|MISC": 3,
+    "LOC|ORG": 2,
+    "ORG|LOC": 1,
+    "PER|LOC": 1
+   }
+  },
+  "P449": {
+   "label": "original broadcaster",
+   "count": 264,
+   "domain": {
+    "MISC": 246,
+    "PER": 11,
+    "LOC": 4,
+    "ORG": 3
+   },
+   "range": {
+    "ORG": 227,
+    "MISC": 36,
+    "LOC": 1
+   },
+   "pairs": {
+    "MISC|ORG": 211,
+    "MISC|MISC": 34,
+    "PER|ORG": 10,
+    "LOC|ORG": 4,
+    "ORG|ORG": 2,
+    "MISC|LOC": 1,
+    "ORG|MISC": 1,
+    "PER|MISC": 1
+   }
+  },
+  "P159": {
+   "label": "headquarters location",
+   "count": 263,
+   "domain": {
+    "ORG": 232,
+    "LOC": 16,
+    "MISC": 14,
+    "PER": 1
+   },
+   "range": {
+    "LOC": 257,
+    "ORG": 3,
+    "MISC": 3
+   },
+   "pairs": {
+    "ORG|LOC": 230,
+    "LOC|LOC": 14,
+    "MISC|LOC": 12,
+    "LOC|ORG": 2,
+    "MISC|MISC": 2,
+    "PER|LOC": 1,
+    "ORG|MISC": 1,
+    "ORG|ORG": 1
+   }
+  },
+  "P162": {
+   "label": "producer",
+   "count": 249,
+   "domain": {
+    "MISC": 243,
+    "ORG": 3,
+    "PER": 3
+   },
+   "range": {
+    "PER": 235,
+    "ORG": 10,
+    "MISC": 4
+   },
+   "pairs": {
+    "MISC|PER": 231,
+    "MISC|ORG": 10,
+    "ORG|PER": 3,
+    "MISC|MISC": 2,
+    "PER|MISC": 2,
+    "PER|PER": 1
+   }
+  },
+  "P179": {
+   "label": "part of the series",
+   "count": 245,
+   "domain": {
+    "MISC": 238,
+    "ORG": 3,
+    "PER": 2,
+    "NUM": 1,
+    "LOC": 1
+   },
+   "range": {
+    "MISC": 231,
+    "PER": 11,
+    "LOC": 2,
+    "ORG": 1
+   },
+   "pairs": {
+    "MISC|MISC": 224,
+    "MISC|PER": 11,
+    "ORG|MISC": 3,
+    "MISC|LOC": 2,
+    "PER|MISC": 2,
+    "NUM|MISC": 1,
+    "MISC|ORG": 1,
+    "LOC|MISC": 1
+   }
+  },
+  "P136": {
+   "label": "genre",
+   "count": 239,
+   "domain": {
+    "PER": 133,
+    "MISC": 73,
+    "ORG": 32,
+    "TIME": 1
+   },
+   "range": {
+    "MISC": 225,
+    "LOC": 7,
+    "ORG": 6,
+    "TIME": 1
+   },
+   "pairs": {
+    "PER|MISC": 123,
+    "MISC|MISC": 71,
+    "ORG|MISC": 30,
+    "PER|LOC": 6,
+    "PER|ORG": 3,
+    "ORG|ORG": 2,
+    "MISC|ORG": 1,
+    "MISC|LOC": 1,
+    "PER|TIME": 1,
+    "TIME|MISC": 1
+   }
+  },
+  "P58": {
+   "label": "screenwriter",
+   "count": 237,
+   "domain": {
+    "MISC": 234,
+    "PER": 2,
+    "LOC": 1
+   },
+   "range": {
+    "PER": 237
+   },
+   "pairs": {
+    "MISC|PER": 234,
+    "PER|PER": 2,
+    "LOC|PER": 1
+   }
+  },
+  "P355": {
+   "label": "child organization or unit",
+   "count": 230,
+   "domain": {
+    "ORG": 221,
+    "LOC": 4,
+    "PER": 3,
+    "MISC": 2
+   },
+   "range": {
+    "ORG": 197,
+    "MISC": 27,
+    "LOC": 5,
+    "PER": 1
+   },
+   "pairs": {
+    "ORG|ORG": 191,
+    "ORG|MISC": 25,
+    "ORG|LOC": 4,
+    "LOC|ORG": 3,
+    "PER|MISC": 2,
+    "MISC|ORG": 2,
+    "PER|ORG": 1,
+    "LOC|LOC": 1,
+    "ORG|PER": 1
+   }
+  },
+  "P749": {
+   "label": "parent organization or unit",
+   "count": 230,
+   "domain": {
+    "ORG": 197,
+    "MISC": 27,
+    "LOC": 5,
+    "PER": 1
+   },
+   "range": {
+    "ORG": 221,
+    "LOC": 4,
+    "PER": 3,
+    "MISC": 2
+   },
+   "pairs": {
+    "ORG|ORG": 191,
+    "MISC|ORG": 25,
+    "LOC|ORG": 4,
+    "ORG|LOC": 3,
+    "MISC|PER": 2,
+    "ORG|MISC": 2,
+    "ORG|PER": 1,
+    "LOC|LOC": 1,
+    "PER|ORG": 1
+   }
+  },
+  "P31": {
+   "label": "instance of",
+   "count": 225,
+   "domain": {
+    "MISC": 142,
+    "ORG": 52,
+    "LOC": 29,
+    "PER": 2
+   },
+   "range": {
+    "MISC": 151,
+    "ORG": 51,
+    "LOC": 23
+   },
+   "pairs": {
+    "MISC|MISC": 138,
+    "ORG|ORG": 40,
+    "LOC|LOC": 20,
+    "ORG|MISC": 9,
+    "LOC|ORG": 5,
+    "LOC|MISC": 4,
+    "MISC|ORG": 4,
+    "ORG|LOC": 3,
+    "PER|ORG": 2
+   }
+  },
+  "P580": {
+   "label": "start time",
+   "count": 222,
+   "domain": {
+    "MISC": 204,
+    "ORG": 9,
+    "LOC": 7,
+    "TIME": 1,
+    "PER": 1
+   },
+   "range": {
+    "TIME": 222
+   },
+   "pairs": {
+    "MISC|TIME": 204,
+    "ORG|TIME": 9,
+    "LOC|TIME": 7,
+    "TIME|TIME": 1,
+    "PER|TIME": 1
+   }
+  },
+  "P937": {
+   "label": "work location",
+   "count": 204,
+   "domain": {
+    "PER": 201,
+    "ORG": 1,
+    "LOC": 1,
+    "MISC": 1
+   },
+   "range": {
+    "LOC": 192,
+    "ORG": 11,
+    "PER": 1
+   },
+   "pairs": {
+    "PER|LOC": 190,
+    "PER|ORG": 11,
+    "ORG|LOC": 1,
+    "LOC|PER": 1,
+    "MISC|LOC": 1
+   }
+  },
+  "P112": {
+   "label": "founder",
+   "count": 204,
+   "domain": {
+    "ORG": 151,
+    "MISC": 27,
+    "LOC": 15,
+    "PER": 11
+   },
+   "range": {
+    "PER": 181,
+    "ORG": 9,
+    "MISC": 9,
+    "LOC": 5
+   },
+   "pairs": {
+    "ORG|PER": 140,
+    "MISC|PER": 26,
+    "LOC|PER": 13,
+    "PER|MISC": 9,
+    "ORG|ORG": 7,
+    "ORG|LOC": 4,
+    "PER|PER": 2,
+    "LOC|LOC": 1,
+    "LOC|ORG": 1,
+    "MISC|ORG": 1
+   }
+  },
+  "P403": {
+   "label": "mouth of the watercourse",
+   "count": 200,
+   "domain": {
+    "LOC": 199,
+    "ORG": 1
+   },
+   "range": {
+    "LOC": 200
+   },
+   "pairs": {
+    "LOC|LOC": 199,
+    "ORG|LOC": 1
+   }
+  },
+  "P137": {
+   "label": "operator",
+   "count": 192,
+   "domain": {
+    "LOC": 80,
+    "MISC": 79,
+    "ORG": 32,
+    "PER": 1
+   },
+   "range": {
+    "ORG": 181,
+    "LOC": 9,
+    "MISC": 2
+   },
+   "pairs": {
+    "MISC|ORG": 76,
+    "LOC|ORG": 73,
+    "ORG|ORG": 31,
+    "LOC|LOC": 7,
+    "MISC|MISC": 2,
+    "ORG|LOC": 1,
+    "PER|ORG": 1,
+    "MISC|LOC": 1
+   }
+  },
+  "P585": {
+   "label": "point in time",
+   "count": 191,
+   "domain": {
+    "MISC": 174,
+    "LOC": 12,
+    "ORG": 4,
+    "PER": 1
+   },
+   "range": {
+    "TIME": 191
+   },
+   "pairs": {
+    "MISC|TIME": 174,
+    "LOC|TIME": 12,
+    "ORG|TIME": 4,
+    "PER|TIME": 1
+   }
+  },
+  "P241": {
+   "label": "military branch",
+   "count": 191,
+   "domain": {
+    "PER": 165,
+    "ORG": 22,
+    "MISC": 2,
+    "LOC": 2
+   },
+   "range": {
+    "ORG": 184,
+    "LOC": 6,
+    "PER": 1
+   },
+   "pairs": {
+    "PER|ORG": 160,
+    "ORG|ORG": 20,
+    "PER|LOC": 4,
+    "ORG|LOC": 2,
+    "MISC|ORG": 2,
+    "LOC|ORG": 2,
+    "PER|PER": 1
+   }
+  },
+  "P576": {
+   "label": "dissolved, abolished or demolished date",
+   "count": 181,
+   "domain": {
+    "ORG": 102,
+    "LOC": 60,
+    "MISC": 18,
+    "PER": 1
+   },
+   "range": {
+    "TIME": 181
+   },
+   "pairs": {
+    "ORG|TIME": 102,
+    "LOC|TIME": 60,
+    "MISC|TIME": 18,
+    "PER|TIME": 1
+   }
+  },
+  "P1376": {
+   "label": "capital of",
+   "count": 178,
+   "domain": {
+    "LOC": 176,
+    "PER": 1,
+    "ORG": 1
+   },
+   "range": {
+    "LOC": 173,
+    "ORG": 4,
+    "MISC": 1
+   },
+   "pairs": {
+    "LOC|LOC": 171,
+    "LOC|ORG": 4,
+    "LOC|MISC": 1,
+    "PER|LOC": 1,
+    "ORG|LOC": 1
+   }
+  },
+  "P36": {
+   "label": "capital",
+   "count": 178,
+   "domain": {
+    "LOC": 173,
+    "ORG": 4,
+    "MISC": 1
+   },
+   "range": {
+    "LOC": 176,
+    "PER": 1,
+    "ORG": 1
+   },
+   "pairs": {
+    "LOC|LOC": 171,
+    "ORG|LOC": 4,
+    "MISC|LOC": 1,
+    "LOC|PER": 1,
+    "LOC|ORG": 1
+   }
+  },
+  "P205": {
+   "label": "basin country",
+   "count": 174,
+   "domain": {
+    "LOC": 174
+   },
+   "range": {
+    "LOC": 169,
+    "ORG": 3,
+    "MISC": 1,
+    "PER": 1
+   },
+   "pairs": {
+    "LOC|LOC": 169,
+    "LOC|ORG": 3,
+    "LOC|MISC": 1,
+    "LOC|PER": 1
+   }
+  },
+  "P86": {
+   "label": "composer",
+   "count": 171,
+   "domain": {
+    "MISC": 169,
+    "PER": 1,
+    "NUM": 1
+   },
+   "range": {
+    "PER": 171
+   },
+   "pairs": {
+    "MISC|PER": 169,
+    "PER|PER": 1,
+    "NUM|PER": 1
+   }
+  },
+  "P25": {
+   "label": "mother",
+   "count": 168,
+   "domain": {
+    "PER": 163,
+    "MISC": 5
+   },
+   "range": {
+    "PER": 161,
+    "MISC": 7
+   },
+   "pairs": {
+    "PER|PER": 161,
+    "MISC|MISC": 5,
+    "PER|MISC": 2
+   }
+  },
+  "P172": {
+   "label": "ethnic group",
+   "count": 155,
+   "domain": {
+    "LOC": 102,
+    "PER": 52,
+    "ORG": 1
+   },
+   "range": {
+    "LOC": 88,
+    "ORG": 57,
+    "MISC": 10
+   },
+   "pairs": {
+    "LOC|LOC": 56,
+    "LOC|ORG": 37,
+    "PER|LOC": 32,
+    "PER|ORG": 19,
+    "LOC|MISC": 9,
+    "PER|MISC": 1,
+    "ORG|ORG": 1
+   }
+  },
+  "P272": {
+   "label": "production company",
+   "count": 152,
+   "domain": {
+    "MISC": 138,
+    "PER": 7,
+    "ORG": 5,
+    "LOC": 2
+   },
+   "range": {
+    "ORG": 147,
+    "MISC": 4,
+    "PER": 1
+   },
+   "pairs": {
+    "MISC|ORG": 134,
+    "PER|ORG": 6,
+    "ORG|ORG": 5,
+    "MISC|MISC": 3,
+    "LOC|ORG": 2,
+    "PER|MISC": 1,
+    "MISC|PER": 1
+   }
+  },
+  "P279": {
+   "label": "subclass of",
+   "count": 152,
+   "domain": {
+    "MISC": 103,
+    "ORG": 44,
+    "LOC": 4,
+    "PER": 1
+   },
+   "range": {
+    "MISC": 97,
+    "ORG": 45,
+    "LOC": 9,
+    "NUM": 1
+   },
+   "pairs": {
+    "MISC|MISC": 92,
+    "ORG|ORG": 41,
+    "MISC|LOC": 8,
+    "MISC|ORG": 2,
+    "LOC|ORG": 2,
+    "LOC|MISC": 2,
+    "ORG|MISC": 2,
+    "MISC|NUM": 1,
+    "ORG|LOC": 1,
+    "PER|MISC": 1
+   }
+  },
+  "P488": {
+   "label": "chairperson",
+   "count": 145,
+   "domain": {
+    "ORG": 141,
+    "MISC": 3,
+    "LOC": 1
+   },
+   "range": {
+    "PER": 145
+   },
+   "pairs": {
+    "ORG|PER": 141,
+    "MISC|PER": 3,
+    "LOC|PER": 1
+   }
+  },
+  "P176": {
+   "label": "manufacturer",
+   "count": 144,
+   "domain": {
+    "MISC": 140,
+    "ORG": 2,
+    "LOC": 1,
+    "PER": 1
+   },
+   "range": {
+    "ORG": 138,
+    "LOC": 6
+   },
+   "pairs": {
+    "MISC|ORG": 134,
+    "MISC|LOC": 6,
+    "ORG|ORG": 2,
+    "LOC|ORG": 1,
+    "PER|ORG": 1
+   }
+  },
+  "P171": {
+   "label": "parent taxon",
+   "count": 117,
+   "domain": {
+    "MISC": 111,
+    "LOC": 6
+   },
+   "range": {
+    "MISC": 112,
+    "LOC": 5
+   },
+   "pairs": {
+    "MISC|MISC": 107,
+    "LOC|MISC": 5,
+    "MISC|LOC": 4,
+    "LOC|LOC": 1
+   }
+  },
+  "P364": {
+   "label": "original language of film or TV show",
+   "count": 107,
+   "domain": {
+    "MISC": 98,
+    "LOC": 5,
+    "PER": 4
+   },
+   "range": {
+    "MISC": 61,
+    "LOC": 45,
+    "ORG": 1
+   },
+   "pairs": {
+    "MISC|MISC": 55,
+    "MISC|LOC": 43,
+    "LOC|MISC": 3,
+    "PER|MISC": 3,
+    "PER|LOC": 1,
+    "LOC|LOC": 1,
+    "LOC|ORG": 1
+   }
+  },
+  "P582": {
+   "label": "end time",
+   "count": 105,
+   "domain": {
+    "MISC": 99,
+    "ORG": 5,
+    "TIME": 1
+   },
+   "range": {
+    "TIME": 105
+   },
+   "pairs": {
+    "MISC|TIME": 99,
+    "ORG|TIME": 5,
+    "TIME|TIME": 1
+   }
+  },
+  "P740": {
+   "label": "location of formation",
+   "count": 102,
+   "domain": {
+    "ORG": 93,
+    "MISC": 5,
+    "PER": 2,
+    "LOC": 2
+   },
+   "range": {
+    "LOC": 100,
+    "TIME": 1,
+    "ORG": 1
+   },
+   "pairs": {
+    "ORG|LOC": 91,
+    "MISC|LOC": 5,
+    "PER|LOC": 2,
+    "LOC|LOC": 2,
+    "ORG|TIME": 1,
+    "ORG|ORG": 1
+   }
+  },
+  "P1366": {
+   "label": "replaced by",
+   "count": 96,
+   "domain": {
+    "LOC": 71,
+    "ORG": 19,
+    "MISC": 6
+   },
+   "range": {
+    "LOC": 73,
+    "ORG": 18,
+    "MISC": 5
+   },
+   "pairs": {
+    "LOC|LOC": 70,
+    "ORG|ORG": 15,
+    "MISC|MISC": 4,
+    "ORG|LOC": 3,
+    "MISC|ORG": 2,
+    "LOC|ORG": 1,
+    "ORG|MISC": 1
+   }
+  },
+  "P1365": {
+   "label": "replaces",
+   "count": 96,
+   "domain": {
+    "LOC": 73,
+    "ORG": 18,
+    "MISC": 5
+   },
+   "range": {
+    "LOC": 71,
+    "ORG": 19,
+    "MISC": 6
+   },
+   "pairs": {
+    "LOC|LOC": 70,
+    "ORG|ORG": 15,
+    "MISC|MISC": 4,
+    "LOC|ORG": 3,
+    "ORG|MISC": 2,
+    "ORG|LOC": 1,
+    "MISC|ORG": 1
+   }
+  },
+  "P840": {
+   "label": "P840",
+   "count": 83,
+   "domain": {
+    "MISC": 76,
+    "LOC": 3,
+    "PER": 2,
+    "ORG": 2
+   },
+   "range": {
+    "LOC": 82,
+    "ORG": 1
+   },
+   "pairs": {
+    "MISC|LOC": 76,
+    "PER|LOC": 2,
+    "ORG|LOC": 2,
+    "LOC|LOC": 2,
+    "LOC|ORG": 1
+   }
+  },
+  "P676": {
+   "label": "lyricist",
+   "count": 79,
+   "domain": {
+    "MISC": 79
+   },
+   "range": {
+    "PER": 78,
+    "ORG": 1
+   },
+   "pairs": {
+    "MISC|PER": 78,
+    "MISC|ORG": 1
+   }
+  },
+  "P551": {
+   "label": "residence",
+   "count": 66,
+   "domain": {
+    "PER": 64,
+    "ORG": 2
+   },
+   "range": {
+    "LOC": 64,
+    "ORG": 2
+   },
+   "pairs": {
+    "PER|LOC": 62,
+    "PER|ORG": 2,
+    "ORG|LOC": 2
+   }
+  },
+  "P1056": {
+   "label": "product or material produced",
+   "count": 65,
+   "domain": {
+    "ORG": 65
+   },
+   "range": {
+    "MISC": 59,
+    "ORG": 6
+   },
+   "pairs": {
+    "ORG|MISC": 59,
+    "ORG|ORG": 6
+   }
+  },
+  "P1336": {
+   "label": "territory claimed by",
+   "count": 59,
+   "domain": {
+    "LOC": 57,
+    "PER": 1,
+    "ORG": 1
+   },
+   "range": {
+    "LOC": 53,
+    "ORG": 4,
+    "MISC": 2
+   },
+   "pairs": {
+    "LOC|LOC": 51,
+    "LOC|ORG": 4,
+    "LOC|MISC": 2,
+    "PER|LOC": 1,
+    "ORG|LOC": 1
+   }
+  },
+  "P39": {
+   "label": "position held",
+   "count": 49,
+   "domain": {
+    "PER": 49
+   },
+   "range": {
+    "MISC": 30,
+    "ORG": 12,
+    "PER": 4,
+    "LOC": 3
+   },
+   "pairs": {
+    "PER|MISC": 30,
+    "PER|ORG": 12,
+    "PER|PER": 4,
+    "PER|LOC": 3
+   }
+  },
+  "P737": {
+   "label": "P737",
+   "count": 22,
+   "domain": {
+    "PER": 15,
+    "MISC": 6,
+    "ORG": 1
+   },
+   "range": {
+    "PER": 16,
+    "MISC": 5,
+    "ORG": 1
+   },
+   "pairs": {
+    "PER|PER": 15,
+    "MISC|MISC": 5,
+    "MISC|PER": 1,
+    "ORG|ORG": 1
+   }
+  },
+  "P807": {
+   "label": "P807",
+   "count": 8,
+   "domain": {
+    "LOC": 6,
+    "ORG": 2
+   },
+   "range": {
+    "LOC": 6,
+    "ORG": 2
+   },
+   "pairs": {
+    "LOC|LOC": 6,
+    "ORG|ORG": 2
+   }
+  },
+  "P190": {
+   "label": "P190",
+   "count": 8,
+   "domain": {
+    "LOC": 8
+   },
+   "range": {
+    "LOC": 8
+   },
+   "pairs": {
+    "LOC|LOC": 8
+   }
+  },
+  "P1198": {
+   "label": "P1198",
+   "count": 2,
+   "domain": {
+    "LOC": 2
+   },
+   "range": {
+    "NUM": 1,
+    "TIME": 1
+   },
+   "pairs": {
+    "LOC|NUM": 1,
+    "LOC|TIME": 1
+   }
+  }
+ },
+ "allowed_by_pair": {
+  "LOC|LOC": [
+   "P131",
+   "P17",
+   "P150",
+   "P30",
+   "P361",
+   "P527",
+   "P206",
+   "P706",
+   "P403",
+   "P1376",
+   "P36",
+   "P205",
+   "P1366",
+   "P1365",
+   "P37",
+   "P172",
+   "P1336",
+   "P155",
+   "P156",
+   "P27",
+   "P463",
+   "P31",
+   "P1001",
+   "P127",
+   "P159",
+   "P710",
+   "P1344",
+   "P190",
+   "P137",
+   "P807",
+   "P1412",
+   "P19",
+   "P140",
+   "P6",
+   "P194",
+   "P740",
+   "P20",
+   "P35",
+   "P840",
+   "P112",
+   "P355",
+   "P749",
+   "P22",
+   "P40",
+   "P364",
+   "P171",
+   "P571"
+  ],
+  "LOC|MISC": [
+   "P1344",
+   "P37",
+   "P361",
+   "P17",
+   "P131",
+   "P607",
+   "P527",
+   "P1441",
+   "P172",
+   "P150",
+   "P800",
+   "P194",
+   "P1412",
+   "P171",
+   "P166",
+   "P31",
+   "P364",
+   "P155",
+   "P118",
+   "P6",
+   "P156",
+   "P279",
+   "P1336",
+   "P1376",
+   "P179",
+   "P205",
+   "P463",
+   "P706",
+   "P35",
+   "P1001",
+   "P400"
+  ],
+  "LOC|NUM": [
+   "P1198"
+  ],
+  "LOC|ORG": [
+   "P194",
+   "P463",
+   "P137",
+   "P131",
+   "P127",
+   "P361",
+   "P17",
+   "P140",
+   "P172",
+   "P150",
+   "P527",
+   "P118",
+   "P1344",
+   "P31",
+   "P102",
+   "P1376",
+   "P749",
+   "P449",
+   "P1336",
+   "P355",
+   "P205",
+   "P1365",
+   "P37",
+   "P35",
+   "P159",
+   "P710",
+   "P272",
+   "P30",
+   "P279",
+   "P241",
+   "P123",
+   "P264",
+   "P276",
+   "P176",
+   "P112",
+   "P840",
+   "P1366",
+   "P178",
+   "P36",
+   "P6",
+   "P206",
+   "P156",
+   "P364"
+  ],
+  "LOC|PER": [
+   "P6",
+   "P35",
+   "P170",
+   "P112",
+   "P40",
+   "P674",
+   "P710",
+   "P161",
+   "P50",
+   "P150",
+   "P26",
+   "P57",
+   "P127",
+   "P361",
+   "P131",
+   "P3373",
+   "P206",
+   "P17",
+   "P36",
+   "P937",
+   "P58",
+   "P205",
+   "P22",
+   "P488"
+  ],
+  "LOC|TIME": [
+   "P571",
+   "P576",
+   "P585",
+   "P580",
+   "P570",
+   "P569",
+   "P577",
+   "P361",
+   "P1198"
+  ],
+  "MISC|LOC": [
+   "P17",
+   "P495",
+   "P276",
+   "P710",
+   "P131",
+   "P840",
+   "P1001",
+   "P527",
+   "P364",
+   "P27",
+   "P361",
+   "P159",
+   "P150",
+   "P279",
+   "P706",
+   "P175",
+   "P176",
+   "P30",
+   "P37",
+   "P740",
+   "P171",
+   "P156",
+   "P264",
+   "P179",
+   "P155",
+   "P206",
+   "P36",
+   "P449",
+   "P161",
+   "P50",
+   "P1412",
+   "P1441",
+   "P137",
+   "P19",
+   "P937",
+   "P136",
+   "P20"
+  ],
+  "MISC|MISC": [
+   "P527",
+   "P361",
+   "P400",
+   "P156",
+   "P155",
+   "P179",
+   "P31",
+   "P171",
+   "P279",
+   "P136",
+   "P800",
+   "P175",
+   "P364",
+   "P166",
+   "P710",
+   "P1344",
+   "P449",
+   "P607",
+   "P1441",
+   "P123",
+   "P674",
+   "P264",
+   "P40",
+   "P17",
+   "P737",
+   "P25",
+   "P1366",
+   "P1365",
+   "P22",
+   "P272",
+   "P37",
+   "P495",
+   "P276",
+   "P127",
+   "P162",
+   "P137",
+   "P159",
+   "P50",
+   "P1001",
+   "P131",
+   "P1412",
+   "P161",
+   "P178"
+  ],
+  "MISC|NUM": [
+   "P400",
+   "P527",
+   "P279"
+  ],
+  "MISC|ORG": [
+   "P175",
+   "P264",
+   "P178",
+   "P710",
+   "P123",
+   "P449",
+   "P272",
+   "P176",
+   "P127",
+   "P137",
+   "P361",
+   "P749",
+   "P527",
+   "P162",
+   "P400",
+   "P170",
+   "P140",
+   "P17",
+   "P166",
+   "P156",
+   "P31",
+   "P276",
+   "P118",
+   "P463",
+   "P674",
+   "P279",
+   "P1366",
+   "P355",
+   "P1001",
+   "P241",
+   "P131",
+   "P800",
+   "P194",
+   "P102",
+   "P179",
+   "P495",
+   "P136",
+   "P112",
+   "P1365",
+   "P50",
+   "P676"
+  ],
+  "MISC|PER": [
+   "P161",
+   "P175",
+   "P710",
+   "P50",
+   "P57",
+   "P674",
+   "P58",
+   "P162",
+   "P170",
+   "P86",
+   "P676",
+   "P527",
+   "P112",
+   "P178",
+   "P179",
+   "P123",
+   "P40",
+   "P26",
+   "P35",
+   "P1441",
+   "P127",
+   "P361",
+   "P488",
+   "P749",
+   "P800",
+   "P3373",
+   "P737",
+   "P264",
+   "P156",
+   "P22",
+   "P272"
+  ],
+  "MISC|TIME": [
+   "P577",
+   "P580",
+   "P571",
+   "P585",
+   "P582",
+   "P576",
+   "P570",
+   "P569",
+   "P527",
+   "P607",
+   "P1344",
+   "P361"
+  ],
+  "NUM|LOC": [
+   "P17",
+   "P706",
+   "P54",
+   "P206"
+  ],
+  "NUM|MISC": [
+   "P179",
+   "P54"
+  ],
+  "NUM|ORG": [
+   "P54"
+  ],
+  "NUM|PER": [
+   "P54",
+   "P710",
+   "P86"
+  ],
+  "NUM|TIME": [
+   "P570",
+   "P569"
+  ],
+  "ORG|LOC": [
+   "P131",
+   "P17",
+   "P1001",
+   "P159",
+   "P740",
+   "P150",
+   "P527",
+   "P27",
+   "P361",
+   "P30",
+   "P710",
+   "P118",
+   "P206",
+   "P36",
+   "P463",
+   "P355",
+   "P112",
+   "P749",
+   "P706",
+   "P1366",
+   "P31",
+   "P607",
+   "P1344",
+   "P840",
+   "P241",
+   "P127",
+   "P551",
+   "P1365",
+   "P137",
+   "P937",
+   "P37",
+   "P1376",
+   "P264",
+   "P279",
+   "P140",
+   "P1336",
+   "P403",
+   "P155",
+   "P123",
+   "P570"
+  ],
+  "ORG|MISC": [
+   "P800",
+   "P1344",
+   "P607",
+   "P1056",
+   "P527",
+   "P118",
+   "P136",
+   "P355",
+   "P17",
+   "P1441",
+   "P37",
+   "P361",
+   "P31",
+   "P166",
+   "P1001",
+   "P155",
+   "P264",
+   "P179",
+   "P1365",
+   "P749",
+   "P131",
+   "P279",
+   "P127",
+   "P175",
+   "P140",
+   "P449",
+   "P1366",
+   "P400",
+   "P159",
+   "P463"
+  ],
+  "ORG|ORG": [
+   "P118",
+   "P361",
+   "P527",
+   "P127",
+   "P355",
+   "P749",
+   "P264",
+   "P155",
+   "P156",
+   "P140",
+   "P279",
+   "P31",
+   "P463",
+   "P137",
+   "P1001",
+   "P131",
+   "P241",
+   "P1365",
+   "P1366",
+   "P194",
+   "P17",
+   "P112",
+   "P178",
+   "P1056",
+   "P272",
+   "P123",
+   "P54",
+   "P136",
+   "P3373",
+   "P176",
+   "P175",
+   "P800",
+   "P807",
+   "P449",
+   "P172",
+   "P737",
+   "P1344",
+   "P710",
+   "P740",
+   "P276",
+   "P170",
+   "P150",
+   "P159"
+  ],
+  "ORG|PER": [
+   "P527",
+   "P488",
+   "P112",
+   "P175",
+   "P127",
+   "P35",
+   "P161",
+   "P710",
+   "P6",
+   "P170",
+   "P162",
+   "P57",
+   "P50",
+   "P40",
+   "P123",
+   "P800",
+   "P22",
+   "P264",
+   "P749",
+   "P26",
+   "P355",
+   "P131",
+   "P102"
+  ],
+  "ORG|TIME": [
+   "P571",
+   "P576",
+   "P577",
+   "P580",
+   "P582",
+   "P585",
+   "P569",
+   "P740",
+   "P570",
+   "P800"
+  ],
+  "PER|LOC": [
+   "P27",
+   "P19",
+   "P1001",
+   "P20",
+   "P937",
+   "P1412",
+   "P17",
+   "P551",
+   "P69",
+   "P172",
+   "P463",
+   "P800",
+   "P54",
+   "P140",
+   "P108",
+   "P495",
+   "P131",
+   "P1441",
+   "P607",
+   "P1344",
+   "P136",
+   "P22",
+   "P241",
+   "P39",
+   "P26",
+   "P527",
+   "P840",
+   "P740",
+   "P3373",
+   "P1336",
+   "P150",
+   "P1376",
+   "P364",
+   "P30",
+   "P37",
+   "P40",
+   "P159",
+   "P102"
+  ],
+  "PER|MISC": [
+   "P800",
+   "P1344",
+   "P1441",
+   "P166",
+   "P607",
+   "P1412",
+   "P136",
+   "P27",
+   "P361",
+   "P463",
+   "P39",
+   "P527",
+   "P140",
+   "P400",
+   "P112",
+   "P102",
+   "P264",
+   "P20",
+   "P40",
+   "P26",
+   "P1001",
+   "P674",
+   "P108",
+   "P364",
+   "P161",
+   "P22",
+   "P355",
+   "P25",
+   "P162",
+   "P179",
+   "P3373",
+   "P54",
+   "P172",
+   "P118",
+   "P449",
+   "P272",
+   "P155",
+   "P279"
+  ],
+  "PER|NUM": [
+   "P1344",
+   "P800"
+  ],
+  "PER|ORG": [
+   "P463",
+   "P361",
+   "P69",
+   "P108",
+   "P102",
+   "P54",
+   "P264",
+   "P140",
+   "P241",
+   "P27",
+   "P800",
+   "P172",
+   "P170",
+   "P39",
+   "P1001",
+   "P123",
+   "P937",
+   "P449",
+   "P1344",
+   "P272",
+   "P118",
+   "P166",
+   "P178",
+   "P136",
+   "P22",
+   "P551",
+   "P175",
+   "P31",
+   "P40",
+   "P20",
+   "P19",
+   "P355",
+   "P176",
+   "P137",
+   "P607",
+   "P1412",
+   "P131",
+   "P26",
+   "P127",
+   "P749"
+  ],
+  "PER|PER": [
+   "P3373",
+   "P40",
+   "P26",
+   "P22",
+   "P170",
+   "P25",
+   "P800",
+   "P175",
+   "P161",
+   "P737",
+   "P1441",
+   "P50",
+   "P674",
+   "P527",
+   "P361",
+   "P463",
+   "P27",
+   "P39",
+   "P57",
+   "P112",
+   "P58",
+   "P54",
+   "P86",
+   "P241",
+   "P69",
+   "P162",
+   "P102"
+  ],
+  "PER|TIME": [
+   "P569",
+   "P570",
+   "P577",
+   "P571",
+   "P1441",
+   "P800",
+   "P576",
+   "P585",
+   "P580",
+   "P136",
+   "P54"
+  ],
+  "TIME|LOC": [
+   "P17",
+   "P527"
+  ],
+  "TIME|MISC": [
+   "P361",
+   "P710",
+   "P527",
+   "P136"
+  ],
+  "TIME|ORG": [
+   "P175"
+  ],
+  "TIME|PER": [
+   "P161",
+   "P674",
+   "P170",
+   "P50"
+  ],
+  "TIME|TIME": [
+   "P527",
+   "P361",
+   "P156",
+   "P155",
+   "P580",
+   "P582",
+   "P571"
+  ]
+ }
+}
