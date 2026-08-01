@@ -14,40 +14,65 @@
   · 엣지 recall(무라벨·무방향) — gold 관계쌍 중 우리 그래프가 두 엔티티를 연결한 비율
   · 엣지 도달가능(both endpoints 잡음) vs 실제연결 분해 — 엔티티 누락 탓인지 엣지 누락 탓인지
 
-비교는 **코퍼스 단위 집합 대조**(그래프가 전 문서를 한 그래프로 병합하므로). 라벨(P-ID)
-매칭은 우리 추출기가 자유형 관계명을 뱉고 rel_info 매핑이 없어 2차 과제 → 여기선 무라벨.
+비교는 **코퍼스 단위 집합 대조**(그래프가 전 문서를 한 그래프로 병합하므로).
+
+★ 온톨로지 트랙 확장 지표 — 무라벨 엣지 recall 은 너무 관대해 온톨로지 이득을 못 잰다:
+  · 라벨 정확 recall — 연결에 더해 **관계 라벨(P-ID)까지** 맞아야 정답. 온톨로지의 직격 지표
+  · 방향 정확 recall — gold 는 head→tail 유방향인데 기존 지표는 무방향
+  · 타입 적합성 위반율 — 추출 트리플이 T-Box 의 도메인/레인지를 어기는 비율
+  · spurious 비율 — 양끝이 gold 엔티티인데 gold 에 없는 엣지(제약이 recall 을 깎는 부작용 감시)
 
 사용: .venv/bin/python scripts/eval_extraction.py --graph storage_docred/graphrag_e2b
+      .venv/bin/python scripts/eval_extraction.py --tbox config/docred_tbox.json
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import unicodedata
 
 from llama_index.core.graph_stores import SimplePropertyGraphStore
 
 
 def norm(s: str) -> str:
-    """엔티티 이름 정규화 — 소문자·구두점 제거·공백 축약(표면형 매칭용)."""
-    return re.sub(r"\s+", " ", re.sub(r"[^0-9a-z ]", " ", str(s).lower())).strip()
+    """엔티티 이름 정규화 — 유니코드 폴딩 후 소문자·구두점 제거·공백 축약(표면형 매칭용).
+
+    ★ 폴딩이 필요한 이유(2026-08-01 측정): ASCII 만 남기면 `Fernández` 가 `fern ndez` 로
+    쪼개져 gold 의 ASCII 표기 `Fernandez` 와 못 맞는다. **모델 결함이 아니라 채점기 결함**이며,
+    gold 표면형 154개·우리 노드 152개가 이 영향을 받았다. NFKD 분해 후 결합문자를 떼어
+    `á→a`, `ŏ→o`, `²→2` 로 접는다.
+    """
+    s = unicodedata.normalize("NFKD", str(s))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", re.sub(r"[^0-9a-z ]", " ", s.lower())).strip()
 
 
-def load_our_graph(persist: str) -> tuple[set[str], set[frozenset]]:
-    """우리 그래프에서 정규화 엔티티 집합 + 무방향 엣지쌍 집합을 읽는다.
+def load_our_graph(persist: str):
+    """우리 그래프에서 엔티티·엣지를 여러 해상도로 읽는다(무방향/유방향/라벨/타입).
 
-    입력: persist — graphrag_e2b persist_dir
-    출력: (엔티티 정규화이름 집합, {frozenset({정규화src, 정규화tgt})} 엣지집합)
+    입력: persist — persist_dir
+    출력: (엔티티 정규화이름 집합,
+           {frozenset({src,tgt})} 무방향 엣지,
+           {(src,tgt): {라벨,…}} 유방향 라벨 엣지,
+           {엔티티: 타입라벨} 노드 타입)
     """
     pg = SimplePropertyGraphStore.from_persist_dir(persist)
-    ents = {norm(n.name) for n in pg.get() if getattr(n, "name", None)}
-    ents.discard("")
-    edges = set()
+    ents, node_type = set(), {}
+    for n in pg.get():
+        name = norm(getattr(n, "name", "") or "")
+        if name:
+            ents.add(name)
+            node_type[name] = getattr(n, "label", "") or ""
+    edges: set[frozenset] = set()
+    directed: dict[tuple[str, str], set[str]] = {}
     for rel in pg.graph.relations.values():
         a, b = norm(rel.source_id), norm(rel.target_id)
         if a and b and a != b:
             edges.add(frozenset((a, b)))
-    return ents, edges
+            directed.setdefault((a, b), set()).add(rel.label or "")
+    return ents, edges, directed, node_type
 
 
 def load_gold(path: str) -> tuple[list[set[str]], list[tuple[int, int]], list[str]]:
@@ -56,10 +81,12 @@ def load_gold(path: str) -> tuple[list[set[str]], list[tuple[int, int]], list[st
     각 gold 엔티티는 canonical id(전역 인덱스)로, 별칭 정규화 집합을 갖는다. 관계는
     (head_id, tail_id). 문서마다 vertexSet 인덱스가 리셋되므로 전역 오프셋으로 병합.
 
-    출력: (엔티티별 별칭정규화집합 리스트, 관계쌍 리스트, 관계 P-ID 리스트)
+    출력: (엔티티별 별칭정규화집합 리스트, 관계쌍 리스트, 관계 P-ID 리스트,
+           엔티티별 gold 타입 리스트)
     """
     gold = json.load(open(path, encoding="utf-8"))
     ent_aliases: list[set[str]] = []
+    ent_types: list[str] = []
     rels: list[tuple[int, int]] = []
     rel_pids: list[str] = []
     for doc in gold.values():
@@ -67,6 +94,7 @@ def load_gold(path: str) -> tuple[list[set[str]], list[tuple[int, int]], list[st
         for e in doc["entities"]:
             names = set(e.get("aliases") or []) | {e["name"]}
             ent_aliases.append({norm(x) for x in names} - {""})
+            ent_types.append(e.get("type", ""))
         # 관계는 canonical 이름으로 저장돼 있으니, 이름→로컬인덱스 매핑으로 되짚음
         name2local = {e["name"]: i for i, e in enumerate(doc["entities"])}
         for r in doc["relations"]:
@@ -74,7 +102,7 @@ def load_gold(path: str) -> tuple[list[set[str]], list[tuple[int, int]], list[st
             if h is not None and t is not None:
                 rels.append((base + h, base + t))
                 rel_pids.append(r["r"])
-    return ent_aliases, rels, rel_pids
+    return ent_aliases, rels, rel_pids, ent_types
 
 
 def main() -> None:
@@ -82,39 +110,100 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--graph", default="storage_docred/graphrag_e2b")
     ap.add_argument("--gold", default="config/docred_gold.json")
+    ap.add_argument("--rel-info", default="config/docred_rel_info.json",
+                    help="P-ID→라벨. 우리 라벨이 P-ID 든 이름이든 맞히게 양쪽 허용")
+    ap.add_argument("--tbox", default=None,
+                    help="T-Box JSON. 주면 타입 적합성 위반율을 함께 산출")
     args = ap.parse_args()
 
-    our_ents, our_edges = load_our_graph(args.graph)
-    gold_ents, gold_rels, _ = load_gold(args.gold)
+    our_ents, our_edges, our_dir, our_type = load_our_graph(args.graph)
+    gold_ents, gold_rels, gold_pids, gold_types = load_gold(args.gold)
+
+    rel2name: dict[str, str] = {}
+    if os.path.exists(args.rel_info):
+        rel2name = json.load(open(args.rel_info, encoding="utf-8"))
 
     # 엔티티: gold 엔티티가 우리 노드집합에 별칭 하나라도 걸리면 hit
     ent_hit = [bool(al & our_ents) for al in gold_ents]
     ent_recall = sum(ent_hit) / len(gold_ents) if gold_ents else 0.0
 
     # 엣지: gold 관계쌍의 두 엔티티가 (a) 둘 다 우리 노드에 있고 (b) 우리 엣지로 연결됐나
-    reachable = 0  # 양 끝 엔티티를 우리가 잡음
-    connected = 0  # + 실제로 엣지 존재
-    for h, t in gold_rels:
-        if ent_hit[h] and ent_hit[t]:
-            reachable += 1
-            # h/t 의 별칭 중 우리 엣지에 실제로 연결된 쌍이 있나
-            hit_h = gold_ents[h] & our_ents
-            hit_t = gold_ents[t] & our_ents
-            if any(frozenset((a, b)) in our_edges for a in hit_h for b in hit_t):
-                connected += 1
+    reachable = connected = directed_ok = labeled_ok = 0
+    for (h, t), pid in zip(gold_rels, gold_pids):
+        if not (ent_hit[h] and ent_hit[t]):
+            continue
+        reachable += 1
+        # h/t 의 별칭 중 우리 엣지에 실제로 연결된 쌍이 있나
+        hit_h = gold_ents[h] & our_ents
+        hit_t = gold_ents[t] & our_ents
+        if not any(frozenset((a, b)) in our_edges for a in hit_h for b in hit_t):
+            continue
+        connected += 1
+        # 방향: gold 는 head→tail. 우리 유방향 엣지가 같은 방향인가
+        labs = {l for a in hit_h for b in hit_t for l in our_dir.get((a, b), ())}
+        if labs:
+            directed_ok += 1
+        # 라벨: P-ID 그대로거나 rel_info 의 라벨명과 일치하면 정답
+        want = {norm(pid), norm(rel2name.get(pid, pid))} - {""}
+        if {norm(l) for l in labs} & want:
+            labeled_ok += 1
     n_rel = len(gold_rels)
-    edge_recall = connected / n_rel if n_rel else 0.0
-    reach_rate = reachable / n_rel if n_rel else 0.0
+
+    def rate(x: int) -> str:
+        return f"{x / n_rel:.3f}  ({x}/{n_rel})" if n_rel else "-"
 
     print(f"우리 그래프: 엔티티 {len(our_ents)} · 무방향 엣지 {len(our_edges)}")
     print(f"gold: 엔티티 {len(gold_ents)} · 관계 {n_rel}")
-    print("-" * 44)
-    print(f"엔티티 recall      : {ent_recall:.3f}  ({sum(ent_hit)}/{len(gold_ents)})")
-    print(f"엣지 도달가능(양끝잡음): {reach_rate:.3f}  ({reachable}/{n_rel})")
-    print(f"엣지 recall(실제연결) : {edge_recall:.3f}  ({connected}/{n_rel})")
-    print("-" * 44)
-    print("해석: 엔티티 recall 높은데 엣지 recall 낮으면 = 노드는 잡되 **연결(관계)을 못 만듦**")
-    print("      (§10.1 '엔티티 이름만·연결 없음' 진단의 정량화). precision 은 gold 비망라라 생략.")
+    print("-" * 52)
+    print(f"엔티티 recall           : {ent_recall:.3f}  ({sum(ent_hit)}/{len(gold_ents)})")
+    print(f"엣지 도달가능(양끝잡음) : {rate(reachable)}")
+    print(f"엣지 recall(무라벨·무방향): {rate(connected)}")
+    print(f"엣지 recall(+방향)      : {rate(directed_ok)}")
+    print(f"엣지 recall(+방향+라벨) : {rate(labeled_ok)}   ← 온톨로지 직격 지표")
+    print("-" * 52)
+
+    # ── spurious: 양끝이 gold 엔티티인데 gold 에 없는 엣지(판정 가능한 것만) ──
+    alias2gid: dict[str, int] = {}
+    for gid, al in enumerate(gold_ents):
+        for a in al:
+            alias2gid.setdefault(a, gid)
+    gold_pairs = {frozenset((h, t)) for h, t in gold_rels}
+    judgeable = spurious = 0
+    for e in our_edges:
+        a, b = tuple(e)
+        ga, gb = alias2gid.get(a), alias2gid.get(b)
+        if ga is None or gb is None or ga == gb:
+            continue  # gold 밖 엔티티가 끼면 정오 판정 불가(gold 비망라)
+        judgeable += 1
+        if frozenset((ga, gb)) not in gold_pairs:
+            spurious += 1
+    if judgeable:
+        print(f"spurious 비율           : {spurious / judgeable:.3f}  ({spurious}/{judgeable} "
+              f"판정가능 엣지 중)  ← 제약의 부작용 감시")
+
+    # ── 타입 적합성: 우리 트리플이 T-Box 도메인/레인지를 지키나 ──
+    if args.tbox:
+        tbox = json.load(open(args.tbox, encoding="utf-8"))
+        allowed = tbox["allowed_by_pair"]
+        classes = set(tbox["classes"])
+        checked = violated = 0
+        for (a, b), labs in our_dir.items():
+            ta, tb = our_type.get(a, ""), our_type.get(b, "")
+            if ta not in classes or tb not in classes:
+                continue  # 타입 어휘가 T-Box 밖 → 적합성 판정 대상 아님
+            ok_here = set(allowed.get(f"{ta}|{tb}", []))
+            for l in labs:
+                checked += 1
+                if l not in ok_here:
+                    violated += 1
+        if checked:
+            print(f"타입 적합성 위반율      : {violated / checked:.3f}  ({violated}/{checked})")
+        else:
+            print("타입 적합성 위반율      : 적용 불가 — 노드 타입이 T-Box 클래스 어휘가 아님"
+                  f" (예: {sorted(set(our_type.values()))[:6]})")
+    print("-" * 52)
+    print("해석: 무라벨 recall 은 '아무 엣지나 있으면 정답'이라 관대하다. +방향+라벨 이 실질값이며")
+    print("      온톨로지(허용 P-ID 제약)가 직접 올려야 하는 지표다. precision 은 gold 비망라라 생략.")
 
 
 if __name__ == "__main__":
