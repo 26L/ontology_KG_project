@@ -68,7 +68,7 @@ Re-DocRED gold KG 로 **사전등록 게이트**를 걸고 경량 T-Box → 형�
 "클래스 is-a 계층을 안 만들었지 않나?" 둘 다 맞는 지적이었다. 그래서 **BioASQ**(완전열거형
 `list` 질문) + **MeSH**(사람이 관리한 진짜 is-a 계층 3,454개)로 축을 새로 만들어 재쟀다.
 → **MeSH 검색이 발동한 45문항에서 세 팔이 정확히 같은 점수**(subsumption 순기여 0).
-[`docs/DESIGN.md`](docs/DESIGN.md) §(19) — **여기서 온톨로지 트랙을 닫는다.**
+[`docs/ONTOLOGY_PHASE2.md`](docs/ONTOLOGY_PHASE2.md) §(19) — **여기서 온톨로지 트랙을 닫는다.**
 
 ### 핵심 발견 (방법론)
 
@@ -77,7 +77,7 @@ Re-DocRED gold KG 로 **사전등록 게이트**를 걸고 경량 T-Box → 형�
 3. **처방 전에 진단하라** — 로드맵이 "가장 큰 미완"으로 지목한 Wikidata QID 링킹은, 원인을 분해해보니 **겨냥 대상이 6~15% 뿐**이라 기각됐다. 진짜 레버는 20줄짜리 스팬 정규화였다.
 4. **재사용하는 인덱스는 문서 수를 먼저 세라** — 매트릭스 10기법 중 **3개가 코퍼스의 1~12%만 담긴 인덱스**로 평가돼 있었다. 자동화 실험에서 가장 위험한 건 실패가 아니라 **조용한 부분 성공**이다.
 
-> 결론·용도별 선택: [`docs/RESULT.md`](docs/RESULT.md) · 전체 여정: [`CLAUDE.md`](CLAUDE.md) §10 · 온톨로지: [`docs/ONTOLOGY.md`](docs/ONTOLOGY.md)
+> 결론·용도별 선택: [`docs/RESULT.md`](docs/RESULT.md) · 전체 여정: [`docs/FINDINGS.md`](docs/FINDINGS.md) §10.1~10.16 · 온톨로지: [`docs/ONTOLOGY.md`](docs/ONTOLOGY.md)
 
 ---
 
@@ -146,7 +146,7 @@ Re-DocRED gold KG 로 **사전등록 게이트**를 걸고 경량 T-Box → 형�
 > **통제 원칙** — 임베딩(로컬 e5)·생성(Gemini)·judge 를 **전 기법에 고정**하고 기법만 변수로 둔다.
 > 임베딩이 같이 바뀌면 결과 해석이 불가능해지기 때문이다(§8 참고).
 > 로컬 LLM(Ollama/Gemma)으로 **전 과정 무료 실행도 가능**하나, 약한 judge 가 그래프 점수를 부풀리는
-> 것을 확인한 뒤로 **채점은 강judge(Gemini)로 통일**했다(CLAUDE.md §10.5).
+> 것을 확인한 뒤로 **채점은 강judge(Gemini)로 통일**했다([FINDINGS.md](docs/FINDINGS.md) §10.5).
 
 ---
 
@@ -216,18 +216,29 @@ docs/           # 설계·논문정리·작업 타임라인
 
 ## 📄 더 보기
 
-> **문서 규칙 — 파일을 늘리지 않는다.** 주제별 **6개 문서**로 고정하고, 새 내용은 **해당 문서에 절(節)로 추가**한다(날짜 또는 주제로 구분). 정말 새 축일 때만 문서를 만든다.
+> **문서 규칙 (2026-08-02 개정).** ① 새 내용은 **해당 문서에 절로 추가**한다 — 아무 데나 파일을 만들지 않는다.
+> ② 다만 **한 문서가 500줄을 넘으면 관심사별로 분리**한다. 실제로 DESIGN.md 1,033줄·CLAUDE.md 712줄이
+> 되면서 **문서 성격이 훼손**됐다(지침서의 절반이 실측 기록). ③ 분리해도 **절 번호는 유지**해
+> 기존 인용(`§10.7`·`§(19)`)을 깨뜨리지 않는다.
 
-| 문서 | 담는 것 |
-| --- | --- |
-| [`docs/RESULT.md`](docs/RESULT.md) ← **여기부터** | 핵심 압축(한 장 결론) · 용도별 2 프로필 · 재사용 가능한 벤치마킹 규칙 |
-| [`docs/VALIDATION.md`](docs/VALIDATION.md) | 외부 검증(공개벤치) 설계·실측·문제 진단 |
-| [`docs/GUIDE.md`](docs/GUIDE.md) | 실행 가이드 · 코드 지도 · 기술 레퍼런스 · 논문 정리 |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | 그래프 품질 개선(L1~L5) · **온톨로지 트랙 전 과정 §(0)~(18)** · MES·WMS 확장 |
-| [`docs/ONTOLOGY.md`](docs/ONTOLOGY.md) | 온톨로지 작업 지침서(자체 완결) · 사전등록 게이트와 판정 |
-| [`docs/LOG.md`](docs/LOG.md) | 날짜별 작업 타임라인 · TODO |
+| 문서 | 담는 것 | 줄 |
+| --- | --- | --- |
+| [`docs/RESULT.md`](docs/RESULT.md) ← **여기부터** | 핵심 압축(한 장 결론) · 용도별 2 프로필 · 재사용 벤치마킹 규칙 | ~170 |
+| [`docs/FINDINGS.md`](docs/FINDINGS.md) | **기법 비교 실측 기록** §10.1~10.16 (CLAUDE.md 에서 분리) | ~420 |
+| [`docs/VALIDATION.md`](docs/VALIDATION.md) | 검증 설계·실측 · **온톨로지 재개 트리거 체크리스트** | ~330 |
+| [`docs/GUIDE.md`](docs/GUIDE.md) | 실행 가이드 · 코드 지도 · 기술 레퍼런스 · 논문 정리 | ~370 |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | 그래프 품질 개선(L1~L5) · MES·WMS 도메인 확장 | ~260 |
+| [`docs/LOG.md`](docs/LOG.md) | 날짜별 작업 타임라인 | ~530 |
 
-- [`CLAUDE.md`](CLAUDE.md) — 설계 방향·개발 규칙·전체 결과(§10.1~10.16)
+**온톨로지 문서군** (트랙 🔒 종료 — 결론·재개 조건 포함)
+
+| 문서 | 담는 것 | 줄 |
+| --- | --- | --- |
+| [`docs/ONTOLOGY.md`](docs/ONTOLOGY.md) ← **여기부터** | 지침서 · 선행 작업 6종 · T-Box 설계 결정 · **종료 판정** | ~380 |
+| [`docs/ONTOLOGY_PHASE1.md`](docs/ONTOLOGY_PHASE1.md) | 실측 §(0)~(9) — 진단 · 경량 T-Box · **사전등록 게이트** · 애블레이션 | ~230 |
+| [`docs/ONTOLOGY_PHASE2.md`](docs/ONTOLOGY_PHASE2.md) | 실측 §(10)~(19) — OWL 추론 · KG · 외부검증 · **트랙 종료** | ~530 |
+
+- [`CLAUDE.md`](CLAUDE.md) — 설계 방향·개발 규칙·현황 (실측 기록은 `docs/FINDINGS.md` 로 분리)
 
 **어디부터 읽나 (목적별)**
 
@@ -235,5 +246,6 @@ docs/           # 설계·논문정리·작업 타임라인
 | --- | --- |
 | "어떤 RAG 를 써야 하나" | [`docs/RESULT.md`](docs/RESULT.md) 「사용 프로필」 |
 | "결론을 어떻게 검증했나" | [`docs/RESULT.md`](docs/RESULT.md) 「벤치마킹 방법론」 → [`docs/VALIDATION.md`](docs/VALIDATION.md) |
-| "온톨로지가 값어치 있나" | [`docs/ONTOLOGY.md`](docs/ONTOLOGY.md) → [`docs/DESIGN.md`](docs/DESIGN.md) §(0)~(18) |
+| "기법별 수치가 어떻게 바뀌어 왔나" | [`docs/FINDINGS.md`](docs/FINDINGS.md) — ⚠️ 뒤 절이 앞 절을 교정한다 |
+| "온톨로지가 값어치 있나" | [`docs/ONTOLOGY.md`](docs/ONTOLOGY.md) → [`docs/ONTOLOGY_PHASE1.md`](docs/ONTOLOGY_PHASE1.md) §(0)~(18) |
 | "직접 돌려보고 싶다" | 위 「설치 & 실행」 → [`docs/GUIDE.md`](docs/GUIDE.md) |

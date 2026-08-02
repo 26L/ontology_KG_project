@@ -1,12 +1,12 @@
 # 결과 — RAG 비교·검증 결론
 
-> RAG 기법 비교의 **결론**. 과정은 [LOG.md](LOG.md), 검증 설계는 [VALIDATION.md](VALIDATION.md), 상세 근거는 [../CLAUDE.md](../CLAUDE.md) §10.
+> RAG 기법 비교의 **결론**. 과정은 [LOG.md](LOG.md), 검증 설계는 [VALIDATION.md](VALIDATION.md), 상세 근거는 [../CLAUDE.md](FINDINGS.md) §10.
 
 ---
 
 ## 핵심 압축 (한 장 결론)
 
-> 여러 RAG 기법을 **같은 코퍼스·같은 임베딩·같은 생성·같은 judge**로 두고 **검색 메커니즘만 변수**로 비교한 결과의 압축. 과정·타임라인은 [LOG.md](LOG.md), 상세 근거는 [../CLAUDE.md](../CLAUDE.md) §10.
+> 여러 RAG 기법을 **같은 코퍼스·같은 임베딩·같은 생성·같은 judge**로 두고 **검색 메커니즘만 변수**로 비교한 결과의 압축. 과정·타임라인은 [LOG.md](LOG.md), 상세 근거는 [../CLAUDE.md](FINDINGS.md) §10.
 
 ### 1. 무엇을 비교했나
 - **평면 검색**: standard(벡터) · bm25(키워드) · hybrid(벡터+BM25 RRF)
@@ -28,7 +28,7 @@
    DocRED gold 엔 **클래스 is-a 계층이 없었다**. → BioASQ `list`(완전열거) + **MeSH 3,454
    디스크립터**(사람이 관리한 진짜 is-a)로 재측정 → **MeSH 가 발동한 45문항에서 세 팔이 정확히 동일**
    (subsumption 순기여 0). **유일한 예외는 KG 질의(27→734, 27배)이고 그건 답변이 아니라 질의가
-   산출물인 과제다.** 상세 [DESIGN.md](DESIGN.md) §(3)~(19).
+   산출물인 과제다.** 상세 [ONTOLOGY_PHASE1.md](ONTOLOGY_PHASE1.md) §(3)~(19).
 7. **★ "온톨로지 효과"의 절반은 프롬프트 구조였다.** 1패스→2패스로 **쪼개기만 해도** 모델이
    스스로 Wikidata 속성명(`country`·`employer`·`position held`)을 쓴다(라벨 종류 1,866→935).
    T-Box 를 저작하기 전에 **프롬프트 구조부터 의심하라.** 그리고 진짜 레버는 **타입 풀을 gold
@@ -73,7 +73,7 @@
 - **★★ 외부 비교는 "같은 자"까지 가져와야 완성된다.** 문헌 F1 과 비교하면서 F1 을 **자체 스크립트로**
   재는 건 반쪽이다. 문헌이 쓰는 **공식 채점기 자체를 이식**하라(알고리즘은 추측 말고 원본 확인).
   그러면 **못 재고 있던 지표까지 딸려온다** — 우리는 그렇게 **Ign F1**(암기 점수 제거)과
-  **엔티티 링킹 실패율 20~38%** 라는 숨은 실패 축을 처음 봤다. 상세 [DESIGN.md](DESIGN.md) §(17).
+  **엔티티 링킹 실패율 20~38%** 라는 숨은 실패 축을 처음 봤다. 상세 [ONTOLOGY_PHASE2.md](ONTOLOGY_PHASE2.md) §(17).
 - **★ 지표는 관대한 쪽으로 기울기 쉽다.** "엣지 recall 0.24"는 **라벨을 무시**한 값이었고,
   방향·라벨까지 요구하면 0.003 이었다. 무엇을 안 재고 있는지 항상 확인할 것.
 - **★★ 재사용하는 인덱스는 문서 수를 먼저 세라 (2026-08-02 사고).** §10.7 매트릭스 10기법 중
@@ -86,7 +86,7 @@
   `graphrag` 0.222→0.361, `graphrag_dynamic` **0.583→0.472**(소표본 이점이 사라짐).
   그 결과 **"자체 개선 그래프가 LlamaIndex 기본 추출기를 크게 앞선다"는 서사가 성립하지 않는다**
   (0.472 vs 0.389, p=0.51 구별 불가). 견고하게 남는 것은 **하이브리드 > 그래프 계열**뿐이다
-  (유의 4/10 쌍이 전부 "vs hybrid"). 상세 [DESIGN.md](DESIGN.md) §(16).
+  (유의 4/10 쌍이 전부 "vs hybrid"). 상세 [ONTOLOGY_PHASE2.md](ONTOLOGY_PHASE2.md) §(16).
 
 ### 4. 실무 선택 (2 프로필)
 | | 범용 | 커뮤니티(조직 특화) |
@@ -157,4 +157,4 @@ ragbench eval --method graphrag_e2b_hybrid --config config/profile_community.yam
 | global·"전사/각 부서/어떻게 이어지나" 가 다수 | 커뮤니티(`graphrag_e2b_adaptive`) |
 | 속도·비용 최우선, 그래프 부담 | 범용(`hybrid`) |
 
-> 근거 수치: [../CLAUDE.md](../CLAUDE.md) §10.4~10.9. 실행 상세: [GUIDE.md](GUIDE.md).
+> 근거 수치: [../CLAUDE.md](FINDINGS.md) §10.4~10.9. 실행 상세: [GUIDE.md](GUIDE.md).

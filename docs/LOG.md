@@ -282,7 +282,7 @@
   확장: `eval_extraction.py`(라벨/방향/적합성/spurious — 기존 무라벨 recall 0.240 불변 확인).
 
 ### 2026-08-02 (형식 온톨로지 — 게이트를 넘어 지어보고, 게이트가 옳았음을 확인)
-> 사용자 판단으로 Phase 2 일부를 실제로 구축. 상세 [DESIGN.md](DESIGN.md) §(10) · [ONTOLOGY.md](ONTOLOGY.md).
+> 사용자 판단으로 Phase 2 일부를 실제로 구축. 상세 [ONTOLOGY_PHASE2.md](ONTOLOGY_PHASE2.md) §(10) · [ONTOLOGY.md](ONTOLOGY.md).
 
 - **추측 없는 유일한 경로를 골랐다** — DocRED gold 엔 **클래스 is-a 계층이 없어** 지어내면 §7 위반이고
   채점도 불가하다. 대신 **Wikidata `P1647(subproperty of)`** 로 96개 P-ID 의 **관계 계층**을 가져왔다
@@ -301,7 +301,7 @@
   의존성 `rdflib`·`owlrl`(JVM 불필요).
 
 ### 2026-08-02 (KG 승격 + 시각화가 드러낸 결함 + 지침서 Step 3 판정 뒤집힘)
-> 상세 [DESIGN.md](DESIGN.md) §(12)(13)(14) · [ONTOLOGY.md](ONTOLOGY.md).
+> 상세 [ONTOLOGY_PHASE2.md](ONTOLOGY_PHASE2.md) §(12)(13)(14) · [ONTOLOGY.md](ONTOLOGY.md).
 
 - **KG 로 승격** — T-Box·A-Box 를 Neo4j 한 저장소에(엔티티 3,177·관계 2,846·클래스 6·속성 96·
   subPropertyOf 82). 기존 실험 그래프 9,759 노드는 `DR_` 네임스페이스로 보존.
@@ -329,7 +329,7 @@
   `config/docred_schema{,40}.yaml` · `graphrag_schema` 의 `max_triplets_per_chunk` 설정화.
 
 ### 2026-08-02 (외부 검증 — 문헌과 같은 자로 재기)
-> 온톨로지 트랙의 모든 판단이 **자체 지표**로만 이뤄져 있었다. 공개 F1 과 대조. 상세 [DESIGN.md](DESIGN.md) §(15).
+> 온톨로지 트랙의 모든 판단이 **자체 지표**로만 이뤄져 있었다. 공개 F1 과 대조. 상세 [ONTOLOGY_PHASE2.md](ONTOLOGY_PHASE2.md) §(15).
 
 - **★ 우리 코드의 전제가 틀렸다** — `eval_extraction.py` 는 "DocRED gold 는 비망라적이라
   precision 불공정"이라며 precision 을 안 냈는데, **우리가 쓰는 건 Re-DocRED**(FN 교정판)다.
@@ -445,7 +445,7 @@
   (정답 917 중 train 등장 33건=3.6% → **암기로 번 점수가 사실상 없음**을 증명). ② **엔티티 링킹
   실패 20~38%** 라는 숨은 실패 축 발견, **온톨로지 팔이 링킹도 잘함**(20~25% vs e2b 38.3%).
   ③ precision 이 이제 진짜 값(onto 계열 0.26~0.31).
-- 상세 [DESIGN.md](DESIGN.md) §(17) · 결과 `results/local_eval/docred_official_all.txt`
+- 상세 [ONTOLOGY_PHASE2.md](ONTOLOGY_PHASE2.md) §(17) · 결과 `results/local_eval/docred_official_all.txt`
 
 ### 2026-08-02 (★ 남은 과제 실행 — QID 링킹 기각, 스팬 정규화 + 엄격 T-Box 가 진짜 레버)
 > §(17)이 남긴 숙제. **"가장 큰 미완"으로 적어둔 Wikidata QID 링킹을 짓기 전에 진단**했다
@@ -472,11 +472,11 @@
 - **0.004 → 0.190 (47배).** "LLM zero-shot 정상 구간" 결론은 불변, 지도학습과 4배 격차도 그대로.
 - **선행 3(정체성)에 대한 판단이 두 번 바뀌었다** — 낮게 봄 → QID 필수로 올림 → **진단으로 기각**.
   진단 안 했으면 Wikidata API 의존을 지어놓고 6~15% 짜리 문제를 풀 뻔했다.
-- 상세 [DESIGN.md](DESIGN.md) §(18) · 결과 `results/local_eval/docred_official_linkmodes.txt`
+- 상세 [ONTOLOGY_PHASE2.md](ONTOLOGY_PHASE2.md) §(18) · 결과 `results/local_eval/docred_official_linkmodes.txt`
 
 ### 2026-08-02 (★★ 온톨로지 트랙 종료 — 평가셋 감사 → 새 축(BioASQ/MeSH) → 다섯 번째 지점도 0)
 > 사용자 지적에서 출발: *"지금 평가 데이터셋이 온톨로지에 적합한지 점검해야 할 것 같다."*
-> 점검했더니 **적합하지 않았고**, 적합한 축을 새로 만들어 다시 쟀다. 상세 [DESIGN.md](DESIGN.md) §(19).
+> 점검했더니 **적합하지 않았고**, 적합한 축을 새로 만들어 다시 쟀다. 상세 [ONTOLOGY_PHASE2.md](ONTOLOGY_PHASE2.md) §(19).
 
 - **감사 결과 — 기존 5개 평가셋 중 온톨로지 능력을 요구하는 문항이 0개.** 전부 "문단 찾아 →
   답 읽기"다. DocRED QA 조차 관계명이 질문에 주어지고, 하위 속성 보유 관계는 57.2%뿐.
