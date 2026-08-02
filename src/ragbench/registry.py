@@ -19,6 +19,7 @@ from .methods.graphrag_e2b import (
 from .methods.graphrag_onto import GraphRAGOnto, GraphRAGOntoIR, GraphRAGTwoPass
 from .methods.hipporag import HippoRAGBackend
 from .methods.hybrid import HybridRAG
+from .methods.mesh import MeshExactRAG, MeshSubsumeRAG
 from .methods.raptor import RAPTOR
 from .methods.standard import StandardRAG
 
@@ -38,6 +39,8 @@ METHODS: dict[str, type[RagBackend]] = {
     "graphrag_onto_ir": GraphRAGOntoIR,   # 위 + 온톨로지 인지 검색(타입제약 순회+subsumption)
     "hipporag": HippoRAGBackend,          # OpenIE KG + Personalized PageRank (공식 hipporag)
     "raptor": RAPTOR,                     # 계층 — 재귀 클러스터+요약 트리 (collapsed 검색)
+    "mesh_exact": MeshExactRAG,       # MeSH 표제어 정확일치 + 벡터 RRF (온톨로지 축 대조군)
+    "mesh_subsume": MeshSubsumeRAG,   # 위 + 계층 하향 확장 — 변수는 subsumption 하나
     # "lightrag": LightRAG,
     # ... 부록 A 참고
 }

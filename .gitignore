@@ -12,4 +12,6 @@ __pycache__/
 *.pdf
 judge_labels.yaml
 config/docred_gold.json
+# 코퍼스 파생(문서별 MeSH 주석) — 빌더로 재생성. 온톨로지(mesh_tree.json)는 추적한다
+config/bioasq_mesh.json
 .hf_cache/

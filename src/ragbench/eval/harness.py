@@ -16,13 +16,14 @@ from .metrics import (
     dedupe_preserve,
     exact_match,
     keyword_recall,
+    list_f1,
     retrieval_metrics,
     token_f1,
 )
 
 _AGG_KEYS = (
     "hit", "recall", "precision", "mrr", "keyword_recall", "judge_correct",
-    "em", "f1", "latency_s",
+    "em", "f1", "list_f1", "latency_s",
 )
 
 
@@ -85,6 +86,9 @@ def run_eval(
             ),
             "em": exact_match(res.answer, it.reference_answer),
             "f1": token_f1(res.answer, it.reference_answer),
+            # 완전열거형만 산출(다른 유형은 None → 집계에서 자동 제외)
+            "list_f1": (list_f1(res.answer, it.reference_answer)
+                        if it.type == "list" else None),
             "retrieved": retrieved[:k],
             "answer": res.answer,
         }

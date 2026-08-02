@@ -1,0 +1,3650 @@
+- question: Which mutations increase the risk for pancreatic cancer?
+  type: list
+  relevant_sources:
+  - PMID10436789.md
+  - PMID10436811.md
+  - PMID11385254.md
+  - PMID12097290.md
+  - PMID12120238.md
+  - PMID14574163.md
+  - PMID14726700.md
+  - PMID16166322.md
+  - PMID19140568.md
+  - PMID19690177.md
+  - PMID23187834.md
+  - PMID23456555.md
+  - PMID24395243.md
+  - PMID24737347.md
+  - PMID24935963.md
+  - PMID25003218.md
+  - PMID25304989.md
+  - PMID25911935.md
+  - PMID26255042.md
+  - PMID27038244.md
+  - PMID27449771.md
+  - PMID27486979.md
+  - PMID27899186.md
+  - PMID28894253.md
+  - PMID29154238.md
+  - PMID30113427.md
+  - PMID30636051.md
+  - PMID30672594.md
+  - PMID31099688.md
+  - PMID31497750.md
+  - PMID32405728.md
+  - PMID33764904.md
+  - PMID34007132.md
+  - PMID34476650.md
+  - PMID34807350.md
+  - PMID35770919.md
+  - PMID38310130.md
+  - PMID38338909.md
+  - PMID38370699.md
+  - PMID38406801.md
+  - PMID38733422.md
+  - PMID38872153.md
+  - PMID39609109.md
+  - PMID39611336.md
+  - PMID39640479.md
+  - PMID39773340.md
+  - PMID8178941.md
+  - PMID9322121.md
+  answer_keywords:
+  - BRCA1
+  - BRCA2
+  - germline
+  - mutation
+  - CDKN2A
+  - gene
+  - ARMCs
+  - gBRCAm
+  - ERBB2
+  - HER2
+  - KRAS
+  - mutation
+  - alleles
+  - Sterol
+  - regulatory
+  - element
+  - binding
+  - protein
+  - SREBP
+  - transcription
+  - factors
+  - KRAS
+  - oncogenic
+  - mutations
+  reference_answer: BRCA1; BRCA2; germline mutation in CDKN2A gene; ARMCs; gBRCAm;
+    ERBB2(HER2); KRAS mutation alleles; Sterol regulatory element-binding protein
+    (SREBP) transcription factors; (KRAS) oncogenic mutations
+- question: How do tumors evade immune responses?
+  type: list
+  relevant_sources:
+  - PMID10416611.md
+  - PMID12626771.md
+  - PMID14534734.md
+  - PMID15197495.md
+  - PMID15240690.md
+  - PMID15338755.md
+  - PMID16211866.md
+  - PMID19538060.md
+  - PMID20061007.md
+  - PMID20922572.md
+  - PMID25071011.md
+  - PMID28000524.md
+  - PMID28458087.md
+  - PMID29970158.md
+  - PMID30917623.md
+  - PMID31267559.md
+  - PMID34665926.md
+  - PMID35685630.md
+  - PMID36439472.md
+  - PMID36754745.md
+  - PMID37031434.md
+  - PMID37048814.md
+  - PMID37691915.md
+  - PMID38314217.md
+  - PMID39211039.md
+  - PMID39387283.md
+  - PMID39393356.md
+  - PMID39654883.md
+  - PMID39655358.md
+  - PMID39748116.md
+  answer_keywords:
+  - Restricting
+  - antigen
+  - recognition
+  - Inhibiting
+  - immune
+  - system
+  - Inducing
+  - T
+  - cell
+  - exhaustion
+  - exploiting
+  - inhibitory
+  - immune
+  - checkpoints
+  - Limiting
+  - nutrients
+  - available
+  - immune
+  - cells
+  reference_answer: Restricting antigen recognition; Inhibiting the immune system;
+    Inducing T cell exhaustion; exploiting inhibitory immune checkpoints; Limiting
+    the nutrients available to immune cells
+- question: What are the key components of the glioblastoma tumor microenvironment?
+  type: list
+  relevant_sources:
+  - PMID19464631.md
+  - PMID25174308.md
+  - PMID27815396.md
+  - PMID30248992.md
+  - PMID30902924.md
+  - PMID31632393.md
+  - PMID31650201.md
+  - PMID32942567.md
+  - PMID33193404.md
+  - PMID33374253.md
+  - PMID33804731.md
+  - PMID34185283.md
+  - PMID34397322.md
+  - PMID35269652.md
+  - PMID35920986.md
+  - PMID35967394.md
+  - PMID36332834.md
+  - PMID36594466.md
+  - PMID36964121.md
+  - PMID36968288.md
+  - PMID37108208.md
+  - PMID37553300.md
+  - PMID37601668.md
+  - PMID37686652.md
+  - PMID38523646.md
+  - PMID38566128.md
+  - PMID39061427.md
+  - PMID39157370.md
+  - PMID39329940.md
+  - PMID39604503.md
+  - PMID39684497.md
+  - PMID39684754.md
+  - PMID39722404.md
+  answer_keywords:
+  - Glioma
+  - stem
+  - cells
+  - GSCs
+  - Immune
+  - cells
+  - Extracellular
+  - matrix
+  - ECM
+  - Neurons
+  - endothelial
+  - cells
+  - Fibroblast
+  - Astrocytes
+  - soluble
+  - factors
+  reference_answer: Glioma stem cells (GSCs); Immune cells; Extracellular matrix (ECM);
+    Neurons; endothelial cells; Fibroblast; Astrocytes; soluble factors
+- question: Which CARD8 variants confer decreased risk in diabetic nephropathy?
+  type: list
+  relevant_sources:
+  - PMID33164551.md
+  answer_keywords:
+  - rs11665831
+  - rs11083925
+  - rs2043211
+  reference_answer: rs11665831; rs11083925; rs2043211
+- question: What proteins are measured in a blood test for Alzheimers disease?
+  type: list
+  relevant_sources:
+  - PMID10870969.md
+  - PMID18363842.md
+  - PMID21550318.md
+  - PMID29562534.md
+  - PMID30155210.md
+  - PMID30419228.md
+  - PMID30906353.md
+  - PMID31833025.md
+  - PMID32174051.md
+  - PMID32474469.md
+  - PMID34838239.md
+  - PMID34859598.md
+  - PMID36087307.md
+  - PMID37174709.md
+  - PMID37446074.md
+  - PMID37878665.md
+  - PMID38252443.md
+  - PMID38306056.md
+  - PMID38818759.md
+  - PMID38848180.md
+  - PMID38866966.md
+  - PMID39096164.md
+  - PMID39429696.md
+  - PMID39724536.md
+  - PMID39736793.md
+  - PMID7706432.md
+  answer_keywords:
+  - phosphorylated
+  - tau
+  - p
+  - tau
+  - amyloid
+  - '42'
+  - '40'
+  - '42'
+  - '40'
+  - glial
+  - fibrillary
+  - acidic
+  - protein
+  - GFAP
+  - neurofilament
+  - light
+  - NfL
+  - PX27
+  - TNAP
+  reference_answer: phosphorylated tau (p-tau); amyloid-β42/40 (Aβ42/40); glial fibrillary
+    acidic protein (GFAP); neurofilament light (NfL).; PX27; TNAP
+- question: What are the treatments for endometrioma/endometriosis?
+  type: list
+  relevant_sources:
+  - PMID10189796.md
+  - PMID11288628.md
+  - PMID11949960.md
+  - PMID12699263.md
+  - PMID12917790.md
+  - PMID14644830.md
+  - PMID15157645.md
+  - PMID17641475.md
+  - PMID20938427.md
+  - PMID21401632.md
+  - PMID21654610.md
+  - PMID2190793.md
+  - PMID22400429.md
+  - PMID2533447.md
+  - PMID26089705.md
+  - PMID27067871.md
+  - PMID27503693.md
+  - PMID27615386.md
+  - PMID29946962.md
+  - PMID36279764.md
+  - PMID38160479.md
+  - PMID38327007.md
+  - PMID38434126.md
+  - PMID39098538.md
+  - PMID39579221.md
+  - PMID39724876.md
+  - PMID8886699.md
+  answer_keywords:
+  - Endocrine
+  - endometriosis
+  - therapy
+  - Surgery
+  - Ethanol
+  - endometrioma
+  - sclerotherapy
+  - Laparoscopic
+  - Excision
+  - hormonal
+  - therapy
+  reference_answer: Endocrine endometriosis therapy; Surgery; Ethanol endometrioma
+    sclerotherapy; Laparoscopic Excision; hormonal therapy
+- question: What are the main transcriptional cell states found in melanoma?
+  type: list
+  relevant_sources:
+  - PMID18245463.md
+  - PMID25865119.md
+  - PMID28545079.md
+  - PMID30110134.md
+  - PMID30254208.md
+  - PMID32753671.md
+  - PMID32759677.md
+  - PMID32796736.md
+  - PMID34296805.md
+  - PMID34529939.md
+  - PMID34874265.md
+  - PMID37268606.md
+  - PMID37898636.md
+  - PMID38181739.md
+  - PMID38241976.md
+  - PMID39026725.md
+  - PMID39216232.md
+  answer_keywords:
+  - Melanocytic
+  - Transitory
+  - Neural
+  - crest
+  - like
+  - Undifferentiated
+  reference_answer: Melanocytic; Transitory; Neural-crest like; Undifferentiated
+- question: What are some immunosuppressive cytokines secreted by tumors to induce
+    the activation of regulatory T-cells and evade the immune system?
+  type: list
+  relevant_sources:
+  - PMID10433355.md
+  - PMID10757348.md
+  - PMID12820727.md
+  - PMID12967780.md
+  - PMID16818744.md
+  - PMID17017974.md
+  - PMID17305474.md
+  - PMID17975134.md
+  - PMID18799145.md
+  - PMID19105214.md
+  - PMID19414323.md
+  - PMID19430886.md
+  - PMID20305684.md
+  - PMID21757379.md
+  - PMID22051568.md
+  - PMID22465232.md
+  - PMID22639159.md
+  - PMID22680926.md
+  - PMID24213679.md
+  - PMID24582432.md
+  - PMID25505237.md
+  - PMID26330296.md
+  - PMID30941308.md
+  - PMID33182039.md
+  - PMID34711823.md
+  - PMID35202639.md
+  - PMID37175653.md
+  - PMID37817381.md
+  - PMID38038865.md
+  - PMID38062276.md
+  - PMID38287007.md
+  - PMID38380317.md
+  - PMID9181454.md
+  - PMID9754446.md
+  answer_keywords:
+  - IL
+  - '10'
+  - TGF
+  - PGE2
+  reference_answer: IL-10; TGF-β; PGE2
+- question: What medications are included in the CAPIRI regimen?
+  type: list
+  relevant_sources:
+  - PMID16076694.md
+  - PMID18361802.md
+  - PMID19152449.md
+  - PMID19526201.md
+  - PMID19713248.md
+  - PMID21300933.md
+  - PMID21750558.md
+  - PMID21861888.md
+  - PMID22240792.md
+  - PMID25534239.md
+  - PMID26632033.md
+  - PMID31144145.md
+  - PMID32703200.md
+  - PMID33270098.md
+  - PMID33875364.md
+  - PMID35784721.md
+  - PMID37091154.md
+  - PMID38038012.md
+  - PMID39658608.md
+  answer_keywords:
+  - capecitabine
+  - irinotecan
+  reference_answer: capecitabine; irinotecan
+- question: Which biologic drugs are used in respiratory diseases?
+  type: list
+  relevant_sources:
+  - PMID19834630.md
+  - PMID20065638.md
+  - PMID23282002.md
+  - PMID23517646.md
+  - PMID24975288.md
+  - PMID27773786.md
+  - PMID27889330.md
+  - PMID29862274.md
+  - PMID30444939.md
+  - PMID31090937.md
+  - PMID32034960.md
+  - PMID34597850.md
+  - PMID35809428.md
+  - PMID36702649.md
+  - PMID36845128.md
+  - PMID37684154.md
+  - PMID37771938.md
+  - PMID37812191.md
+  - PMID39267467.md
+  - PMID39343299.md
+  - PMID39674169.md
+  - PMID39681861.md
+  - PMID39708290.md
+  - PMID39726595.md
+  - PMID39741370.md
+  answer_keywords:
+  - tezepelumab
+  - infliximab
+  - adalimumab
+  - etanercept
+  - omalizumab
+  - benralizumab
+  - mepolizumab
+  - rituximab
+  reference_answer: tezepelumab; infliximab; adalimumab; etanercept; omalizumab; benralizumab;
+    mepolizumab; rituximab
+- question: What diseases are treated with fecal transplants?
+  type: list
+  relevant_sources:
+  - PMID22183182.md
+  - PMID22552243.md
+  - PMID23034604.md
+  - PMID23041678.md
+  - PMID23101687.md
+  - PMID23979974.md
+  - PMID24241245.md
+  - PMID24707129.md
+  - PMID24939885.md
+  - PMID25274035.md
+  - PMID25424663.md
+  - PMID25500625.md
+  - PMID25548572.md
+  - PMID25954111.md
+  - PMID26204547.md
+  - PMID26397161.md
+  - PMID26566371.md
+  - PMID26616138.md
+  - PMID27025624.md
+  - PMID27027524.md
+  - PMID27152872.md
+  - PMID27172442.md
+  - PMID27453747.md
+  - PMID27493597.md
+  - PMID27648772.md
+  - PMID27856521.md
+  - PMID28125667.md
+  - PMID28164849.md
+  - PMID28178876.md
+  - PMID28289858.md
+  - PMID28506071.md
+  - PMID28840809.md
+  - PMID29130220.md
+  - PMID29134299.md
+  - PMID29173524.md
+  - PMID29450831.md
+  - PMID30011107.md
+  - PMID30403550.md
+  - PMID30540704.md
+  - PMID31169545.md
+  - PMID31173991.md
+  - PMID31467881.md
+  - PMID31472233.md
+  - PMID31819862.md
+  - PMID31936237.md
+  - PMID31937933.md
+  - PMID31950808.md
+  - PMID31972620.md
+  - PMID32585148.md
+  - PMID32841976.md
+  - PMID32954843.md
+  - PMID32999906.md
+  - PMID33121693.md
+  - PMID33765728.md
+  - PMID33827154.md
+  - PMID34176888.md
+  - PMID34735024.md
+  - PMID35695221.md
+  - PMID36006314.md
+  - PMID36300959.md
+  - PMID36412458.md
+  - PMID36569149.md
+  - PMID36844708.md
+  - PMID37602044.md
+  - PMID37981872.md
+  - PMID38001930.md
+  - PMID38037086.md
+  - PMID38175472.md
+  - PMID38334893.md
+  - PMID38518435.md
+  - PMID38951925.md
+  - PMID39403201.md
+  - PMID39607629.md
+  - PMID39631325.md
+  - PMID39726974.md
+  - PMID39729440.md
+  answer_keywords:
+  - chronic
+  - diarrhea
+  - Clostridioides
+  - difficile
+  - infections
+  - Colorectal
+  - Cancer
+  - Urinary
+  - Stone
+  - Disease
+  reference_answer: chronic diarrhea; Clostridioides difficile infections; Colorectal
+    Cancer; Urinary Stone Disease
+- question: What are features of Samter's Triad?
+  type: list
+  relevant_sources:
+  - PMID17244950.md
+  - PMID17702319.md
+  - PMID19995143.md
+  - PMID20852485.md
+  - PMID23782034.md
+  - PMID25197914.md
+  - PMID25418960.md
+  - PMID25516728.md
+  - PMID26753248.md
+  - PMID26947537.md
+  - PMID27071444.md
+  - PMID28124651.md
+  - PMID29642688.md
+  - PMID3069289.md
+  - PMID30847401.md
+  - PMID30884882.md
+  - PMID31599440.md
+  - PMID32270937.md
+  - PMID33525013.md
+  - PMID34622875.md
+  - PMID35937735.md
+  - PMID37062559.md
+  answer_keywords:
+  - asthma
+  - aspirin
+  - sensitization
+  - nasal
+  - polyposis
+  reference_answer: asthma; aspirin sensitization; nasal polyposis
+- question: What is the treatment for restless leg syndrome?
+  type: list
+  relevant_sources:
+  - PMID11434251.md
+  - PMID12032026.md
+  - PMID14521483.md
+  - PMID15164914.md
+  - PMID16503816.md
+  - PMID17028668.md
+  - PMID17242812.md
+  - PMID17922563.md
+  - PMID17953080.md
+  - PMID18360657.md
+  - PMID19514515.md
+  - PMID20303704.md
+  - PMID20666116.md
+  - PMID22077768.md
+  - PMID22678064.md
+  - PMID22923001.md
+  - PMID23009275.md
+  - PMID23543250.md
+  - PMID24745717.md
+  - PMID24992148.md
+  - PMID2929037.md
+  - PMID34703445.md
+  - PMID3557297.md
+  - PMID36536233.md
+  - PMID36550837.md
+  - PMID38312929.md
+  - PMID38761607.md
+  - PMID38968665.md
+  - PMID39326219.md
+  - PMID8255834.md
+  answer_keywords:
+  - Dopamine
+  - agonists
+  - intravenous
+  - ferric
+  - carboxymaltose
+  - botulinum
+  - toxin
+  - stellate
+  - ganglion
+  - block
+  - ropinirole
+  - pergolide
+  - pramipexole
+  - cabergoline
+  reference_answer: Dopamine agonists; intravenous ferric carboxymaltose; botulinum
+    toxin; stellate ganglion block; ropinirole; pergolide, pramipexole, cabergoline
+- question: Which are the main findings from the AURA3 trial on acquired resistance
+    to osimertinib?
+  type: list
+  relevant_sources:
+  - PMID36849516.md
+  answer_keywords:
+  - Half
+  - '50'
+  - patients
+  - have
+  - undetectable
+  - plasma
+  - EGFR
+  - T790M
+  - disease
+  - progression
+  - treatment
+  - discontinuation
+  - Fifteen
+  - patients
+  - '19'
+  - have
+  - '1'
+  - resistance
+  - related
+  - genomic
+  - alteration
+  - MET
+  - amplification
+  - '14'
+  - '78'
+  - '18'
+  - EGFR
+  - C797X
+  - mutation
+  - '14'
+  - '78'
+  - '18'
+  reference_answer: Half (50%) of patients have undetectable plasma EGFR T790M at
+    disease progression and/or treatment discontinuation; Fifteen patients (19%) have
+    >1 resistance-related genomic alteration; MET amplification (14/78, 18%); EGFR
+    C797X mutation (14/78, 18%)
+- question: Factors that are associated with thyroid cancer.
+  type: list
+  relevant_sources:
+  - PMID12087461.md
+  - PMID12182020.md
+  - PMID15001635.md
+  - PMID15179756.md
+  - PMID17160166.md
+  - PMID18406782.md
+  - PMID18806721.md
+  - PMID20142332.md
+  - PMID22560341.md
+  - PMID22649416.md
+  - PMID22891351.md
+  - PMID23064295.md
+  - PMID23475155.md
+  - PMID24449056.md
+  - PMID26176686.md
+  - PMID27351286.md
+  - PMID28977647.md
+  - PMID30265861.md
+  - PMID31542786.md
+  - PMID33082385.md
+  - PMID34219886.md
+  - PMID35670964.md
+  - PMID36010309.md
+  - PMID36598418.md
+  - PMID37450579.md
+  - PMID3791213.md
+  - PMID38497372.md
+  - PMID39027710.md
+  - PMID39460502.md
+  - PMID39589817.md
+  - PMID39645548.md
+  - PMID39733010.md
+  - PMID576889.md
+  - PMID7747246.md
+  answer_keywords:
+  - obesity
+  - metabolic
+  - dysfunction
+  - associated
+  - steatotic
+  - liver
+  - disease
+  - MASLD
+  - radiation
+  reference_answer: obesity; metabolic dysfunction-associated steatotic liver disease
+    (MASLD); radiation
+- question: Please list the surgical treatments for Pilomatrix carcinoma.
+  type: list
+  relevant_sources:
+  - PMID15274715.md
+  - PMID22263167.md
+  - PMID2380436.md
+  - PMID36804165.md
+  - PMID36942146.md
+  - PMID7354150.md
+  answer_keywords:
+  - Mohs
+  - micrographic
+  - surgery
+  - Wide
+  - excison
+  - combination
+  - therapy
+  - radiation
+  - therapy
+  - curettement
+  reference_answer: Mohs micrographic surgery; Wide excison; combination therapy;
+    radiation therapy; curettement
+- question: What types of features are typically extracted in radiomics?
+  type: list
+  relevant_sources:
+  - PMID25025374.md
+  - PMID28042608.md
+  - PMID28149958.md
+  - PMID28231582.md
+  - PMID28261818.md
+  - PMID29403060.md
+  - PMID30854457.md
+  - PMID31165039.md
+  - PMID32060219.md
+  - PMID32124697.md
+  - PMID32240418.md
+  - PMID34545475.md
+  - PMID34597235.md
+  - PMID35085099.md
+  - PMID35747447.md
+  - PMID36711678.md
+  - PMID37060067.md
+  - PMID37275092.md
+  - PMID39518625.md
+  - PMID39590734.md
+  - PMID39724572.md
+  answer_keywords:
+  - Shape
+  - based
+  - features
+  - Texture
+  - based
+  - features
+  - Wavelet
+  - features
+  - Gray
+  - Level
+  - Size
+  - Zone
+  - Matrix
+  - Gray
+  - Level
+  - Co
+  - Occurrence
+  - Matrix
+  - Run
+  - Length
+  - Matrix
+  - Histograms
+  - Gray
+  - Level
+  - Dependence
+  - Matrix
+  - GLDM
+  - Laws
+  - texture
+  - energy
+  - features
+  - Gabor
+  - local
+  - binary
+  - pattern
+  - LBP
+  - Neighboring
+  - Gray
+  - Tone
+  - Difference
+  - Matrix
+  - NGTDM
+  - Laplacian
+  - Gaussian
+  - LoG
+  reference_answer: Shape-based features; Texture-based features; Wavelet features;
+    Gray Level Size Zone Matrix; Gray Level Co-Occurrence Matrix; Run-Length Matrix;
+    Histograms; Gray Level Dependence Matrix (GLDM); Laws texture energy features;
+    Gabor; local binary pattern (LBP); Neighboring Gray Tone Difference Matrix (NGTDM);
+    Laplacian of Gaussian (LoG)
+- question: What are the symptoms of Landau-Klettner syndrome?
+  type: list
+  relevant_sources:
+  - PMID10073434.md
+  - PMID10797930.md
+  - PMID11730147.md
+  - PMID11993733.md
+  - PMID12022077.md
+  - PMID12364957.md
+  - PMID12529574.md
+  - PMID1373338.md
+  - PMID15309183.md
+  - PMID1558514.md
+  - PMID15866429.md
+  - PMID16356025.md
+  - PMID16876018.md
+  - PMID1700953.md
+  - PMID17557221.md
+  - PMID18184944.md
+  - PMID20637551.md
+  - PMID20843226.md
+  - PMID21955111.md
+  - PMID23377356.md
+  - PMID23622211.md
+  - PMID2453356.md
+  - PMID2478319.md
+  - PMID2479399.md
+  - PMID24868479.md
+  - PMID25487625.md
+  - PMID27355396.md
+  - PMID32257722.md
+  - PMID32850252.md
+  - PMID34887295.md
+  - PMID8660018.md
+  - PMID9195666.md
+  - PMID9264933.md
+  - PMID9430313.md
+  - PMID9477609.md
+  answer_keywords:
+  - aphasia
+  - EEG
+  - alterations
+  - seizure
+  reference_answer: aphasia; EEG alterations; seizure
+- question: Which novel potential biomarkers have been identified in basal cell carcinoma
+    from MR-PheWAS?
+  type: list
+  relevant_sources:
+  - PMID39035989.md
+  answer_keywords:
+  - PTGES2
+  - RNASET2
+  reference_answer: PTGES2; RNASET2
+- question: What are the glioblastoma stem cell (GSC) states identified through chromatin
+    accessibility profiling?
+  type: list
+  relevant_sources:
+  - PMID25397368.md
+  - PMID26857460.md
+  - PMID31554641.md
+  - PMID33427645.md
+  - PMID35205179.md
+  - PMID35469026.md
+  - PMID37101376.md
+  answer_keywords:
+  - Reactive
+  - Constructive
+  - Invasive
+  - Classical
+  - Proneural
+  - Mesenchymal
+  reference_answer: Reactive; Constructive; Invasive; Classical; Proneural; Mesenchymal
+- question: Indications for Electro-convulsive therapy.
+  type: list
+  relevant_sources:
+  - PMID10811552.md
+  - PMID12581624.md
+  - PMID15564821.md
+  - PMID16984007.md
+  - PMID18385009.md
+  - PMID19820553.md
+  - PMID21158560.md
+  - PMID31714466.md
+  - PMID32151451.md
+  - PMID32642948.md
+  - PMID32658056.md
+  - PMID33321557.md
+  - PMID34277291.md
+  - PMID35506976.md
+  - PMID35951050.md
+  - PMID36344233.md
+  - PMID36513894.md
+  - PMID37314167.md
+  - PMID37582353.md
+  - PMID37722210.md
+  - PMID38371130.md
+  - PMID39079239.md
+  - PMID39510644.md
+  - PMID39629831.md
+  - PMID7095769.md
+  - PMID7149085.md
+  answer_keywords:
+  - major
+  - depression
+  - schizophrenia
+  - psychosis
+  - bipolar
+  - disorder
+  - mood
+  - disorders
+  - catatonia
+  - neuroleptic
+  - malignant
+  - syndrome
+  - refractory
+  - self
+  - injurious
+  - behavior
+  - suicide
+  - attempt
+  - history
+  - severe
+  - affective
+  - disoder
+  reference_answer: major depression; schizophrenia; psychosis; bipolar disorder;
+    mood disorders; catatonia; neuroleptic malignant syndrome; refractory self-injurious
+    behavior; suicide attempt history; severe affective disoder
+- question: What are the main transcription factors driving the mesenchymal-like (MES-like)
+    state of glioblastoma multiforme?
+  type: list
+  relevant_sources:
+  - PMID20032975.md
+  - PMID22190458.md
+  - PMID22440258.md
+  - PMID23386688.md
+  - PMID25275602.md
+  - PMID27569208.md
+  - PMID28443460.md
+  - PMID28754668.md
+  - PMID29463580.md
+  - PMID29903919.md
+  - PMID31400279.md
+  - PMID31652994.md
+  - PMID32041837.md
+  - PMID34087162.md
+  - PMID34399888.md
+  - PMID35351656.md
+  - PMID35974001.md
+  - PMID36949071.md
+  - PMID38766170.md
+  - PMID38826227.md
+  - PMID39707474.md
+  answer_keywords:
+  - TFAP2A
+  - STAT3
+  - CEBPG
+  - FOSL1
+  - FOXD1
+  - ZEB1
+  - TEAD4
+  - RUNX1
+  - NFAT2
+  reference_answer: TFAP2A; STAT3; CEBPG; FOSL1; FOXD1; ZEB1; TEAD4; RUNX1; NFAT2
+- question: Causes of testicular torsion.
+  type: list
+  relevant_sources:
+  - PMID1363052.md
+  - PMID15051328.md
+  - PMID16730939.md
+  - PMID32598893.md
+  - PMID34062357.md
+  - PMID34597452.md
+  - PMID35000128.md
+  - PMID36060396.md
+  - PMID37113968.md
+  - PMID37521277.md
+  - PMID38074797.md
+  - PMID38313930.md
+  answer_keywords:
+  - testicular
+  - germ
+  - cell
+  - tumor
+  - epididymo
+  - orchitis
+  - torsion
+  - appendage
+  - torsion
+  - cysts
+  - spontaneous
+  - undescended
+  - testis
+  - trauma
+  reference_answer: testicular germ cell tumor; epididymo-orchitis; torsion of appendage;
+    torsion of cysts; spontaneous; undescended testis; trauma
+- question: Please list the complications associaated with Plastic Multilayer Closure(PMC)
+    when used for surgery
+  type: list
+  relevant_sources:
+  - PMID26214326.md
+  - PMID36817713.md
+  - PMID37979696.md
+  answer_keywords:
+  - longer
+  - operations
+  - increased
+  - transfusion
+  - rates
+  - more
+  - frequent
+  - returns
+  - Nacrosis
+  - dehiscence
+  - wound
+  - complications
+  - bleeding
+  - ifection
+  - hematoma
+  - seroma
+  - CSF
+  - leak
+  reference_answer: longer operations; increased transfusion rates; more frequent
+    returns to the OR; Nacrosis; dehiscence; wound complications; bleeding; ifection;
+    hematoma; seroma; CSF leak
+- question: List highlighted genes by RJH-Metastasis 1.0 for colorectal cancer with
+    liver metastasis (CRCLM)
+  type: list
+  relevant_sources:
+  - PMID39449040.md
+  answer_keywords:
+  - GNB1
+  - GATAD2A
+  - GBP2
+  - MACROD1
+  - EIF5B
+  reference_answer: GNB1; GATAD2A; GBP2; MACROD1; EIF5B
+- question: What cancer hallmarks are characteristically promoted by tumor microenvironment
+    components, such as pericytes?
+  type: list
+  relevant_sources:
+  - PMID21376230.md
+  - PMID26000022.md
+  - PMID27608497.md
+  - PMID28553358.md
+  - PMID28920957.md
+  - PMID31147872.md
+  - PMID31303863.md
+  - PMID36579669.md
+  - PMID36682706.md
+  answer_keywords:
+  - Angiogenesis
+  - Growth
+  - Metastasis
+  - Evasion
+  - immune
+  - destruction
+  reference_answer: Angiogenesis; Growth; Metastasis; Evasion of immune destruction
+- question: What are some recent advances in cancer immunotherapy?
+  type: list
+  relevant_sources:
+  - PMID18477644.md
+  - PMID19522699.md
+  - PMID19650714.md
+  - PMID25977192.md
+  - PMID26545847.md
+  - PMID27151159.md
+  - PMID27941290.md
+  - PMID28877635.md
+  - PMID29483407.md
+  - PMID30562849.md
+  - PMID30687562.md
+  - PMID31530772.md
+  - PMID31703740.md
+  - PMID31788040.md
+  - PMID32010123.md
+  - PMID32877161.md
+  - PMID33936118.md
+  - PMID35201440.md
+  - PMID35340585.md
+  - PMID36010965.md
+  - PMID36135216.md
+  - PMID36942270.md
+  - PMID37345057.md
+  - PMID37425044.md
+  - PMID37691932.md
+  - PMID38005965.md
+  - PMID39335671.md
+  - PMID39447408.md
+  - PMID39581243.md
+  - PMID39741315.md
+  answer_keywords:
+  - Immune
+  - checkpoint
+  - inhibitors
+  - Cancer
+  - vaccines
+  - Adoptive
+  - cell
+  - transfer
+  - Oncolytic
+  - Viruses
+  - Cytokines
+  - Monoclonal
+  - antibodies
+  reference_answer: Immune checkpoint inhibitors; Cancer vaccines; Adoptive cell transfer;
+    Oncolytic Viruses; Cytokines; Monoclonal antibodies
+- question: Please list the types of Videolaryngoscopy for adults undergoing tracheal
+    intubation
+  type: list
+  relevant_sources:
+  - PMID19690253.md
+  - PMID19809328.md
+  - PMID20887406.md
+  - PMID22324297.md
+  - PMID22677878.md
+  - PMID22926681.md
+  - PMID23241277.md
+  - PMID23431906.md
+  - PMID25207012.md
+  - PMID25255665.md
+  - PMID25881731.md
+  - PMID27844477.md
+  - PMID28217398.md
+  - PMID28740393.md
+  - PMID29239965.md
+  - PMID29660807.md
+  - PMID29894918.md
+  - PMID30393765.md
+  - PMID31198251.md
+  - PMID31389835.md
+  - PMID31448404.md
+  - PMID31571890.md
+  - PMID32842705.md
+  - PMID32934623.md
+  - PMID33512660.md
+  - PMID34303493.md
+  - PMID34855986.md
+  - PMID35244042.md
+  - PMID35497705.md
+  - PMID35811139.md
+  - PMID35820934.md
+  - PMID36166515.md
+  - PMID36318002.md
+  - PMID36362519.md
+  - PMID36387699.md
+  - PMID36928625.md
+  - PMID37485208.md
+  - PMID38345268.md
+  - PMID38715753.md
+  - PMID38789407.md
+  - PMID38807147.md
+  - PMID38964608.md
+  - PMID39075801.md
+  - PMID39100912.md
+  - PMID39140638.md
+  - PMID39237284.md
+  - PMID39364015.md
+  - PMID39604038.md
+  - PMID39632032.md
+  answer_keywords:
+  - Macintosh
+  - style
+  - videolaryngoscope
+  - hyper
+  - angulated
+  - channeled
+  - AP
+  - advance
+  - Airtraq
+  - Pentax
+  - AWS
+  - V
+  - MAC
+  - CTrach
+  - GlideScope
+  - oopdech
+  - Videolaryngoscope
+  - Portable
+  - VLP
+  - '100'
+  - Split
+  - Type
+  - Postman
+  - C
+  - MAC
+  reference_answer: Macintosh-style videolaryngoscope; hyper-angulated; channeled;
+    AP advance; Airtraq; Pentax AWS; V-MAC; CTrach; GlideScope; oopdech Videolaryngoscope
+    Portable VLP-100; Split Type Postman; C-MAC
+- question: What is caused by heterozygous loss of function SPTAN1?
+  type: list
+  relevant_sources:
+  - PMID31515523.md
+  - PMID39371122.md
+  answer_keywords:
+  - novel
+  - early
+  - childhood
+  - onset
+  - distal
+  - myopathy
+  - with
+  - chronic
+  - neurogenic
+  - features
+  - early
+  - infantile
+  - epileptic
+  - encephalopathy
+  - '5'
+  - EIEE5
+  reference_answer: A novel early childhood onset distal myopathy with chronic neurogenic
+    features.; An early infantile epileptic encephalopathy-5 (EIEE5)
+- question: Characteristics of prion diseases.
+  type: list
+  relevant_sources:
+  - PMID20216075.md
+  - PMID28674988.md
+  - PMID29887138.md
+  - PMID32315552.md
+  - PMID34334283.md
+  - PMID7598484.md
+  answer_keywords:
+  - evolving
+  - dementia
+  - pyramidal
+  - signs
+  - extrapyramidal
+  - signs
+  - psychiatric
+  - symptoms
+  - visual
+  - symptoms
+  - language
+  - writing
+  - impairments
+  - ataxia
+  - myoclonus
+  - epilepsia
+  - movement
+  - disorders
+  - symptoms
+  - from
+  - peripheral
+  - nervous
+  - system
+  - bulbar
+  - signs
+  - communication
+  - impairment
+  reference_answer: evolving dementia; pyramidal signs; extrapyramidal signs; psychiatric
+    symptoms; visual symptoms; language and writing impairments; ataxia; myoclonus;
+    epilepsia; movement disorders; symptoms from the peripheral nervous system; bulbar
+    signs; communication impairment
+- question: What are features of the WHIM syndrome?
+  type: list
+  relevant_sources:
+  - PMID10767001.md
+  - PMID11148489.md
+  - PMID14612668.md
+  - PMID15536153.md
+  - PMID16275383.md
+  - PMID16946301.md
+  - PMID17573253.md
+  - PMID19043667.md
+  - PMID19057201.md
+  - PMID19476565.md
+  - PMID19926501.md
+  - PMID21506920.md
+  - PMID22596258.md
+  - PMID28768817.md
+  - PMID29066537.md
+  - PMID30577453.md
+  - PMID31652152.md
+  - PMID32260318.md
+  - PMID34697698.md
+  - PMID35385630.md
+  - PMID35470097.md
+  - PMID35947323.md
+  - PMID36793393.md
+  - PMID37566756.md
+  - PMID38185798.md
+  - PMID38286463.md
+  - PMID39004659.md
+  - PMID39028950.md
+  - PMID39226327.md
+  - PMID39575248.md
+  - PMID39588369.md
+  answer_keywords:
+  - warts
+  - hypogammaglobulinemia
+  - infections
+  - myelokathexis
+  reference_answer: warts; hypogammaglobulinemia; infections; myelokathexis
+- question: What is caused by Biallelic CRELD1 variants?
+  type: list
+  relevant_sources:
+  - PMID37947183.md
+  answer_keywords:
+  - Developmental
+  - delay
+  - Early
+  - onset
+  - epilepsy
+  - Hypotonia
+  - With
+  - about
+  - half
+  - demonstrating
+  - cardiac
+  - arrhythmias
+  - some
+  - experiencing
+  - recurrent
+  - infections
+  reference_answer: Developmental delay; Early-onset epilepsy; Hypotonia; With about
+    half demonstrating cardiac arrhythmias and some experiencing recurrent infections
+- question: What are indications for autologous blood use?
+  type: list
+  relevant_sources:
+  - PMID1462215.md
+  - PMID38336678.md
+  - PMID38461100.md
+  answer_keywords:
+  - Management
+  - postoperative
+  - cervical
+  - pseudomeningocele
+  - Pneumothorax
+  - after
+  - lung
+  - biopsy
+  - recalcitrant
+  - bilateral
+  - phono
+  - traumatic
+  - lesions
+  - recurrent
+  - TMJ
+  - dislocation
+  - scoliosis
+  - surgery
+  - Jehovah
+  - s
+  - Witnesses
+  - rare
+  - blood
+  - groups
+  reference_answer: Management of postoperative cervical pseudomeningocele; Pneumothorax
+    after lung biopsy; recalcitrant, bilateral phono-traumatic lesions; recurrent
+    TMJ dislocation; scoliosis surgery; Jehovah's Witnesses; rare blood groups
+- question: What transcription factors drive epithelial-to-mesenchymal transition
+    (EMT)?
+  type: list
+  relevant_sources:
+  - PMID17905753.md
+  - PMID18347095.md
+  - PMID19029937.md
+  - PMID19442650.md
+  - PMID20026450.md
+  - PMID21593765.md
+  - PMID22080605.md
+  - PMID22595058.md
+  - PMID22945800.md
+  - PMID23481201.md
+  - PMID24158354.md
+  - PMID24269234.md
+  - PMID24607896.md
+  - PMID24627491.md
+  - PMID24812525.md
+  - PMID24880591.md
+  - PMID25460509.md
+  - PMID25492890.md
+  - PMID26506454.md
+  - PMID26764010.md
+  - PMID26905733.md
+  - PMID27460000.md
+  - PMID27573895.md
+  - PMID28332555.md
+  - PMID28544627.md
+  - PMID28780934.md
+  - PMID28982853.md
+  - PMID29259250.md
+  - PMID30453041.md
+  - PMID31883362.md
+  - PMID32278962.md
+  - PMID32326239.md
+  - PMID32987716.md
+  - PMID33088297.md
+  - PMID33500360.md
+  - PMID34022967.md
+  - PMID35601657.md
+  - PMID36334877.md
+  - PMID37444447.md
+  - PMID37600794.md
+  - PMID37802266.md
+  - PMID38017510.md
+  - PMID38503384.md
+  - PMID39200378.md
+  - PMID39335152.md
+  - PMID39612089.md
+  - PMID39722325.md
+  answer_keywords:
+  - SNAI
+  - ZEB
+  - TWIST1
+  - SLUG
+  - Brachyury
+  reference_answer: SNAI; ZEB; TWIST1; SLUG; Brachyury
+- question: Indications of cesarean section.
+  type: list
+  relevant_sources:
+  - PMID11802553.md
+  - PMID14727338.md
+  - PMID15512137.md
+  - PMID19805945.md
+  - PMID22187763.md
+  - PMID31086139.md
+  - PMID31477935.md
+  - PMID33116074.md
+  - PMID34663258.md
+  - PMID37216971.md
+  - PMID38944712.md
+  - PMID39579745.md
+  - PMID7782593.md
+  - PMID8522206.md
+  - PMID9139004.md
+  - PMID9273336.md
+  - PMID9803656.md
+  answer_keywords:
+  - impending
+  - danger
+  - maternal
+  - fetal
+  - life
+  - repeat
+  - cesarean
+  - delivery
+  - malpresentation
+  - nonreassuring
+  - fetal
+  - status
+  - placenta
+  - previa
+  - genital
+  - herpes
+  - simplex
+  - virus
+  - failed
+  - labor
+  - fetal
+  - anomaly
+  - elective
+  - abnormal
+  - fetal
+  - position
+  - cephalopelvic
+  - disproportion
+  - breech
+  - position
+  - prolapsed
+  - umbilical
+  - cord
+  - maternal
+  - heart
+  - disease
+  - hellp
+  - syndrome
+  - fetal
+  - distress
+  reference_answer: impending danger to maternal or fetal life; repeat cesarean delivery;
+    malpresentation; nonreassuring fetal status; placenta previa; genital herpes simplex
+    virus; failed labor; fetal anomaly; elective; abnormal fetal position; cephalopelvic
+    disproportion; breech position; prolapsed umbilical cord; maternal heart disease;
+    hellp syndrome; fetal distress
+- question: Infections caused by Klebsiella spp.
+  type: list
+  relevant_sources:
+  - PMID12120935.md
+  - PMID12226801.md
+  - PMID15112067.md
+  - PMID16689852.md
+  - PMID16951813.md
+  - PMID17587071.md
+  - PMID18260762.md
+  - PMID18801186.md
+  - PMID20488656.md
+  - PMID21509474.md
+  - PMID22184897.md
+  - PMID22627446.md
+  - PMID2275594.md
+  - PMID23143289.md
+  - PMID23449877.md
+  - PMID24996691.md
+  - PMID25380908.md
+  - PMID26279962.md
+  - PMID26430050.md
+  - PMID26999397.md
+  - PMID27402393.md
+  - PMID28948123.md
+  - PMID29209595.md
+  - PMID29521617.md
+  - PMID30452654.md
+  - PMID30558858.md
+  - PMID31250595.md
+  - PMID31761885.md
+  - PMID31976857.md
+  - PMID32999783.md
+  - PMID33446433.md
+  - PMID33656584.md
+  - PMID33995300.md
+  - PMID34004273.md
+  - PMID34268262.md
+  - PMID34851134.md
+  - PMID34992583.md
+  - PMID36005809.md
+  - PMID36114910.md
+  - PMID36185529.md
+  - PMID36575027.md
+  - PMID36651775.md
+  - PMID37722897.md
+  - PMID37739556.md
+  - PMID38147789.md
+  - PMID38355621.md
+  - PMID3882593.md
+  - PMID39187168.md
+  - PMID39237686.md
+  - PMID39255397.md
+  - PMID39357832.md
+  - PMID39571358.md
+  - PMID39579944.md
+  - PMID39614148.md
+  - PMID39648897.md
+  - PMID39725322.md
+  - PMID39736428.md
+  - PMID39737355.md
+  - PMID39746348.md
+  - PMID6365535.md
+  - PMID663938.md
+  - PMID8093134.md
+  - PMID9363011.md
+  - PMID9767057.md
+  answer_keywords:
+  - Periprosthetic
+  - joint
+  - infection
+  - Sepsis
+  - Nosocomial
+  - infection
+  - Neonatal
+  - sepsis
+  - Ulcers
+  - Urinary
+  - tract
+  - infections
+  - neonates
+  - Urinary
+  - tract
+  - infections
+  - Necrotizing
+  - pneumonia
+  - Intra
+  - ocular
+  - infection
+  - soft
+  - tissue
+  - infection
+  reference_answer: Periprosthetic joint infection; Sepsis; Nosocomial infection;
+    Neonatal sepsis; Ulcers; Urinary tract infections in neonates; Urinary tract infections;
+    Necrotizing pneumonia; Intra-ocular infection; soft-tissue infection
+- question: Differential traits of autism spectrum disorders in girls.
+  type: list
+  relevant_sources:
+  - PMID19582563.md
+  - PMID22840550.md
+  - PMID27542396.md
+  - PMID27940569.md
+  - PMID29601216.md
+  - PMID30368533.md
+  - PMID30523699.md
+  - PMID31738945.md
+  - PMID31747131.md
+  - PMID35809134.md
+  - PMID36444668.md
+  - PMID38225364.md
+  - PMID38429939.md
+  - PMID38476386.md
+  - PMID39762643.md
+  answer_keywords:
+  - parent
+  - reported
+  - depression
+  - anxiety
+  - less
+  - ASD
+  - symptoms
+  - than
+  - boys
+  - less
+  - psychopathological
+  - conditions
+  - than
+  - boys
+  - better
+  - communication
+  - skills
+  - fewer
+  - repetitive
+  - behaviors
+  - poorer
+  - emotional
+  - self
+  - control
+  - poorer
+  - anger
+  - control
+  - higher
+  - instances
+  - bullying
+  reference_answer: parent-reported depression and anxiety; less ASD symptoms than
+    boys; less psychopathological conditions than boys; better communication skills;
+    fewer repetitive behaviors; poorer emotional self-control; poorer anger control;
+    higher instances of bullying
+- question: Please list major complications of Clostridum Difficile infection.
+  type: list
+  relevant_sources:
+  - PMID12433321.md
+  - PMID12581333.md
+  - PMID15793312.md
+  - PMID16412077.md
+  - PMID19736396.md
+  - PMID20188046.md
+  - PMID20454824.md
+  - PMID20597001.md
+  - PMID20678014.md
+  - PMID21609252.md
+  - PMID22406889.md
+  - PMID22878997.md
+  - PMID23815405.md
+  - PMID25842418.md
+  - PMID26338788.md
+  - PMID30120646.md
+  - PMID32088581.md
+  - PMID32806873.md
+  - PMID33505698.md
+  - PMID34791401.md
+  - PMID36511953.md
+  - PMID37386612.md
+  - PMID38086471.md
+  - PMID38335423.md
+  - PMID38410289.md
+  - PMID38534216.md
+  - PMID38653643.md
+  - PMID39176325.md
+  - PMID39281262.md
+  - PMID39448963.md
+  - PMID39663942.md
+  - PMID39704253.md
+  - PMID8944365.md
+  answer_keywords:
+  - pseudomembranous
+  - colitis
+  - IBD
+  - toxic
+  - megacolon
+  - diarrhea
+  reference_answer: pseudomembranous colitis; IBD; toxic megacolon; diarrhea
+- question: Causes of infectious myocardiopathy.
+  type: list
+  relevant_sources:
+  - PMID1307005.md
+  - PMID18781958.md
+  - PMID18938102.md
+  - PMID22185868.md
+  - PMID25516729.md
+  - PMID31923059.md
+  - PMID32610473.md
+  - PMID32720461.md
+  - PMID33436535.md
+  - PMID34609508.md
+  - PMID35898376.md
+  - PMID36589640.md
+  - PMID36947570.md
+  - PMID3843596.md
+  - PMID38910558.md
+  - PMID39677700.md
+  - PMID8682098.md
+  answer_keywords:
+  - Trypanosoma
+  - cruzi
+  - infection
+  - Parvovirus
+  - B19
+  - Coxsackie
+  - B
+  - cardiotropic
+  - enteroviruses
+  - HHV6
+  - SARS
+  - CoV
+  - '2'
+  - Coxsackieviruses
+  - B
+  - Corynebacterium
+  - diphtheriae
+  reference_answer: Trypanosoma cruzi infection; Parvovirus B19; Coxsackie B; cardiotropic
+    enteroviruses; HHV6; SARS-CoV-2; Coxsackieviruses B; Corynebacterium diphtheriae
+- question: What are the main advantages of mirnovo compared to existing tools?
+  type: list
+  relevant_sources:
+  - PMID29036314.md
+  answer_keywords:
+  - Simpler
+  - use
+  - Reduced
+  - run
+  - time
+  reference_answer: Simpler to use; Reduced run time
+- question: What are the targets of Ivonescimab?
+  type: list
+  relevant_sources:
+  - PMID37879536.md
+  - PMID38642937.md
+  - PMID39073550.md
+  - PMID39276767.md
+  - PMID39490738.md
+  answer_keywords:
+  - programmed
+  - cell
+  - death
+  - protein
+  - '1'
+  - vascular
+  - endothelial
+  - growth
+  - factor
+  reference_answer: programmed cell death protein 1; vascular endothelial growth factor
+- question: Which types of data does the EURO-NMD registry capture?
+  type: list
+  relevant_sources:
+  - PMID38355534.md
+  answer_keywords:
+  - clinical
+  - neuromuscular
+  - imaging
+  - neuromuscular
+  - histopathology
+  - biological
+  - genetic
+  - data
+  - patient
+  - reported
+  - outcomes
+  reference_answer: clinical; neuromuscular imaging; neuromuscular histopathology;
+    biological and genetic data; patient-reported outcomes
+- question: What are the targets of zenocutuzumab?
+  type: list
+  relevant_sources:
+  - PMID35135829.md
+  - PMID38348690.md
+  answer_keywords:
+  - HER2
+  - HER3
+  reference_answer: HER2; HER3
+- question: Please list the symptoms of Chikungunya virus infection
+  type: list
+  relevant_sources:
+  - PMID11911593.md
+  - PMID17392679.md
+  - PMID18634716.md
+  - PMID19716149.md
+  - PMID20179353.md
+  - PMID20962735.md
+  - PMID21491752.md
+  - PMID22348166.md
+  - PMID23608542.md
+  - PMID23912863.md
+  - PMID24587455.md
+  - PMID24933005.md
+  - PMID25378567.md
+  - PMID26104337.md
+  - PMID26115459.md
+  - PMID26212366.md
+  - PMID26406179.md
+  - PMID26657109.md
+  - PMID26793467.md
+  - PMID27901259.md
+  - PMID28159534.md
+  - PMID28194661.md
+  - PMID28222127.md
+  - PMID28233156.md
+  - PMID28700066.md
+  - PMID28983760.md
+  - PMID29020499.md
+  - PMID30707708.md
+  - PMID32699087.md
+  - PMID33114216.md
+  - PMID34255544.md
+  - PMID34339379.md
+  - PMID34607306.md
+  - PMID35401487.md
+  - PMID35449568.md
+  - PMID36549417.md
+  - PMID36680088.md
+  - PMID36699921.md
+  - PMID37085737.md
+  - PMID38100636.md
+  - PMID38326245.md
+  - PMID38393630.md
+  - PMID38800832.md
+  - PMID38885813.md
+  - PMID39193780.md
+  - PMID39311214.md
+  - PMID39324067.md
+  - PMID39396286.md
+  - PMID39400050.md
+  - PMID39413488.md
+  - PMID39459867.md
+  - PMID39495779.md
+  - PMID39513877.md
+  - PMID39518948.md
+  - PMID39599794.md
+  - PMID39699169.md
+  - PMID39703607.md
+  answer_keywords:
+  - fever
+  - headache
+  - arthralgia
+  - inflammation
+  - arthritis
+  - persistent
+  - rheumatic
+  - symptoms
+  reference_answer: fever; headache; arthralgia; inflammation; arthritis; persistent
+    rheumatic symptoms
+- question: Data from which clinical trials have been used to demonstrate use of knowledge
+    graphs for NSCLC survival prediction?
+  type: list
+  relevant_sources:
+  - PMID39103897.md
+  answer_keywords:
+  - POPLAR
+  - NCT01903993
+  - OAK
+  - NCT02008227
+  reference_answer: POPLAR (NCT01903993); OAK (NCT02008227)
+- question: What are the colorectal surgical options for patients with Familial Polyposis?
+  type: list
+  relevant_sources:
+  - PMID10756751.md
+  - PMID10756821.md
+  - PMID10955728.md
+  - PMID11454800.md
+  - PMID12410125.md
+  - PMID12425165.md
+  - PMID1337641.md
+  - PMID14719160.md
+  - PMID15592657.md
+  - PMID17368237.md
+  - PMID17611924.md
+  - PMID1847273.md
+  - PMID19617764.md
+  - PMID19793576.md
+  - PMID20233459.md
+  - PMID20664317.md
+  - PMID22103049.md
+  - PMID22874600.md
+  - PMID23730222.md
+  - PMID23875116.md
+  - PMID24394009.md
+  - PMID24597363.md
+  - PMID24714154.md
+  - PMID25305601.md
+  - PMID25469031.md
+  - PMID25504366.md
+  - PMID2551351.md
+  - PMID27418167.md
+  - PMID29324375.md
+  - PMID30192330.md
+  - PMID31583304.md
+  - PMID31777463.md
+  - PMID33729170.md
+  - PMID34416186.md
+  - PMID37600856.md
+  - PMID37688717.md
+  - PMID38617844.md
+  - PMID39333043.md
+  - PMID39404860.md
+  - PMID39520507.md
+  - PMID8607012.md
+  - PMID8813770.md
+  - PMID8829326.md
+  - PMID8948806.md
+  - PMID9931897.md
+  answer_keywords:
+  - Total
+  - proctocolectomy
+  - with
+  - ileostomy
+  - Continent
+  - ileostomy
+  - Total
+  - colectomy
+  - with
+  - ileorectal
+  - anastomosis
+  - Total
+  - proctocolectomy
+  - with
+  - ileal
+  - pouch
+  - anal
+  - anastomosis
+  reference_answer: Total proctocolectomy with ileostomy; Continent ileostomy; Total
+    colectomy with ileorectal anastomosis; Total proctocolectomy with ileal pouch
+    anal anastomosis
+- question: List primary sclerosing cholangitis effector genes and biological mechanisms
+  type: list
+  relevant_sources:
+  - PMID39505854.md
+  answer_keywords:
+  - UBASH3A
+  - PRKD2
+  - ETS2
+  - AP003774
+  - '1'
+  - CCDC88B
+  - SH2B3
+  reference_answer: UBASH3A; PRKD2; ETS2; AP003774.1; CCDC88B; SH2B3
+- question: Phobias affecting humans.
+  type: list
+  relevant_sources:
+  - PMID12296488.md
+  - PMID1231533.md
+  - PMID14767397.md
+  - PMID16894439.md
+  - PMID18438303.md
+  - PMID19701958.md
+  - PMID19935488.md
+  - PMID20821801.md
+  - PMID21238507.md
+  - PMID22113407.md
+  - PMID23214219.md
+  - PMID26017849.md
+  - PMID31183857.md
+  - PMID34782659.md
+  - PMID38244333.md
+  - PMID38362941.md
+  - PMID38381476.md
+  - PMID38440241.md
+  - PMID38998536.md
+  - PMID39499721.md
+  - PMID39740961.md
+  - PMID7891414.md
+  - PMID8372693.md
+  - PMID8561762.md
+  - PMID9362674.md
+  - PMID9511263.md
+  - PMID9531762.md
+  - PMID9851572.md
+  - PMID9851576.md
+  answer_keywords:
+  - acrophobia
+  - snake
+  - phobia
+  - food
+  - neophobia
+  - dental
+  - phobia
+  - injection
+  - phobia
+  - aracnophobia
+  - trypophobia
+  - social
+  - phobia
+  reference_answer: acrophobia; snake phobia; food neophobia; dental phobia; injection
+    phobia; aracnophobia; trypophobia; social phobia
+- question: Please list the 4 problems that are found in the tetrology of Fallot.
+  type: list
+  relevant_sources:
+  - PMID10218082.md
+  - PMID12698517.md
+  - PMID15488093.md
+  - PMID17078912.md
+  - PMID19144126.md
+  - PMID19717356.md
+  - PMID22176554.md
+  - PMID24473430.md
+  - PMID24778798.md
+  - PMID24888422.md
+  - PMID26283594.md
+  - PMID30592107.md
+  - PMID31258874.md
+  - PMID31660488.md
+  - PMID31803303.md
+  - PMID32049433.md
+  - PMID32462941.md
+  - PMID33305230.md
+  - PMID37042764.md
+  - PMID38222209.md
+  - PMID38277413.md
+  - PMID38884737.md
+  - PMID39063597.md
+  - PMID39702213.md
+  - PMID6822115.md
+  answer_keywords:
+  - right
+  - ventricular
+  - outflow
+  - tract
+  - obstruction
+  - ventricular
+  - septal
+  - defect
+  - abnormally
+  - located
+  - aorta
+  - right
+  - ventricular
+  - hypertrophy
+  - Overriding
+  - Aorta
+  reference_answer: right ventricular outflow tract obstruction,; ventricular septal
+    defect,; abnormally located aorta; right ventricular hypertrophy; Overriding Aorta
+- question: What are the main causes of iatrogenic mortality?
+  type: list
+  relevant_sources:
+  - PMID11056779.md
+  - PMID20681374.md
+  - PMID28149979.md
+  - PMID34999300.md
+  - PMID7944249.md
+  answer_keywords:
+  - medication
+  - errors
+  - high
+  - risk
+  - procedures
+  - gastrointestinal
+  - surgery
+  - cardiothoracic
+  - surgery
+  - anesthetic
+  - mishaps
+  reference_answer: medication errors; high risk procedures; gastrointestinal surgery;
+    cardiothoracic surgery; anesthetic mishaps
+- question: Causes of sudden deafness.
+  type: list
+  relevant_sources:
+  - PMID10064991.md
+  - PMID12185871.md
+  - PMID12450172.md
+  - PMID16730540.md
+  - PMID17143437.md
+  - PMID3140670.md
+  - PMID31714154.md
+  - PMID36805978.md
+  - PMID9489150.md
+  - PMID9549148.md
+  answer_keywords:
+  - idiopatic
+  - complex
+  - genetic
+  - pathogenic
+  - mechanisms
+  - vascular
+  - insufficiency
+  - autoimmune
+  - disorder
+  - stroke
+  - irradiation
+  - viral
+  - infection
+  - neoplasm
+  - stress
+  - autoimmune
+  - disorder
+  - neurological
+  - disorders
+  - cochlear
+  - ischemia
+  - cochlear
+  - infarction
+  - toxins
+  - traumatic
+  - causes
+  - metabolic
+  - diseases
+  reference_answer: idiopatic; complex genetic pathogenic mechanisms; vascular insufficiency
+    autoimmune disorder; stroke; irradiation; viral infection; neoplasm; stress; autoimmune
+    disorder; neurological disorders; cochlear ischemia; cochlear infarction; toxins;
+    traumatic causes; metabolic diseases
+- question: What are the major classes of immunoglobulins?
+  type: list
+  relevant_sources:
+  - PMID1162738.md
+  - PMID1549379.md
+  - PMID16814399.md
+  - PMID19604264.md
+  - PMID20176268.md
+  - PMID2047710.md
+  - PMID20496766.md
+  - PMID23550242.md
+  - PMID23660557.md
+  - PMID26537387.md
+  - PMID31818032.md
+  - PMID35061510.md
+  - PMID39129161.md
+  - PMID39169187.md
+  - PMID47690.md
+  answer_keywords:
+  - IgG
+  - IgM
+  - IgA
+  - IgD
+  - IgE
+  reference_answer: IgG; IgM; IgA; IgD; IgE
+- question: Which new measles vaccines are being investigated?
+  type: list
+  relevant_sources:
+  - PMID11972970.md
+  - PMID12782053.md
+  - PMID14741170.md
+  - PMID16014946.md
+  - PMID16642271.md
+  - PMID17869338.md
+  - PMID20218334.md
+  - PMID22551814.md
+  - PMID29902727.md
+  - PMID36934733.md
+  - PMID36964176.md
+  - PMID38563762.md
+  - PMID38743370.md
+  answer_keywords:
+  - Aerosol
+  - delivery
+  - using
+  - modification
+  - with
+  - fusion
+  - inhibitory
+  - lipopeptides
+  reference_answer: Aerosol delivery using modification with fusion inhibitory lipopeptides
+- question: Adverse effects of metformin.
+  type: list
+  relevant_sources:
+  - PMID10392666.md
+  - PMID11045134.md
+  - PMID15082849.md
+  - PMID18536788.md
+  - PMID21236717.md
+  - PMID23436666.md
+  - PMID24299454.md
+  - PMID24674102.md
+  - PMID25954799.md
+  - PMID26605869.md
+  - PMID26773926.md
+  - PMID29189867.md
+  - PMID29351716.md
+  - PMID31769886.md
+  - PMID35598993.md
+  - PMID35602825.md
+  - PMID35914764.md
+  - PMID36384864.md
+  - PMID36484892.md
+  - PMID37167532.md
+  - PMID37272660.md
+  - PMID38662670.md
+  - PMID39055480.md
+  - PMID39182908.md
+  - PMID39421288.md
+  - PMID39447350.md
+  - PMID39711126.md
+  - PMID8726592.md
+  - PMID8835050.md
+  answer_keywords:
+  - Sarcopenia
+  - lactic
+  - acidosis
+  - hypovitaminosis
+  - B12
+  reference_answer: Sarcopenia, lactic acidosis, hypovitaminosis B12
+- question: Please list the active compounds that can be extracted from Sophora tonkinensis
+  type: list
+  relevant_sources:
+  - PMID16042151.md
+  - PMID16783704.md
+  - PMID17365189.md
+  - PMID18615626.md
+  - PMID19445149.md
+  - PMID2512948.md
+  - PMID25173460.md
+  - PMID25592708.md
+  - PMID26068519.md
+  - PMID26132528.md
+  - PMID28845648.md
+  - PMID28936848.md
+  - PMID33583289.md
+  - PMID38257261.md
+  answer_keywords:
+  - tonkinensisol
+  - bayin
+  - vitexin
+  - lupeol
+  - cytisine
+  - sophocarpine
+  - sophoranol
+  - matrine
+  - lehmannine
+  - oxymatrine
+  - oxysophocarpine
+  - Leguminosae
+  - '14'
+  - beta
+  - hydroxymatrine
+  - '5'
+  - alpha
+  - hydroxysophocarpine
+  - N
+  - methylcytisine
+  - Maackiain
+  - sophoranochromene
+  - calycosin
+  - Sophoranone
+  - Sophoridine
+  - Gallic
+  - acid
+  - esculetin
+  - cinnamic
+  - acid
+  reference_answer: tonkinensisol,; bayin; vitexin; lupeol; cytisine; sophocarpine;
+    sophoranol; matrine; lehmannine; oxymatrine; oxysophocarpine; Leguminosae; 14
+    beta-hydroxymatrine; 5 alpha-hydroxysophocarpine; N-methylcytisine; Maackiain;
+    sophoranochromene; calycosin; Sophoranone; Sophoridine; Gallic acid; esculetin;
+    cinnamic acid
+- question: What is included in the VRd regiment for myeloma?
+  type: list
+  relevant_sources:
+  - PMID27291302.md
+  - PMID27548464.md
+  - PMID27738809.md
+  - PMID28061990.md
+  - PMID28622306.md
+  - PMID30409963.md
+  - PMID30501870.md
+  - PMID31673952.md
+  - PMID31733155.md
+  - PMID32095187.md
+  - PMID32212178.md
+  - PMID32393732.md
+  - PMID32442725.md
+  - PMID32674212.md
+  - PMID32796951.md
+  - PMID32819881.md
+  - PMID32866432.md
+  - PMID33326116.md
+  - PMID33871818.md
+  - PMID34083504.md
+  - PMID34686083.md
+  - PMID35523847.md
+  - PMID35560063.md
+  - PMID35922273.md
+  - PMID35970791.md
+  - PMID36709150.md
+  - PMID37026379.md
+  - PMID37357752.md
+  - PMID37394852.md
+  - PMID37452600.md
+  - PMID37589225.md
+  - PMID37838502.md
+  - PMID38023148.md
+  - PMID38084760.md
+  - PMID38311382.md
+  - PMID38448720.md
+  - PMID38488702.md
+  - PMID38606993.md
+  - PMID38832972.md
+  - PMID39251979.md
+  - PMID39304364.md
+  - PMID39486091.md
+  - PMID39525606.md
+  answer_keywords:
+  - bortezomib
+  - lenalidomide
+  - dexamethasone
+  reference_answer: bortezomib; lenalidomide; dexamethasone
+- question: Please list the short half life Phosphodiesterase 5 inhibitors.
+  type: list
+  relevant_sources:
+  - PMID15115191.md
+  - PMID16780568.md
+  - PMID16959227.md
+  - PMID17183346.md
+  - PMID17201266.md
+  - PMID27438594.md
+  - PMID29679708.md
+  answer_keywords:
+  - sildenafil
+  - vardenafil
+  - Mirodenafil
+  - Avanafil
+  - Udenafil
+  reference_answer: sildenafil; vardenafil; Mirodenafil; Avanafil; Udenafil
+- question: Which drugs are included in the epclusa pill?
+  type: list
+  relevant_sources:
+  - PMID27730529.md
+  - PMID27756999.md
+  - PMID28687550.md
+  - PMID31276176.md
+  - PMID32194944.md
+  - PMID33024223.md
+  - PMID33083256.md
+  - PMID33124786.md
+  - PMID34430111.md
+  - PMID34661600.md
+  - PMID34739999.md
+  - PMID35579223.md
+  - PMID36281168.md
+  - PMID36323770.md
+  - PMID37505666.md
+  - PMID38355447.md
+  - PMID38723771.md
+  - PMID38921805.md
+  - PMID39277142.md
+  answer_keywords:
+  - sofosbuvir
+  - velpatasvir
+  reference_answer: sofosbuvir; velpatasvir
+- question: What are targets of Tirzepatide?
+  type: list
+  relevant_sources:
+  - PMID32730231.md
+  - PMID33236115.md
+  - PMID34003802.md
+  - PMID35579691.md
+  - PMID35593668.md
+  - PMID35807558.md
+  - PMID35830001.md
+  - PMID35929488.md
+  - PMID35949358.md
+  - PMID36004653.md
+  - PMID36050763.md
+  - PMID36375235.md
+  - PMID36448672.md
+  - PMID36462999.md
+  - PMID36498958.md
+  - PMID36634066.md
+  - PMID36751934.md
+  - PMID36924152.md
+  - PMID37070418.md
+  - PMID37151412.md
+  - PMID37183081.md
+  - PMID37253796.md
+  - PMID37265914.md
+  - PMID37277609.md
+  - PMID37456095.md
+  - PMID37498367.md
+  - PMID37526853.md
+  - PMID37551549.md
+  - PMID37664792.md
+  - PMID37800107.md
+  - PMID37824027.md
+  - PMID37940101.md
+  - PMID38352159.md
+  - PMID38356317.md
+  - PMID38388874.md
+  - PMID38413012.md
+  - PMID38584893.md
+  - PMID38801993.md
+  - PMID38831203.md
+  - PMID38887332.md
+  - PMID38916409.md
+  - PMID38987789.md
+  - PMID38994609.md
+  - PMID39002758.md
+  - PMID39113264.md
+  - PMID39125772.md
+  - PMID39464637.md
+  - PMID39471690.md
+  - PMID39612941.md
+  - PMID39686534.md
+  - PMID39723966.md
+  - PMID39735270.md
+  - PMID39751188.md
+  - PMID39752752.md
+  answer_keywords:
+  - glucose
+  - dependent
+  - insulinotropic
+  - polypeptide
+  - glucagon
+  - like
+  - peptide
+  - '1'
+  reference_answer: glucose-dependent insulinotropic polypeptide; glucagon-like peptide-1
+- question: What are some common post-translational modifications of proteins?
+  type: list
+  relevant_sources:
+  - PMID14683428.md
+  - PMID15174136.md
+  - PMID1582530.md
+  - PMID16267872.md
+  - PMID17033665.md
+  - PMID19003198.md
+  - PMID19158082.md
+  - PMID20680393.md
+  - PMID21500857.md
+  - PMID23001859.md
+  - PMID24129315.md
+  - PMID25860252.md
+  - PMID26853265.md
+  - PMID30279071.md
+  - PMID31151270.md
+  - PMID31422938.md
+  - PMID31631532.md
+  - PMID31864228.md
+  - PMID32759169.md
+  - PMID33013775.md
+  - PMID33423730.md
+  - PMID35400524.md
+  - PMID36471658.md
+  - PMID37143582.md
+  - PMID37236503.md
+  - PMID37415097.md
+  - PMID37675097.md
+  - PMID37795435.md
+  - PMID38141531.md
+  - PMID38213532.md
+  - PMID38315372.md
+  - PMID38964538.md
+  - PMID39199296.md
+  - PMID39356671.md
+  - PMID39710032.md
+  - PMID39716009.md
+  - PMID39728102.md
+  - PMID39739642.md
+  answer_keywords:
+  - Phosphorylation
+  - Ubiquitination
+  - Glycosylation
+  - Methylation
+  - SUMOylation
+  - Acylation
+  - Redox
+  - modifications
+  - NEDDylation
+  - Amidation
+  - Sulfation
+  - Hydroxylation
+  reference_answer: Phosphorylation; Ubiquitination; Glycosylation; Methylation; SUMOylation;
+    Acylation; Redox modifications; NEDDylation; Amidation; Sulfation; Hydroxylation
+- question: Consequences of environmental exposure to lead poisoning.
+  type: list
+  relevant_sources:
+  - PMID11191638.md
+  - PMID12041847.md
+  - PMID12926603.md
+  - PMID12962248.md
+  - PMID15742678.md
+  - PMID16597190.md
+  - PMID17405745.md
+  - PMID17707511.md
+  - PMID17718907.md
+  - PMID1776155.md
+  - PMID18219078.md
+  - PMID18436472.md
+  - PMID20058837.md
+  - PMID20950594.md
+  - PMID22911483.md
+  - PMID23118587.md
+  - PMID25214703.md
+  - PMID25375074.md
+  - PMID26677413.md
+  - PMID27837574.md
+  - PMID28440982.md
+  - PMID30581854.md
+  - PMID30647514.md
+  - PMID32570851.md
+  - PMID34058086.md
+  - PMID34558053.md
+  - PMID37031386.md
+  - PMID38856075.md
+  - PMID39086983.md
+  - PMID39240306.md
+  - PMID39277976.md
+  - PMID39284084.md
+  - PMID39284488.md
+  - PMID39412324.md
+  - PMID39639084.md
+  - PMID39676704.md
+  - PMID39680744.md
+  - PMID39689108.md
+  - PMID39740545.md
+  - PMID7941534.md
+  - PMID8757239.md
+  - PMID9300927.md
+  answer_keywords:
+  - CVD
+  - Stroke
+  - Neurodegeneration
+  - Lower
+  - IQ
+  - children
+  - alters
+  - testosterone
+  - concentration
+  - delays
+  - puberty
+  - decreases
+  - libido
+  - neurotoxicity
+  - infertility
+  reference_answer: CVD; Stroke; Neurodegeneration; Lower IQ in children; alters testosterone
+    concentration; delays puberty; decreases libido; neurotoxicity; infertility
+- question: Which parasitic infections can cause anemia?
+  type: list
+  relevant_sources:
+  - PMID10409794.md
+  - PMID10438896.md
+  - PMID10448707.md
+  - PMID10722628.md
+  - PMID11060728.md
+  - PMID12197322.md
+  - PMID12730482.md
+  - PMID14518163.md
+  - PMID15228240.md
+  - PMID16941042.md
+  - PMID17555783.md
+  - PMID17874326.md
+  - PMID17996912.md
+  - PMID18042534.md
+  - PMID18725923.md
+  - PMID19868324.md
+  - PMID19879568.md
+  - PMID20008186.md
+  - PMID2011642.md
+  - PMID20231891.md
+  - PMID20500831.md
+  - PMID22160444.md
+  - PMID22907811.md
+  - PMID2332643.md
+  - PMID23420905.md
+  - PMID24489732.md
+  - PMID24659706.md
+  - PMID25733630.md
+  - PMID26472066.md
+  - PMID28057071.md
+  - PMID30619317.md
+  - PMID31738750.md
+  - PMID31819925.md
+  - PMID32609837.md
+  - PMID3295690.md
+  - PMID34581794.md
+  - PMID35789228.md
+  - PMID35818561.md
+  - PMID36642911.md
+  - PMID37748059.md
+  - PMID37863671.md
+  - PMID38074259.md
+  - PMID38116465.md
+  - PMID38151048.md
+  - PMID38182648.md
+  - PMID38809265.md
+  - PMID38857772.md
+  - PMID38865402.md
+  - PMID38981502.md
+  - PMID39000364.md
+  - PMID39186558.md
+  - PMID39194139.md
+  - PMID39289696.md
+  - PMID39368731.md
+  - PMID39449682.md
+  - PMID39452740.md
+  - PMID39492784.md
+  - PMID39633351.md
+  - PMID39705264.md
+  - PMID39716228.md
+  - PMID39718172.md
+  - PMID39735841.md
+  - PMID8988928.md
+  - PMID9153983.md
+  - PMID9253675.md
+  - PMID9665111.md
+  answer_keywords:
+  - Giardia
+  - duodenalis
+  - Hookworm
+  - Schistosoma
+  - Plasmodium
+  - Ascaris
+  - lumbricoides
+  - Trichiuris
+  - trichiura
+  - Enterobius
+  - vermicularis
+  - Entamoeba
+  - histolytica
+  - Babesia
+  - Necator
+  - americanus
+  - Ancylostoma
+  - duodenalis
+  - Leishmania
+  reference_answer: Giardia duodenalis; Hookworm; Schistosoma; Plasmodium; Ascaris
+    lumbricoides; Trichiuris trichiura; Enterobius vermicularis; Entamoeba histolytica;
+    Babesia; Necator americanus; Ancylostoma duodenalis; Leishmania
+- question: Symptoms of chlamydia genital infection in women.
+  type: list
+  relevant_sources:
+  - PMID36759099.md
+  - PMID37005162.md
+  - PMID38622501.md
+  - PMID39117400.md
+  - PMID39651251.md
+  - PMID39759166.md
+  answer_keywords:
+  - asymptomatic
+  - lower
+  - abdominal
+  - discomfort
+  - salpingitis
+  - peritonitis
+  - cervicitis
+  - urethritis
+  - infertility
+  - chronic
+  - pelvic
+  - pain
+  reference_answer: asymptomatic; lower abdominal discomfort; salpingitis; peritonitis;
+    cervicitis; urethritis; infertility; chronic pelvic pain
+- question: What are some commonly used markers to identify exhausted T cells?
+  type: list
+  relevant_sources:
+  - PMID20819927.md
+  - PMID21188556.md
+  - PMID21530406.md
+  - PMID23555261.md
+  - PMID24706270.md
+  - PMID25086175.md
+  - PMID25248889.md
+  - PMID26449164.md
+  - PMID26485519.md
+  - PMID27070448.md
+  - PMID27725355.md
+  - PMID28286692.md
+  - PMID28434981.md
+  - PMID28882621.md
+  - PMID30288365.md
+  - PMID30989321.md
+  - PMID31192212.md
+  - PMID31676858.md
+  - PMID31822213.md
+  - PMID31828774.md
+  - PMID32442287.md
+  - PMID32716559.md
+  - PMID32823814.md
+  - PMID33299644.md
+  - PMID35184799.md
+  - PMID35460561.md
+  - PMID36913701.md
+  - PMID37001736.md
+  - PMID37488429.md
+  - PMID38280005.md
+  - PMID38384469.md
+  - PMID38762420.md
+  - PMID39684749.md
+  answer_keywords:
+  - PD
+  - '1'
+  - TIGIT
+  - TIM3
+  - LAG3
+  - CTLA
+  - '4'
+  - CD39
+  reference_answer: PD-1; TIGIT; TIM3; LAG3; CTLA-4; CD39
+- question: Complications of elective abortion.
+  type: list
+  relevant_sources:
+  - PMID10658435.md
+  - PMID11073784.md
+  - PMID1362187.md
+  - PMID21841331.md
+  - PMID2225607.md
+  - PMID22883713.md
+  - PMID2364550.md
+  - PMID23735847.md
+  - PMID24183279.md
+  - PMID2651693.md
+  - PMID28618886.md
+  - PMID28648167.md
+  - PMID28819516.md
+  - PMID30402530.md
+  - PMID36409940.md
+  - PMID37528652.md
+  - PMID39469596.md
+  - PMID39692698.md
+  - PMID683649.md
+  - PMID7778798.md
+  - PMID840464.md
+  - PMID927753.md
+  - PMID9433966.md
+  answer_keywords:
+  - incomplete
+  - termination
+  - need
+  - evacuate
+  - uterus
+  - delayed
+  - bleeding
+  - excessive
+  - bleeding
+  - pelvic
+  - pain
+  - infection
+  - ectopic
+  - pregnancy
+  - perforation
+  - depression
+  - complicated
+  - grief
+  - peritonitis
+  - endometritis
+  reference_answer: incomplete termination; need to evacuate uterus; delayed bleeding;
+    excessive bleeding; pelvic pain; infection; ectopic pregnancy; perforation; depression;
+    complicated grief; peritonitis; endometritis
+- question: Recommended prevention of osteoporosis in postmenopausal women.
+  type: list
+  relevant_sources:
+  - PMID10389480.md
+  - PMID10776395.md
+  - PMID11343439.md
+  - PMID11402436.md
+  - PMID11563832.md
+  - PMID11894721.md
+  - PMID12238732.md
+  - PMID12469706.md
+  - PMID12905731.md
+  - PMID1464700.md
+  - PMID16448872.md
+  - PMID1673944.md
+  - PMID20169039.md
+  - PMID20309524.md
+  - PMID20443720.md
+  - PMID22120943.md
+  - PMID22338309.md
+  - PMID22716221.md
+  - PMID23203733.md
+  - PMID2690636.md
+  - PMID34688418.md
+  - PMID38390196.md
+  - PMID38591743.md
+  - PMID38674843.md
+  - PMID7839332.md
+  - PMID8922659.md
+  - PMID9008693.md
+  answer_keywords:
+  - Exercise
+  - supplements
+  - calcium
+  - Vitamin
+  - D
+  - denosumab
+  - alendronate
+  reference_answer: Exercise; supplements of calcium; Vitamin D; denosumab; alendronate
+- question: What are the targets of blinatumomab?
+  type: list
+  relevant_sources:
+  - PMID19455460.md
+  - PMID23623807.md
+  - PMID25637301.md
+  - PMID25637431.md
+  - PMID25739952.md
+  - PMID25972002.md
+  - PMID26020065.md
+  - PMID26337639.md
+  - PMID26383529.md
+  - PMID26683683.md
+  - PMID27050240.md
+  - PMID27209293.md
+  - PMID27872741.md
+  - PMID28790849.md
+  - PMID28837681.md
+  - PMID29773068.md
+  - PMID30005434.md
+  - PMID30305495.md
+  - PMID31451445.md
+  - PMID32195205.md
+  - PMID32523659.md
+  - PMID32564243.md
+  - PMID32605497.md
+  - PMID33279181.md
+  - PMID33334253.md
+  - PMID34105818.md
+  - PMID34117317.md
+  - PMID34305918.md
+  - PMID34741682.md
+  - PMID34768899.md
+  - PMID35182296.md
+  - PMID35880455.md
+  - PMID35906791.md
+  - PMID35981465.md
+  - PMID36179408.md
+  - PMID37247022.md
+  - PMID37809082.md
+  - PMID38317420.md
+  - PMID38672662.md
+  - PMID38691878.md
+  - PMID38832422.md
+  - PMID38871977.md
+  - PMID38959896.md
+  - PMID39006644.md
+  - PMID39008535.md
+  - PMID39210087.md
+  - PMID39214018.md
+  - PMID39282955.md
+  - PMID39611241.md
+  - PMID39651791.md
+  answer_keywords:
+  - CD19
+  - CD3
+  reference_answer: CD19; CD3
+- question: What are the current interventions for congenital talipes equinovarus?
+  type: list
+  relevant_sources:
+  - PMID16263225.md
+  - PMID16877611.md
+  - PMID17785734.md
+  - PMID19239864.md
+  - PMID21052630.md
+  - PMID21853914.md
+  - PMID21911524.md
+  - PMID22387138.md
+  - PMID23232379.md
+  - PMID23586398.md
+  - PMID23973353.md
+  - PMID24142617.md
+  - PMID24707607.md
+  - PMID25117413.md
+  - PMID25438104.md
+  - PMID26329941.md
+  - PMID27935562.md
+  - PMID28177984.md
+  - PMID29642612.md
+  - PMID30523464.md
+  - PMID30557091.md
+  - PMID32412098.md
+  - PMID32571163.md
+  - PMID32918418.md
+  - PMID32958391.md
+  - PMID33741833.md
+  - PMID34547011.md
+  - PMID35696825.md
+  - PMID35834789.md
+  - PMID3623753.md
+  - PMID36600811.md
+  - PMID36694491.md
+  - PMID37031009.md
+  - PMID37034198.md
+  - PMID37041913.md
+  - PMID37160202.md
+  - PMID37963491.md
+  - PMID38015923.md
+  - PMID38074009.md
+  - PMID38373814.md
+  - PMID38812862.md
+  - PMID38935547.md
+  - PMID39311663.md
+  - PMID39654823.md
+  answer_keywords:
+  - Ponseti
+  - method
+  - Ponseti
+  - method
+  - with
+  - botulinum
+  - toxin
+  - type
+  - Botox
+  - injection
+  - Ponseti
+  - method
+  - with
+  - early
+  - tibialis
+  - anterior
+  - tendon
+  - transfer
+  - TATT
+  - Kite
+  - Method
+  - Surgical
+  - treatment
+  reference_answer: Ponseti method; Ponseti method with botulinum toxin type A (Botox)
+    injection,; Ponseti method with early tibialis anterior tendon transfer (TATT);
+    Kite Method; Surgical treatment
+- question: The percutaneous thermal ablation techniques that aresuitable for the
+    treatment of bone oligometastases
+  type: list
+  relevant_sources:
+  - PMID16138468.md
+  - PMID16598666.md
+  - PMID19330317.md
+  - PMID19361670.md
+  - PMID20656234.md
+  - PMID21767782.md
+  - PMID21944239.md
+  - PMID23200605.md
+  - PMID24238380.md
+  - PMID24337349.md
+  - PMID24859596.md
+  - PMID24894924.md
+  - PMID25841503.md
+  - PMID26860716.md
+  - PMID26981915.md
+  - PMID27399327.md
+  - PMID28237869.md
+  - PMID30307346.md
+  - PMID30402013.md
+  - PMID30627778.md
+  - PMID31537154.md
+  - PMID32452697.md
+  - PMID33100690.md
+  - PMID33487588.md
+  - PMID33951570.md
+  - PMID34088775.md
+  - PMID34495961.md
+  - PMID34890007.md
+  - PMID36005203.md
+  - PMID36171820.md
+  - PMID36346453.md
+  - PMID36942407.md
+  - PMID37127487.md
+  - PMID38217754.md
+  - PMID38265293.md
+  - PMID38302831.md
+  - PMID38342868.md
+  - PMID38647995.md
+  - PMID38687944.md
+  - PMID38883314.md
+  - PMID38993602.md
+  - PMID39217639.md
+  - PMID39386885.md
+  answer_keywords:
+  - radiofrequency
+  - ablation
+  - cryoablation
+  - microwave
+  - ablation
+  - High
+  - Intensity
+  - Focused
+  - Ultrasound
+  - HIFU
+  - Laser
+  - Ablation
+  - percutaneous
+  - thermal
+  - ablation
+  - Magnetic
+  - resonance
+  - guided
+  - focused
+  - ultrasound
+  - MRgFUS
+  - i
+  reference_answer: radiofrequency ablation; cryoablation; microwave ablation; High-Intensity
+    Focused Ultrasound (HIFU); Laser Ablation; percutaneous thermal ablation; Magnetic
+    resonance-guided focused ultrasound (MRgFUS) i
+- question: Manifestations of gluten allergy/intolerance.
+  type: list
+  relevant_sources:
+  - PMID12485471.md
+  - PMID15981987.md
+  - PMID16436335.md
+  - PMID22669527.md
+  - PMID23496382.md
+  - PMID24395055.md
+  - PMID24728027.md
+  - PMID29858750.md
+  - PMID30013742.md
+  - PMID30363819.md
+  - PMID31986568.md
+  - PMID34659665.md
+  - PMID37242236.md
+  - PMID37882829.md
+  - PMID38680259.md
+  - PMID38951440.md
+  - PMID9814827.md
+  answer_keywords:
+  - diarrhea
+  - iron
+  - deficiency
+  - anemia
+  - irritable
+  - bowel
+  - syndrome
+  - neurological
+  - disorders
+  - dermatological
+  - disorders
+  - joint
+  - disorders
+  - respiratory
+  - disorders
+  - meteorism
+  - nausea
+  - abdominal
+  - bloating
+  - dyspepsia
+  - infertility
+  - elevated
+  - transaminase
+  - levels
+  - osteoporosis
+  - miscarriages
+  - dermatitis
+  - dyspepsia
+  reference_answer: diarrhea; iron deficiency anemia; irritable bowel syndrome; neurological
+    disorders; dermatological disorders; joint disorders; respiratory disorders; meteorism;
+    nausea; abdominal bloating; dyspepsia; infertility; elevated transaminase levels;
+    osteoporosis; miscarriages; dermatitis; dyspepsia
+- question: Which transcription factors are important to define human astrocyte identity?
+  type: list
+  relevant_sources:
+  - PMID16206198.md
+  - PMID20150379.md
+  - PMID21189253.md
+  - PMID24848099.md
+  - PMID25540002.md
+  - PMID25556566.md
+  - PMID30127505.md
+  - PMID30166336.md
+  - PMID30195713.md
+  - PMID30290178.md
+  - PMID31760595.md
+  - PMID32153350.md
+  - PMID32759168.md
+  - PMID34351428.md
+  - PMID39256463.md
+  - PMID39546395.md
+  answer_keywords:
+  - NFIA
+  - ATF3
+  - RUNX2
+  - ZBTB20
+  - SOX9
+  - PITX1
+  - NF
+  - kappa
+  - B
+  reference_answer: NFIA; ATF3; RUNX2; ZBTB20; SOX9; PITX1; NF-kappa B
+- question: What are the lineage transcription factors of oligodendrocyte progenitor
+    cells (OPCs)?
+  type: list
+  relevant_sources:
+  - PMID12924709.md
+  - PMID15519240.md
+  - PMID15536179.md
+  - PMID16988043.md
+  - PMID17640524.md
+  - PMID19363151.md
+  - PMID19737431.md
+  - PMID21098272.md
+  - PMID21403432.md
+  - PMID22865458.md
+  - PMID23739972.md
+  - PMID24982138.md
+  - PMID25200136.md
+  - PMID25966902.md
+  - PMID26134954.md
+  - PMID26254831.md
+  - PMID27067865.md
+  - PMID29664021.md
+  - PMID30152028.md
+  - PMID33574458.md
+  - PMID34312226.md
+  - PMID34480425.md
+  - PMID35301318.md
+  - PMID35748297.md
+  - PMID36193754.md
+  - PMID38096960.md
+  - PMID38218078.md
+  - PMID38995010.md
+  - PMID39454007.md
+  answer_keywords:
+  - OLIG1
+  - '2'
+  - SOX10
+  - NKX2
+  - '2'
+  - ASCL1
+  - SOX9
+  - SOX17
+  reference_answer: OLIG1/2; SOX10; NKX2.2; ASCL1; SOX9; SOX17
+- question: Which approaches are used for selecting the right target in kidney disease?
+  type: list
+  relevant_sources:
+  - PMID36408217.md
+  answer_keywords:
+  - High
+  - resolution
+  - patient
+  - centric
+  - omics
+  - data
+  - sets
+  - Advanced
+  - silico
+  - tools
+  - systems
+  - biology
+  - connectivity
+  - mapping
+  - machine
+  - learning
+  - State
+  - art
+  - experimental
+  - systems
+  - complex
+  - 3D
+  - systems
+  - vitro
+  - CRISPR
+  - gene
+  - editing
+  - various
+  - model
+  - biological
+  - systems
+  - vivo
+  reference_answer: High-resolution 'patient-centric' omics data sets; Advanced in
+    silico tools (systems biology, connectivity mapping, and machine learning); 'State-of-the-art'
+    experimental systems (complex 3D systems in vitro, CRISPR gene editing, and various
+    model biological systems in vivo)
+- question: What are the main cell states of glioblastoma multiforme (GBM)?
+  type: list
+  relevant_sources:
+  - PMID31973233.md
+  - PMID38650010.md
+  - PMID38766170.md
+  - PMID38826227.md
+  answer_keywords:
+  - neural
+  - progenitor
+  - like
+  - oligodendrocyte
+  - progenitor
+  - like
+  - astrocyte
+  - like
+  - mesenchymal
+  - like
+  reference_answer: neural progenitor-like; oligodendrocyte progenitor-like; astrocyte-like;
+    mesenchymal-like
+- question: Please list the DORA type drugs
+  type: list
+  relevant_sources:
+  - PMID20047164.md
+  - PMID22920041.md
+  - PMID23722242.md
+  - PMID23731216.md
+  - PMID23964859.md
+  - PMID24215799.md
+  - PMID24880753.md
+  - PMID24942635.md
+  - PMID25147058.md
+  - PMID26416477.md
+  - PMID26478806.md
+  - PMID27471419.md
+  - PMID30092886.md
+  - PMID34078141.md
+  - PMID34619288.md
+  - PMID34992518.md
+  - PMID35298826.md
+  - PMID35451800.md
+  - PMID36355586.md
+  - PMID36366844.md
+  - PMID36436175.md
+  - PMID36578296.md
+  - PMID36649550.md
+  - PMID36699960.md
+  - PMID36749354.md
+  - PMID36809238.md
+  - PMID36850983.md
+  - PMID37425970.md
+  - PMID37549414.md
+  - PMID37950346.md
+  - PMID37982383.md
+  - PMID38149178.md
+  - PMID38246901.md
+  - PMID38472696.md
+  - PMID38543128.md
+  - PMID38586124.md
+  - PMID38622003.md
+  - PMID38804896.md
+  - PMID39019232.md
+  - PMID39118245.md
+  - PMID39365407.md
+  - PMID39462720.md
+  - PMID39540072.md
+  - PMID39641404.md
+  - PMID39731508.md
+  answer_keywords:
+  - belsoma
+  - Daridorexant
+  - lemborexant
+  - almorexant
+  - Filorexant
+  - SB
+  - '649868'
+  - TCS1102
+  - TCS
+  - OX2
+  - '29'
+  - SB334867
+  - MK
+  - '1064'
+  - SB674042
+  - LSN2424100
+  reference_answer: belsoma; Daridorexant; lemborexant; almorexant; Filorexant; SB-649868;
+    TCS1102; TCS-OX2-29; SB334867; MK-1064; SB674042; LSN2424100
+- question: Which cardiovascular events are associated with ALOX12 gene polymorphisms?
+  type: list
+  relevant_sources:
+  - PMID29196930.md
+  answer_keywords:
+  - MI
+  - Higher
+  - cIMT
+  - Increased
+  - CV
+  - events
+  - CV
+  - Overall
+  - mortality
+  reference_answer: MI; Higher cIMT; Increased CV events; CV; Overall mortality
+- question: Please list diseases that can be treated with MSCs, Human Mesenchymal
+    Stem cells
+  type: list
+  relevant_sources:
+  - PMID11482873.md
+  - PMID11953022.md
+  - PMID12021494.md
+  - PMID15494428.md
+  - PMID17226788.md
+  - PMID18947375.md
+  - PMID18950680.md
+  - PMID19530993.md
+  - PMID20528757.md
+  - PMID20923800.md
+  - PMID21073342.md
+  - PMID21082892.md
+  - PMID21277690.md
+  - PMID21280154.md
+  - PMID21396594.md
+  - PMID21767114.md
+  - PMID22352750.md
+  - PMID22586171.md
+  - PMID23027703.md
+  - PMID23197640.md
+  - PMID23722500.md
+  - PMID23864795.md
+  - PMID24198531.md
+  - PMID24350294.md
+  - PMID24816447.md
+  - PMID25050543.md
+  - PMID25173395.md
+  - PMID25248677.md
+  - PMID26804815.md
+  - PMID27248788.md
+  - PMID27293445.md
+  - PMID27688156.md
+  - PMID28133600.md
+  - PMID29662803.md
+  - PMID31898783.md
+  - PMID32117924.md
+  - PMID32565049.md
+  - PMID32698898.md
+  - PMID32733574.md
+  - PMID33414832.md
+  - PMID34272720.md
+  - PMID34454603.md
+  - PMID34612662.md
+  - PMID35344199.md
+  - PMID35444971.md
+  - PMID35546750.md
+  - PMID36831227.md
+  - PMID37132309.md
+  - PMID37143147.md
+  - PMID37190944.md
+  - PMID37566772.md
+  - PMID38003230.md
+  - PMID38179215.md
+  - PMID38219142.md
+  - PMID38245543.md
+  - PMID38664281.md
+  - PMID39582803.md
+  - PMID39698413.md
+  - PMID39716323.md
+  - PMID39716885.md
+  - PMID39732760.md
+  - PMID39736844.md
+  answer_keywords:
+  - Covid
+  - '19'
+  - Osteoarthritis
+  - Cancer
+  - Diabetes
+  - Crohns
+  - disease
+  - ronchopulmonary
+  - Dysplasia
+  - graft
+  - verses
+  - host
+  - disease
+  - neurological
+  - disorders
+  - COPD
+  - Lupus
+  - multiple
+  - Sclerosis
+  reference_answer: Covid 19; Osteoarthritis; Cancer; Diabetes; Crohns disease; ronchopulmonary
+    Dysplasia; graft verses host disease; neurological disorders; COPD; Lupus; multiple
+    Sclerosis
+- question: What are active ingredients of Exblifep?
+  type: list
+  relevant_sources:
+  - PMID38761353.md
+  answer_keywords:
+  - cefepime
+  - enmetazobactam
+  reference_answer: cefepime; enmetazobactam
+- question: Which immune checkpoint proteins do tumors often exploit to evade immune
+    responses?
+  type: list
+  relevant_sources:
+  - PMID25344022.md
+  - PMID25824455.md
+  - PMID26859684.md
+  - PMID26884577.md
+  - PMID27058852.md
+  - PMID27847783.md
+  - PMID27884973.md
+  - PMID28768162.md
+  - PMID29065424.md
+  - PMID29755779.md
+  - PMID30133260.md
+  - PMID30191140.md
+  - PMID30191996.md
+  - PMID30250471.md
+  - PMID30917623.md
+  - PMID30918149.md
+  - PMID32239707.md
+  - PMID32313722.md
+  - PMID32623044.md
+  - PMID32751706.md
+  - PMID32855204.md
+  - PMID33301862.md
+  - PMID34447484.md
+  - PMID34906767.md
+  - PMID35416931.md
+  - PMID35428302.md
+  - PMID35523809.md
+  - PMID35787940.md
+  - PMID35907881.md
+  - PMID35986535.md
+  - PMID36177034.md
+  - PMID36905697.md
+  - PMID37445336.md
+  - PMID38158454.md
+  - PMID38162657.md
+  - PMID38228572.md
+  - PMID38631259.md
+  - PMID38762484.md
+  - PMID39073258.md
+  - PMID39200350.md
+  - PMID39257156.md
+  - PMID39447075.md
+  - PMID39564188.md
+  answer_keywords:
+  - PD
+  - '1'
+  - PD
+  - L1
+  - CTLA
+  - '4'
+  - TIM
+  - '3'
+  - TIGIT
+  - LAG
+  - '3'
+  reference_answer: PD-1/PD-L1; CTLA-4; TIM-3; TIGIT; LAG-3
+- question: Diseases that are screened in the neonate with the heel prick test.
+  type: list
+  relevant_sources:
+  - PMID10367420.md
+  - PMID11071072.md
+  - PMID15906702.md
+  - PMID15914349.md
+  - PMID17183576.md
+  - PMID17391418.md
+  - PMID17430715.md
+  - PMID17718874.md
+  - PMID18830514.md
+  - PMID20627926.md
+  - PMID20722469.md
+  - PMID20799077.md
+  - PMID21150366.md
+  - PMID21150375.md
+  - PMID23825488.md
+  - PMID26021874.md
+  - PMID30700177.md
+  - PMID31141086.md
+  - PMID3118277.md
+  - PMID31241659.md
+  - PMID314036.md
+  - PMID33072952.md
+  - PMID33072977.md
+  - PMID33323926.md
+  - PMID34859927.md
+  - PMID38636590.md
+  - PMID39449358.md
+  - PMID39603015.md
+  - PMID39704065.md
+  - PMID39728399.md
+  - PMID39728400.md
+  - PMID6835136.md
+  - PMID7079807.md
+  - PMID7849819.md
+  - PMID9564759.md
+  - PMID9689890.md
+  answer_keywords:
+  - phenylketonuria
+  - cystic
+  - fibrosis
+  - hemoglobinopathies
+  - inborn
+  - errors
+  - immunity
+  - congenital
+  - hypothyroidism
+  - sickle
+  - cell
+  - disease
+  - severe
+  - combined
+  - immunodeficiency
+  reference_answer: phenylketonuria; cystic fibrosis; hemoglobinopathies; inborn errors
+    of immunity; congenital hypothyroidism; sickle cell disease; severe combined immunodeficiency
+- question: Symptoms of polycystic ovarian syndrome.
+  type: list
+  relevant_sources:
+  - PMID10352925.md
+  - PMID10370713.md
+  - PMID11153345.md
+  - PMID11453331.md
+  - PMID15380140.md
+  - PMID15969998.md
+  - PMID20470471.md
+  - PMID21437531.md
+  - PMID23182556.md
+  - PMID23619436.md
+  - PMID24379699.md
+  - PMID25022814.md
+  - PMID28537181.md
+  - PMID32701517.md
+  - PMID32909413.md
+  - PMID34286948.md
+  - PMID36751233.md
+  - PMID37291787.md
+  - PMID38389707.md
+  - PMID38485896.md
+  - PMID38595887.md
+  - PMID38907183.md
+  - PMID39484281.md
+  - PMID39569644.md
+  - PMID39678554.md
+  - PMID39715882.md
+  - PMID39734992.md
+  - PMID9855617.md
+  answer_keywords:
+  - decreased
+  - libido
+  - obesity
+  - infertility
+  - overweight
+  - irregular
+  - menstrual
+  - cycle
+  - hirsutism
+  - hyperandrogenism
+  - acne
+  - severe
+  - PMS
+  - abnormal
+  - uterine
+  - bleeding
+  - virilization
+  - acanthosis
+  - nigricans
+  - insulin
+  - resistance
+  - type
+  - '2'
+  - diabetes
+  - non
+  - alcoholic
+  - liver
+  - disease
+  - thinning
+  - hair
+  - mood
+  - disorders
+  reference_answer: decreased libido; obesity; infertility; overweight; irregular
+    menstrual cycle; hirsutism; hyperandrogenism; acne; severe PMS; abnormal uterine
+    bleeding; virilization; acanthosis nigricans; insulin resistance; type 2 diabetes;
+    non-alcoholic liver disease; thinning hair; mood disorders
+- question: Adverse effects of statins.
+  type: list
+  relevant_sources:
+  - PMID11599653.md
+  - PMID12036392.md
+  - PMID12077562.md
+  - PMID18092417.md
+  - PMID19534648.md
+  - PMID21886735.md
+  - PMID28576976.md
+  - PMID35955495.md
+  - PMID38399268.md
+  answer_keywords:
+  - development
+  - type
+  - '2'
+  - diabetes
+  - mellitus
+  - muscular
+  - symptoms
+  - liver
+  - toxicity
+  - kidney
+  - diseases
+  - cataracts
+  - hemorrhagic
+  - strokes
+  - psychiatric
+  - complications
+  reference_answer: development of type 2 diabetes mellitus; muscular symptoms; liver
+    toxicity; kidney diseases; cataracts; hemorrhagic strokes; psychiatric complications
+- question: Please list the benefits of sodium-glucose cotransporter 2 inhibitors
+  type: list
+  relevant_sources:
+  - PMID22977310.md
+  - PMID25898456.md
+  - PMID26523120.md
+  - PMID26999348.md
+  - PMID27822054.md
+  - PMID28102030.md
+  - PMID28768320.md
+  - PMID29291819.md
+  - PMID29320602.md
+  - PMID29485012.md
+  - PMID29735306.md
+  - PMID31016169.md
+  - PMID31109940.md
+  - PMID31377891.md
+  - PMID31426529.md
+  - PMID31721613.md
+  - PMID32000955.md
+  - PMID32725160.md
+  - PMID33042651.md
+  - PMID33336169.md
+  - PMID33870930.md
+  - PMID33892855.md
+  - PMID33970086.md
+  - PMID34001339.md
+  - PMID34150796.md
+  - PMID34273091.md
+  - PMID34281221.md
+  - PMID34407822.md
+  - PMID34516288.md
+  - PMID34685677.md
+  - PMID34784839.md
+  - PMID35011882.md
+  - PMID35290593.md
+  - PMID35303888.md
+  - PMID35404670.md
+  - PMID35593882.md
+  - PMID35704166.md
+  - PMID35999803.md
+  - PMID36086785.md
+  - PMID36277321.md
+  - PMID36337862.md
+  - PMID36338417.md
+  - PMID36606275.md
+  - PMID36706745.md
+  - PMID36909046.md
+  - PMID37154218.md
+  - PMID37161919.md
+  - PMID37346806.md
+  - PMID37482684.md
+  - PMID38300379.md
+  - PMID38305141.md
+  - PMID38488029.md
+  - PMID38535322.md
+  - PMID38776437.md
+  - PMID38881421.md
+  - PMID38888433.md
+  - PMID39129982.md
+  - PMID39404914.md
+  - PMID39467963.md
+  - PMID39506202.md
+  - PMID39530756.md
+  - PMID39544327.md
+  - PMID39556474.md
+  - PMID39618225.md
+  - PMID39673870.md
+  - PMID39678732.md
+  - PMID39685874.md
+  - PMID39691329.md
+  - PMID39691984.md
+  - PMID39692694.md
+  - PMID39697908.md
+  - PMID39698346.md
+  - PMID39713268.md
+  - PMID39714931.md
+  - PMID39717441.md
+  - PMID39718833.md
+  - PMID39719404.md
+  - PMID39723311.md
+  - PMID39723481.md
+  - PMID39728750.md
+  - PMID39730335.md
+  - PMID39730461.md
+  - PMID39747138.md
+  - PMID39755334.md
+  answer_keywords:
+  - reduce
+  - hospitalization
+  - weight
+  - loss
+  - improve
+  - gycemic
+  - control
+  - improve
+  - renal
+  - outcome
+  - improve
+  - cardiovascular
+  - outcome
+  - improved
+  - blood
+  - pressure
+  reference_answer: reduce hospitalization; weight loss; improve gycemic control;
+    improve renal outcome; improve cardiovascular outcome; improved blood pressure

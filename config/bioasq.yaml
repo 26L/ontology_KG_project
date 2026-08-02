@@ -1,0 +1,23 @@
+# BioASQ 온톨로지 축 — 완전열거형(list) 질문에서 MeSH 계층이 답의 완전성을 올리는가.
+# 다른 축과 임베딩·생성·judge 를 동일하게 두고 **검색층만** 변수로 둔다(§6 공정 비교).
+llm:
+  provider: google
+  model: gemini-2.5-flash
+  temperature: 0.1
+  max_tokens: 2048
+  thinking: false
+embed:
+  provider: local
+  model: intfloat/multilingual-e5-small
+chunk_size: 1024      # PubMed 초록 평균 206단어 → 문서당 1청크
+chunk_overlap: 64
+top_k: 20             # ★ 근거 문서가 문항당 중앙 22개인 완전열거 과제라 4로는 구조적으로 불가능.
+                      #   전 기법에 동일 적용하므로 통제는 유지된다.
+data_dir: data/bioasq
+storage_dir: storage_bioasq
+extract_lang: en
+mesh:
+  sidecar: config/bioasq_mesh.json   # PubMed 이 문서에 붙인 MeSH 표제어(우리 추출 아님)
+  tree: config/mesh_tree.json        # NLM MeSH 트리번호 = is-a 계층
+  subsumption: true                  # mesh_exact/mesh_subsume 클래스가 각각 override
+  df_max: 0.10                       # Humans 등 흔한 표제어 컷

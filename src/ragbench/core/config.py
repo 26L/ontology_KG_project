@@ -44,6 +44,23 @@ class OntoConfig:
 
 
 @dataclass
+class MeshConfig:
+    """BioASQ 온톨로지 축 전용 — MeSH(사람 큐레이션 시소러스) 기반 검색 설정.
+
+    sidecar: {문서파일명: [{ui,name,major}…]} — PubMed 이 문서에 붙여둔 MeSH 표제어.
+             **코퍼스 본문에는 넣지 않는다**(넣으면 온톨로지 정보가 검색에 새어 실험 오염).
+    tree:    {UI: {name, tree:[번호…]}} — 트리번호는 prefix 가 곧 상위 개념이라
+             subsumption 이 문자열 비교로 끝난다(추론기 불필요).
+    subsumption: 계층 하향 확장 사용 여부. **이 팔의 유일한 변수**(대조군은 False).
+    df_max:  이 비율을 넘는 흔한 표제어는 질의 매칭에서 제외(Humans 는 문서 78%에 붙어 변별력 0).
+    """
+    sidecar: str | None = None
+    tree: str | None = None
+    subsumption: bool = True
+    df_max: float = 0.10
+
+
+@dataclass
 class Config:
     """실험 전체 설정 — LLM·임베딩 + 청킹(chunk_size/overlap)·검색(top_k)·경로(data_dir/storage_dir).
 
@@ -68,6 +85,7 @@ class Config:
     extract_workers: int = 1         # 그래프 추출 동시성. 2패스 계열은 문서당 2회 호출이라 상향 여지
     max_triplets_per_chunk: int = 8  # graphrag/schema 계열 청크당 트리플 상한(gold 밀도에 맞춰 조정)
     onto: OntoConfig = field(default_factory=OntoConfig)  # 온톨로지 트랙 전용(§DESIGN 온톨로지)
+    mesh: MeshConfig = field(default_factory=MeshConfig)  # BioASQ 온톨로지 축(MeSH 계층 검색)
 
     @classmethod
     def load(cls, path: str | None = None) -> "Config":
@@ -82,5 +100,6 @@ class Config:
         llm = LLMConfig(**(data.get("llm") or {}))
         embed = EmbedConfig(**(data.get("embed") or {}))
         onto = OntoConfig(**(data.get("onto") or {}))
-        top = {k: v for k, v in data.items() if k not in ("llm", "embed", "onto")}
-        return cls(llm=llm, embed=embed, onto=onto, **top)
+        mesh = MeshConfig(**(data.get("mesh") or {}))
+        top = {k: v for k, v in data.items() if k not in ("llm", "embed", "onto", "mesh")}
+        return cls(llm=llm, embed=embed, onto=onto, mesh=mesh, **top)

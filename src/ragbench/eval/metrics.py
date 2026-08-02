@@ -127,3 +127,40 @@ def token_f1(prediction: str, gold: str | None) -> float | None:
     precision = n_same / len(p_tok)
     recall = n_same / len(g_tok)
     return 2 * precision * recall / (precision + recall)
+
+
+def list_f1(prediction: str, gold: str | None) -> float | None:
+    """완전열거형(BioASQ `list`) 전용 — **정답 엔티티 집합**에 대한 F1.
+
+    왜 별도 지표인가: `list` 문항은 "…를 **모두** 나열하라"이고 정답이 여러 개다
+    (BioASQ 실측 중앙 5개·최대 23개). 이진 judge 는 10개 중 7개를 맞혀도 0/1 이라
+    **부분 정답을 못 잰다** — 완전성이 곧 과제인데 완전성을 못 재는 자다.
+    token_f1 도 부적합하다: 답변 문장의 조사·설명 토큰이 분모에 들어가 희석된다.
+
+    BioASQ 공식 list 지표(정답 집합 대비 mean F1)를 따른다 — **외부 기준**이라
+    "자체 지표로 자체 결과를 채점"하는 문제도 함께 피한다.
+
+    매칭은 엔티티 단위 포함 관계로 본다: 참조 엔티티가 모델 답변 어딘가에 나타나면 적중
+    (`BRCA1` 이 "BRCA1 mutations" 안에 있어도 인정). 표기 변이까지는 보지 않는다.
+
+    입력: prediction — 모델 답변 / gold — '; ' 로 이은 참조 정답 엔티티들
+    출력: 0.0~1.0 F1. gold 가 없으면 None
+    """
+    if not gold:
+        return None
+    golds = [normalize_answer(g) for g in gold.split(";")]
+    golds = [g for g in golds if g]
+    if not golds:
+        return None
+    pred_norm = normalize_answer(prediction)
+    if not pred_norm:
+        return 0.0
+    hit = sum(1 for g in golds if g in pred_norm)
+    recall = hit / len(golds)
+    # precision 분모 = 모델이 "제시한 항목 수". 답변을 구분자로 쪼개 근사한다
+    # (자유서술이라 항목 경계가 없을 수 있어 최소 1로 둔다).
+    n_pred = max(len([p for p in re.split(r"[;,\n•·]|\band\b", prediction or "") if p.strip()]), 1)
+    precision = hit / n_pred
+    if precision + recall == 0:
+        return 0.0
+    return 2 * precision * recall / (precision + recall)
