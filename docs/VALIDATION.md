@@ -94,10 +94,10 @@
 - [x] Docker 재현 이미지 · [x] Neo4j compose(온톨로지 토대)
 - [x] 재현 스크립트(build_\*_bench · stats_report · judge_validation · eval_extraction · attribution)
 
-**F. 확장 트랙 (목표: 파생)**
-- [x] 온톨로지 작업 지침서([ONTOLOGY.md](ONTOLOGY.md)) · [x] notion-writeup 스킬
-- [ ] 온톨로지 Phase 0~3 실행(baseline→경량→형식→검색) — 지침만, 미실행
-- [ ] MES/WMS FK 그래프 트랙
+**F. 확장 트랙 (별도 환경 — 이 repo 검증 범위 밖)**
+- [x] 온톨로지 작업 지침서([ONTOLOGY.md](ONTOLOGY.md)) — 방향 제공 완료 · [x] notion-writeup 스킬
+- [—] 온톨로지 Phase 0~3 실행 — **별도 clone 환경에서 진행**(지침대로). 본 벤치마크 검증의 TODO 아님
+- [—] MES/WMS FK 그래프 트랙 — 미래 도메인 확장. 본 repo 범위 밖
 
 **G. 산출물 (목표: 포트폴리오화)**
 - [x] 시각 포트폴리오 아티팩트 · [x] 구현 이해도 퀴즈 · [x] Notion 전면 재구성
