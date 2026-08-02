@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 886 434" width="886" height="434" font-family="system-ui,-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" role="img" aria-label="6기법 × 3축 RAG 벤치마크 매트릭스">
+<style>
+  .bg{fill:#F4F5F8}.card{fill:#FFFFFF;stroke:#DDE0E8}
+  .ttl{fill:#14161D}.sub{fill:#6B7080}.ax{fill:#767C8D}.val{fill:#14161D}
+  .grid{stroke:#E4E6EE}.rule{stroke:#C9CDD8}.track{fill:#ECEEF4}
+  .flat{fill:#2E3A8C}.hier{fill:#1F6B5C}.mgraph{fill:#6B4A9E}.ographb{fill:#A34532}
+  .note{fill:#454A59}.grp{fill:#1F6B5C}.mv{fill:#A34532}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#101219}.card{fill:#171A23;stroke:#2B3040}
+    .ttl{fill:#E7E9F0}.sub{fill:#7C8294}.ax{fill:#7C8294}.val{fill:#E7E9F0}
+    .grid{stroke:#232836}.rule{stroke:#2B3040}.track{fill:#1E222D}
+    .flat{fill:#98A6F2}.hier{fill:#5BC0A9}.mgraph{fill:#B08CE8}.ographb{fill:#E08D77}
+    .note{fill:#B0B5C4}.grp{fill:#5BC0A9}.mv{fill:#E08D77}
+  }
+</style>
+<rect class="bg" width="886" height="434"/>
+<rect class="card" x="10" y="10" width="866" height="414" rx="6" stroke-width="1"/>
+<text class="ttl" x="26" y="46" font-size="19" font-weight="700">6기법 × 3축 매트릭스 — 질문 유형만 변수</text>
+<text class="sub" x="26" y="68" font-size="12.5">LLM-as-judge 정답률 · 각 축 n=400 · 임베딩(로컬 e5)·생성·judge 고정 · judge는 사람 라벨과 Cohen&#8217;s κ=0.920</text>
+<rect class="flat" x="26" y="82" width="9" height="9" rx="1.5"/>
+<text class="sub" x="40" y="90.5" font-size="11">평면</text>
+<rect class="hier" x="69.0" y="82" width="9" height="9" rx="1.5"/>
+<text class="sub" x="83.0" y="90.5" font-size="11">계층 요약</text>
+<rect class="mgraph" x="146.5" y="82" width="9" height="9" rx="1.5"/>
+<text class="sub" x="160.5" y="90.5" font-size="11">성숙 그래프</text>
+<rect class="ographb" x="235.5" y="82" width="9" height="9" rx="1.5"/>
+<text class="sub" x="249.5" y="90.5" font-size="11">자체 그래프</text>
+<text class="ttl" x="158" y="110" font-size="13" font-weight="650">단일사실</text>
+<text class="sub" x="158" y="125" font-size="10.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">SQuAD</text>
+<line class="grid" x1="158.0" y1="134" x2="158.0" y2="330" stroke-width="1"/>
+<line class="grid" x1="265.0" y1="134" x2="265.0" y2="330" stroke-width="1"/>
+<line class="grid" x1="372.0" y1="134" x2="372.0" y2="330" stroke-width="1"/>
+<text class="ax" x="158" y="348" font-size="9.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">0</text>
+<text class="ax" x="372" y="348" font-size="9.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" text-anchor="end">1.0</text>
+<text class="ttl" x="402" y="110" font-size="13" font-weight="650">다중홉</text>
+<text class="sub" x="402" y="125" font-size="10.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">HotpotQA</text>
+<line class="grid" x1="402.0" y1="134" x2="402.0" y2="330" stroke-width="1"/>
+<line class="grid" x1="509.0" y1="134" x2="509.0" y2="330" stroke-width="1"/>
+<line class="grid" x1="616.0" y1="134" x2="616.0" y2="330" stroke-width="1"/>
+<text class="ax" x="402" y="348" font-size="9.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">0</text>
+<text class="ax" x="616" y="348" font-size="9.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" text-anchor="end">1.0</text>
+<text class="ttl" x="646" y="110" font-size="13" font-weight="650">관계</text>
+<text class="sub" x="646" y="125" font-size="10.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">Re-DocRED</text>
+<line class="grid" x1="646.0" y1="134" x2="646.0" y2="330" stroke-width="1"/>
+<line class="grid" x1="753.0" y1="134" x2="753.0" y2="330" stroke-width="1"/>
+<line class="grid" x1="860.0" y1="134" x2="860.0" y2="330" stroke-width="1"/>
+<text class="ax" x="646" y="348" font-size="9.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">0</text>
+<text class="ax" x="860" y="348" font-size="9.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" text-anchor="end">1.0</text>
+<rect class="hier" x="26" y="138" width="3" height="10" rx="1.5"/>
+<text class="ttl" x="36" y="148.5" font-size="12.5" font-weight="640">RAPTOR</text>
+<rect class="track" x="158" y="139" width="214" height="12" rx="2"/>
+<rect class="hier" x="158" y="139" width="195.8" height="12" rx="2"/>
+<text class="val" x="360.8" y="148.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.915</text>
+<rect class="track" x="402" y="139" width="214" height="12" rx="2"/>
+<rect class="hier" x="402" y="139" width="138.5" height="12" rx="2"/>
+<text class="val" x="547.5" y="148.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.647</text>
+<rect class="track" x="646" y="139" width="214" height="12" rx="2"/>
+<rect class="hier" x="646" y="139" width="92.4" height="12" rx="2"/>
+<text class="val" x="745.4" y="148.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.432</text>
+<rect class="flat" x="26" y="172" width="3" height="10" rx="1.5"/>
+<text class="ttl" x="36" y="182.5" font-size="12.5" font-weight="640">hybrid</text>
+<rect class="track" x="158" y="173" width="214" height="12" rx="2"/>
+<rect class="flat" x="158" y="173" width="199.0" height="12" rx="2"/>
+<text class="val" x="364.0" y="182.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.930</text>
+<rect class="track" x="402" y="173" width="214" height="12" rx="2"/>
+<rect class="flat" x="402" y="173" width="133.3" height="12" rx="2"/>
+<text class="val" x="542.3" y="182.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.623</text>
+<rect class="track" x="646" y="173" width="214" height="12" rx="2"/>
+<rect class="flat" x="646" y="173" width="91.4" height="12" rx="2"/>
+<text class="val" x="744.4" y="182.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.427</text>
+<rect class="mgraph" x="26" y="206" width="3" height="10" rx="1.5"/>
+<text class="ttl" x="36" y="216.5" font-size="12.5" font-weight="640">HippoRAG2</text>
+<rect class="track" x="158" y="207" width="214" height="12" rx="2"/>
+<rect class="mgraph" x="158" y="207" width="195.2" height="12" rx="2"/>
+<text class="val" x="360.2" y="216.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.912</text>
+<rect class="track" x="402" y="207" width="214" height="12" rx="2"/>
+<rect class="mgraph" x="402" y="207" width="133.3" height="12" rx="2"/>
+<text class="val" x="542.3" y="216.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.623</text>
+<rect class="track" x="646" y="207" width="214" height="12" rx="2"/>
+<text class="ax" x="652" y="216.5" font-size="10.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">미실행</text>
+<rect class="flat" x="26" y="240" width="3" height="10" rx="1.5"/>
+<text class="ttl" x="36" y="250.5" font-size="12.5" font-weight="440">standard</text>
+<rect class="track" x="158" y="241" width="214" height="12" rx="2"/>
+<rect class="flat" x="158" y="241" width="193.7" height="12" rx="2"/>
+<text class="val" x="358.7" y="250.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.905</text>
+<rect class="track" x="402" y="241" width="214" height="12" rx="2"/>
+<rect class="flat" x="402" y="241" width="131.2" height="12" rx="2"/>
+<text class="val" x="540.2" y="250.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.613</text>
+<rect class="track" x="646" y="241" width="214" height="12" rx="2"/>
+<rect class="flat" x="646" y="241" width="89.9" height="12" rx="2"/>
+<text class="val" x="742.9" y="250.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.420</text>
+<rect class="flat" x="26" y="274" width="3" height="10" rx="1.5"/>
+<text class="ttl" x="36" y="284.5" font-size="12.5" font-weight="440">bm25</text>
+<rect class="track" x="158" y="275" width="214" height="12" rx="2"/>
+<rect class="flat" x="158" y="275" width="193.7" height="12" rx="2"/>
+<text class="val" x="358.7" y="284.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.905</text>
+<rect class="track" x="402" y="275" width="214" height="12" rx="2"/>
+<rect class="flat" x="402" y="275" width="113.8" height="12" rx="2"/>
+<text class="val" x="522.8" y="284.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.532</text>
+<rect class="track" x="646" y="275" width="214" height="12" rx="2"/>
+<rect class="flat" x="646" y="275" width="96.3" height="12" rx="2"/>
+<text class="val" x="749.3" y="284.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.450</text>
+<rect class="ographb" x="26" y="308" width="3" height="10" rx="1.5"/>
+<text class="ttl" x="36" y="318.5" font-size="12.5" font-weight="440">graphrag_e2b</text>
+<rect class="track" x="158" y="309" width="214" height="12" rx="2"/>
+<rect class="ographb" x="158" y="309" width="173.8" height="12" rx="2"/>
+<text class="val" x="338.8" y="318.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.812</text>
+<rect class="track" x="402" y="309" width="214" height="12" rx="2"/>
+<rect class="ographb" x="402" y="309" width="109.6" height="12" rx="2"/>
+<text class="val" x="518.6" y="318.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.512</text>
+<rect class="track" x="646" y="309" width="214" height="12" rx="2"/>
+<text class="ax" x="652" y="318.5" font-size="10.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">미실행</text>
+<line class="rule" x1="26" y1="356" x2="860" y2="356" stroke-width="1"/>
+<text x="26" y="372" font-size="11.5"><tspan class="grp" font-weight="650">최상위 3인방은 메커니즘이 서로 다르다</tspan><tspan class="note"> — 평면 융합 · Personalized PageRank · 계층 요약이 전부 통계적 동급(McNemar 무유의).</tspan></text>
+<text x="26" y="390" font-size="11.5"><tspan class="mv" font-weight="650">bm25만 질문 유형에 민감하다</tspan><tspan class="note"> — 단일사실·관계는 상위권인데 다중홉에서만 유의하게 진다(p=0.001). 브리지 엔티티가 숨을 때만 벡터가 필요하다.</tspan></text>
+<text x="26" y="408" font-size="11.5"><tspan class="note" font-weight="650">자체 그래프는 두 축 모두 바닥</tspan><tspan class="note"> — 같은 그래프 계열 HippoRAG2 와 0.11 차(p&lt;0.0001). 그래프 저성능은 방법론이 아니라 구현 성숙도다.</tspan></text>
+</svg>
