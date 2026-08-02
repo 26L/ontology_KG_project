@@ -69,6 +69,39 @@
 
 **함의**: Plan A(공개벤치 재설계)의 목표는 "2축 5기법 통계 검증"이었는데, **3축 6기법 + 평가 축 4종 + 재현성 + 확장 지침**까지 나갔다. 검증 **프레임워크 자체가 계획보다 넓어졌다** — RAG 삼각(정답·근거·컨텍스트) + 랭킹(nDCG) + 강건성(RGB 거부) + 귀속(attribution)을 갖춘 종합 평가 플랫폼으로.
 
+### 확장 목표 체크리스트 (넓어진 범위 기준)
+
+> 초과 달성으로 커진 목표를 축별로 정리. `[x]` 달성 · `[ ]` 남음. 남은 것이 곧 다음 로드맵.
+
+**A. 질문유형 축 (목표: 4축)**
+- [x] 다중홉(HotpotQA) · [x] 단일사실(SQuAD) · [x] 관계(Re-DocRED)
+- [ ] 전역·종합(global) — 공개벤치 없음 + **RAPTOR global 축 미실측**(회사 코퍼스가 무대, §9)
+
+**B. 기법 4계열 (목표: 완성 + 공정·추출 검증)**
+- [x] 평면 · 자체그래프 · 성숙그래프 · 계층(RAPTOR) 4계열
+- [x] 추출품질 실측(gold KG 대조, 엔티티 .77/엣지 .24)
+- [ ] 그래프·HippoRAG2 × **DocRED** 축(4.2/4.3 부분)
+
+**C. judge 신뢰성 (목표: 다각 검증)**
+- [x] 사람 라벨 κ=0.92 · [x] 객관 F1 상관 r=0.90 · [x] 강/약 judge 교차
+
+**D. 평가 축 (목표: 종합 프레임워크)**
+- [x] judge · EM · F1 · CI · McNemar
+- [x] faithfulness · [x] nDCG@4 · [x] negative rejection · [x] attribution
+- [ ] 토큰/$ per query(운영 비용) · [ ] 인용 정확성 완전판(인용 프롬프트)
+
+**E. 재현성·인프라 (목표: clone 재현)**
+- [x] Docker 재현 이미지 · [x] Neo4j compose(온톨로지 토대)
+- [x] 재현 스크립트(build_\*_bench · stats_report · judge_validation · eval_extraction · attribution)
+
+**F. 확장 트랙 (목표: 파생)**
+- [x] 온톨로지 작업 지침서([ONTOLOGY.md](ONTOLOGY.md)) · [x] notion-writeup 스킬
+- [ ] 온톨로지 Phase 0~3 실행(baseline→경량→형식→검색) — 지침만, 미실행
+- [ ] MES/WMS FK 그래프 트랙
+
+**G. 산출물 (목표: 포트폴리오화)**
+- [x] 시각 포트폴리오 아티팩트 · [x] 구현 이해도 퀴즈 · [x] Notion 전면 재구성
+
 ---
 
 ---
