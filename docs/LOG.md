@@ -93,7 +93,7 @@
 2. **강추출 검증**: "약한 gemma 추출 탓" 가설 → **Gemini로 전체 재추출**(desc 62%→**98%**, 타입 깨끗). 그런데도 그래프 judge 0.25~0.36으로 여전히 낮음 → "구조적 한계"로 **잠정 오결론**.
 3. **버그 발견(사용자 반증)**: "버그 아니야?" → 진단하니 **재랭커 임베딩 버그** — 검색된 노드 내용이 `트리플 + 원문`인데 e5(512토큰)가 **앞의 트리플만 임베딩**해 정답 청크(근로기준법)를 낮게 매김. 정답이 풀에 있는데 top-k에서 탈락. → 재순위 시 트리플 제거하도록 수정(부분 회복).
 4. **핵심 통찰(사용자)**: "버그가 전부 아니다 — 검색이 그래프 단일 기법이라 낮다"(의미/키워드 단일 대비 하이브리드가 이겼던 것과 동형).
-5. **검색층 하이브리드**([methods/graphrag_e2b.py](src/ragbench/methods/graphrag_e2b.py) `GraphRAGE2BHybrid`): 그래프 검색 + **직접 청크 벡터검색**(standard 인덱스 재사용) **RRF 융합** → **graphrag_e2b 0.333 → hybrid 0.806**(2.4배), single 1.0·multi 0.92·relational 0.80로 **평면 수준 정밀도 회복** + global 0.38로 **연결성 강점 유지**.
+5. **검색층 하이브리드**([methods/graphrag_e2b.py](../src/ragbench/methods/graphrag_e2b.py) `GraphRAGE2BHybrid`): 그래프 검색 + **직접 청크 벡터검색**(standard 인덱스 재사용) **RRF 융합** → **graphrag_e2b 0.333 → hybrid 0.806**(2.4배), single 1.0·multi 0.92·relational 0.80로 **평면 수준 정밀도 회복** + global 0.38로 **연결성 강점 유지**.
 
 **최종 비교 (Gemini 그래프·생성·judge, 버그수정 반영)**
 

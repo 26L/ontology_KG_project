@@ -11,7 +11,8 @@
 ### 1. 무엇을 비교했나
 - **평면 검색**: standard(벡터) · bm25(키워드) · hybrid(벡터+BM25 RRF)
 - **그래프 검색**: GraphRAG 계열(자체 e2b·평면트리플·스키마·동적) · **HippoRAG2**(공식, OpenIE+PPR)
-- 다음: RAPTOR(트리 계층요약) *(착수점 확정)*
+- **계층 검색**: RAPTOR(재귀 클러스터 + LLM 요약 트리, collapsed 검색) — **완료**. 기법 축은 여기서 마감(평면·그래프·계층 3계열 충족)
+- **온톨로지·KG**: `graphrag_onto`(T-Box 강제 2패스) + OWL subsumption + Neo4j — **완료**(게이트 실패 판정)
 - 전부 **공통 인터페이스**(index/query) 뒤 플러그형 백엔드. 평가: LLM-judge(중립) 중심.
 
 ### 2. RAG 핵심 결론 (압축)
