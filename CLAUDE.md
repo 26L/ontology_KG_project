@@ -339,6 +339,10 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 
 **(2) 회사 코퍼스 전 기법 매트릭스 (n=36, Gemini graph·생성·judge, 로컬 e5)**
 > 재추출 없이 기존 인덱스 재사용. `results/local_eval/{method}_matrix.json`.
+> **★ 2026-08-02 교정** — 그 "기존 인덱스 재사용"이 사고를 냈다. `graphrag`·`graphrag_schema`·
+> `graphrag_dynamic` 세 행이 **코퍼스 210문서 중 각각 2·2·25문서만 담긴 인덱스**로 측정돼 있었다.
+> 셋을 커스텀 없이 재인덱싱(210문서)해 **동일 조건으로 재평가한 값으로 아래 표를 갱신**했다.
+> 경위·CI·McNemar: [docs/DESIGN.md](docs/DESIGN.md) §(16) · [docs/LOG.md](docs/LOG.md) 2026-08-02.
 
 | 기법 | judge | recall | single | multi | relat | **global** |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -346,16 +350,18 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 | **e2b_hybrid**(그래프+벡터) | **0.806** | 0.833 | 1.00 | 0.92 | 1.00 | 0.25 |
 | standard(의미) | 0.778 | 0.863 | 1.00 | 0.92 | 0.80 | 0.25 |
 | bm25(키워드) | 0.694 | 0.708 | 0.82 | 0.83 | 1.00 | 0.13 |
-| graphrag_dynamic | 0.583 | 0.458 | 0.55 | 0.75 | 0.60 | **0.375** |
+| graphrag_dynamic ★교정 | 0.472 *(구 0.583)* | 0.244 | 0.55 | 0.58 | 0.40 | 0.25 |
+| graphrag_schema ★교정 | 0.472 *(구 0.083)* | 0.089 | 0.45 | 0.42 | 0.80 | **0.375** |
 | e2b(그래프만) | 0.389 | 0.232 | 0.36 | 0.42 | 0.40 | **0.375** |
 | e2b_l5(+커뮤니티) | 0.389 | 0.232 | 0.46 | 0.50 | 0.20 | 0.25 |
 | e2b_adaptive(라우팅) | 0.389 | 0.179 | 0.36 | 0.50 | 0.20 | **0.375** |
-| graphrag(평면트리플) | 0.222 | 0.196 | 0.27 | 0.08 | 0.80 | 0.00 |
-| graphrag_schema | 0.083 | 0.196 | 0.00 | 0.08 | 0.40 | 0.00 |
+| graphrag(평면트리플) ★교정 | 0.361 *(구 0.222)* | 0.107 | 0.36 | 0.50 | 0.40 | 0.13 |
 
 - **★ hybrid = e2b_hybrid 공동 1위(0.806).** 검색층 하이브리드(그래프+직접벡터 RRF)가 평면 하이브리드와 **완전 동률** → §10.5 최종결론 재확인: **그래프 저성능 = 구조적 한계 아니라 "단일 검색 + 재랭커 버그".** 벡터를 되살리면 그래프도 정상급 도달.
-- **순수 그래프 검색은 핀포인트에 약함** — 무랭킹 대량 반환이 single/multi/relational에 안 맞음. schema(0.083) 최악.
-- **global에선 그래프 계열 역전** — dynamic/e2b/adaptive 0.375 > 평면 0.25. 그래프 sensemaking 강점이 여기서만(단 global n=8, 전 기법 <0.4로 약함).
+- **순수 그래프 검색은 핀포인트에 약함** — 무랭킹 대량 반환이 single/multi/relational에 안 맞음. 전 그래프 계열이 0.36~0.47 대에 몰린다.
+- **★ 그래프 계열 내부 순위는 주장할 수 없다(n=36).** 재검증 후 `dynamic`·`schema`·`e2b`·`graphrag` 는 **상호 McNemar p=0.34~1.00 로 전부 구별 불가**(CI 중첩). 유의차는 **"X vs hybrid" 4쌍뿐**(p≤0.004). → 견고한 결론은 **하이브리드 > 그래프 계열** 하나다.
+- **★ 자체 추출기(e2b)의 우위는 입증되지 않는다** — LlamaIndex 기본 `graphrag_schema` 가 **0.472 ≥ e2b 0.389**(p=0.51). DocRED 축(DESIGN §(14) `schema40`)과 같은 방향이라 두 축에서 일관.
+- **global에선 그래프 계열 역전** — schema/e2b/adaptive 0.375 > 평면 0.25. 그래프 sensemaking 강점이 여기서만(단 global n=8, 전 기법 <0.4로 약함).
 - **hybrid vs standard(0.806 vs 0.778)는 노이즈 범위**(HotpotQA McNemar가 뒷받침) — "하이브리드 ≥ 단일, 결코 열세 아님"이 견고한 결론.
 - **최종 종합**: 이 도메인(연결 사내문서 + 대부분 핀포인트 질의)에선 **하이브리드(평면 또는 그래프+벡터)가 최선**. 순수 그래프는 global 전용. 단 §10.2 상한값·§10.6 통계력 한계 유효.
 
@@ -440,10 +446,14 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 | **★HippoRAG2(PPR)** | **0.806** | **0.907** | 1.00 | 0.92 | 1.00 | 0.25 |
 | standard | 0.778 | 0.882 | 1.00 | 0.92 | 0.80 | 0.25 |
 | e2b(그래프만) | 0.389 | 0.449 | 0.36 | 0.42 | 0.40 | 0.375 |
-| graphrag(평면트리플) | 0.222 | 0.257 | 0.27 | 0.08 | 0.80 | 0.00 |
+| graphrag(평면트리플) ★교정 | **0.361** | 0.475 | 0.36 | 0.50 | 0.40 | 0.13 |
+
+> ★ 2026-08-02 — `graphrag` 행은 불완전 인덱스(2문서) 값 0.222 를 쓰고 있었다. 완전 인덱스
+> 재평가값 0.361 로 교정(§10.7 (2) 교정과 동일 원인). **자체 그래프가 훨씬 낮다**는 아래 결론의
+> 방향은 유지되나 격차는 줄었다(0.222→0.361 vs HippoRAG2 0.806).
 
 - **★ hybrid = e2b_hybrid = HippoRAG2 judge 0.806 3자 공동 1위**, HippoRAG2가 kw_recall 0.907로 전체 최고.
-- **성숙한 공식 그래프RAG는 최상위 도달** — 같은 e5로 PPR이 평면 하이브리드와 완전 동률, 전 유형 동일. 반면 자체 그래프(e2b 0.389·graphrag 0.222)는 훨씬 낮음 → **§10.5 최종 확증: 그래프 저성능=방법론 아니라 구현 성숙도**(OpenIE+PPR+passage노드 대 SimpleLLMPathExtractor+무랭킹).
+- **성숙한 공식 그래프RAG는 최상위 도달** — 같은 e5로 PPR이 평면 하이브리드와 완전 동률, 전 유형 동일. 반면 자체 그래프(e2b 0.389·graphrag 0.361)는 훨씬 낮음 → **§10.5 최종 확증: 그래프 저성능=방법론 아니라 구현 성숙도**(OpenIE+PPR+passage노드 대 SimpleLLMPathExtractor+무랭킹).
 - **PPR 다중홉 강점**(multi 0.917 최상위군) — 임베딩 통제했으니 순수 PPR 메커니즘의 값어치. 단 **global 0.25**로 평면과 같음(우리 global 질문이 전 기법 약함) → HippoRAG2는 "강한 핀포인트·다중홉 검색기"로 작동.
 - **주의**: `recall@k=0`은 검색 실패 아님 — HippoRAG 반환이 원문 문단(파일명 소실)이라 recall@k 미산출, **judge·kw_recall로 평가**(그래프 기법 방침과 동일). 의존성: hipporag가 torch 2.10→2.5.1·transformers 다운그레이드(+vllm)했으나 기존 파이프라인 정상 확인. `pip install hipporag` 별도(핵심 requirements 미포함, 어댑터 지연 import).
 - 인프라: config `hipporag.yaml`(contriever·동작확인용)·`hipporag_e5.yaml`(e5·공정결론용). 결과 `results/local_eval/hipporag_matrix.json`.
