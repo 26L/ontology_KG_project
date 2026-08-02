@@ -1,6 +1,8 @@
 .env
 data/
 storage/
+# 기법·벤치별 인덱스는 전부 제외 (개별 나열은 새 디렉터리를 놓친다)
+storage_*/
 results/
 __pycache__/
 *.pyc
@@ -8,15 +10,6 @@ __pycache__/
 *.egg-info/
 .vscode/
 *.pdf
-storage_hotpot/
-storage_hotpot400/
 judge_labels.yaml
-storage_squad400/
 config/docred_gold.json
-storage_docred/
-storage_docred_repair/
 .hf_cache/
-storage_docred_noexh/
-storage_docred_owl/
-storage_docred_schema40/
-storage_company/

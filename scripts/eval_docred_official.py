@@ -74,6 +74,17 @@ def gen_train_facts(split: str) -> set[tuple[str, str, str]]:
     return facts
 
 
+_ART = ("the ", "a ", "an ")
+
+
+def strip_art(s: str) -> str:
+    """선행 관사 제거. `the united states` → `united states`. 결정론적·무손실."""
+    for a in _ART:
+        if s.startswith(a):
+            return s[len(a):]
+    return s
+
+
 def link_tables(docs: dict[str, dict]) -> dict[str, dict[str, int]]:
     """문서별 {정규화 mention 표면형: vertex 인덱스}. 충돌 시 먼저 온 클러스터."""
     tables: dict[str, dict[str, int]] = {}
@@ -84,6 +95,38 @@ def link_tables(docs: dict[str, dict]) -> dict[str, dict[str, int]]:
                 t.setdefault(norm(m["name"]), vi)
         tables[fname] = t
     return tables
+
+
+def link(surface: str, tb: dict[str, int], mode: str) -> int | None:
+    """우리 표면형 → gold vertex 인덱스. 모드별로 관대함이 다르며 **효과는 공식 F1 로 판정**한다.
+
+    exact   — 정규화 정확일치만 (§(17) 기본값. 모든 기존 수치가 이 모드)
+    article — + 선행 관사 무시 (`United States` ↔ `the United States`). 무손실 추정
+    span    — + 우리 스팬이 gold mention 을 **포함**하면 가장 긴 것으로 링킹
+              (`Guantanamo Bay detention facility` → `Guantanamo Bay`).
+              진단상 실패의 40~59% 가 여기(A1). 반대 방향(우리가 더 짧음)은 **안 한다** —
+              `India ⊂ U.S. India Business Council` 처럼 다른 엔티티를 집을 위험이 크고,
+              §(11)에서 부분일치 폴백이 정밀도 0.04 였던 전례가 있다.
+    """
+    ns = norm(surface)
+    if not ns:
+        return None
+    if ns in tb:
+        return tb[ns]
+    if mode == "exact":
+        return None
+    a = strip_art(ns)
+    if a in tb:
+        return tb[a]
+    for g, vi in tb.items():
+        if strip_art(g) == a:
+            return vi
+    if mode != "span":
+        return None
+    cand = [(g, vi) for g, vi in tb.items() if g in ns and len(g) >= 3]
+    if not cand:
+        return None
+    return max(cand, key=lambda x: len(x[0]))[1]
 
 
 def our_predictions(persist: str) -> list[tuple[str, str, str, str]]:
@@ -109,6 +152,63 @@ def to_pid(label: str, name2pid: dict[str, str]) -> str:
     if re.fullmatch(r"P\d+", lp):
         return lp
     return name2pid.get(norm(label), label)
+
+
+def diagnose_linking(preds, docs, tables, fname2title, name2pid) -> None:
+    """링킹 실패(우리 표면형 → gold vertex 인덱스)를 원인별로 분해한다.
+
+    왜 먼저 하나: §(17)에서 예측의 20~38% 가 gold 엔티티에 링킹조차 안 되는 게 드러났다.
+    처방 후보는 ①스팬 정규화 ②엔티티 해소/QID 링킹 ③추출기 억제인데, **원인 분포를 모르면
+    과녁을 빗나간다**(§(0) 진단에서 "청크 분리"가 0.000 으로 기각된 전례).
+
+    분류(우선순위 순):
+      A 스팬 불일치  — gold mention 과 부분/확장 관계(`the United States` ↔ `United States`)
+                       → **결정론적 스팬 정규화로 회수 가능**
+      B 표면 변이    — 문서 본문에는 있으나 gold mention 과 부분관계도 아님(축약·별칭 등)
+                       → 엔티티 해소/QID 링킹이 겨냥하는 지점
+      C 문서에 없음  — 본문에서 아예 찾을 수 없음(환각·재구성 문자열) → 추출기 문제
+    """
+    import collections
+    doc_text_norm = {fn: norm(" ".join(" ".join(t) for t in ex["sents"]))
+                     for fn, ex in docs.items()}
+    cnt = collections.Counter()
+    ex_a, ex_b, ex_c = [], [], []
+    for fn, h, t, _r in preds:
+        if fn not in fname2title:
+            continue
+        tb, body = tables[fn], doc_text_norm[fn]
+        for s in (h, t):
+            ns = norm(s)
+            if not ns or ns in tb:
+                continue                      # 링킹 성공한 끝점은 대상 아님
+            sup = [g for g in tb if g in ns]      # 우리 스팬이 gold 를 **포함**(우리가 더 김)
+            sub = [g for g in tb if ns in g]      # 우리 스팬이 gold 에 **포함됨**(우리가 더 짧음)
+            if sup:
+                cnt["A1 우리가 더 김(회수가능)"] += 1
+                if len(ex_a) < 5:
+                    ex_a.append((s, max(sup, key=len)))
+            elif sub:
+                cnt["A2 우리가 더 짧음(위험)"] += 1
+                if len(ex_b) < 5:
+                    ex_b.append((s, min(sub, key=len)))
+            elif ns in body:
+                cnt["B 표면 변이(QID 대상)"] += 1
+                if len(ex_c) < 5:
+                    ex_c.append((s, fn))
+            else:
+                cnt["C 문서에 없음"] += 1
+                if len(ex_c) < 5:
+                    ex_c.append((s, fn))
+    tot = sum(cnt.values())
+    print("-" * 64)
+    print(f"[링킹 실패 원인 분해] 실패 끝점 {tot:,}건")
+    for k in ("A1 우리가 더 김(회수가능)", "A2 우리가 더 짧음(위험)",
+              "B 표면 변이(QID 대상)", "C 문서에 없음"):
+        v = cnt[k]
+        print(f"  {k:14s} {v:6,}  {v / tot:6.1%}" if tot else f"  {k}: 0")
+    print(f"  A1 예시: {[f'{a} ⊃ {b}' for a, b in ex_a[:3]]}")
+    print(f"  A2 예시: {[f'{a} ⊂ {b}' for a, b in ex_b[:3]]}")
+    print(f"  B/C 예시: {[a for a, _ in ex_c[:4]]}")
 
 
 def score(submission: list[dict], std: dict, title2vs: dict,
@@ -155,6 +255,11 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--rel-info", default="config/docred_rel_info.json",
                     help="P-ID→라벨. 예측 라벨을 공식 제출형식(P-ID)으로 옮기는 데 사용")
+    ap.add_argument("--link", default="exact", choices=("exact", "article", "span"),
+                    help="엔티티 링킹 관대함. exact=기존 기본값(§17 수치) · article=관사 무시 "
+                         "· span=+우리 스팬이 gold 를 포함하면 링킹. 효과는 공식 F1 로 판정")
+    ap.add_argument("--diagnose", action="store_true",
+                    help="링킹 실패 원인 분해(스팬 불일치 / 표면 변이 / 문서에 없음)")
     ap.add_argument("--gold-as-pred", action="store_true",
                     help="상한 테스트 — gold 를 예측으로 넣어 F1==1.0 이 나오는지 확인")
     args = ap.parse_args()
@@ -188,7 +293,7 @@ def main() -> None:
             continue
         tb = tables[fn]
         r = to_pid(r, name2pid)
-        hi, ti = tb.get(norm(h)), tb.get(norm(t))
+        hi, ti = link(h, tb, args.link), link(t, tb, args.link)
         if hi is None or ti is None or hi == ti:
             n_unlinked += 1
             strict.append({"title": title, "h_idx": -1 - n_unlinked, "t_idx": -1, "r": r})
@@ -197,8 +302,11 @@ def main() -> None:
         strict.append(item)
         linked.append(item)
 
+    if args.diagnose:
+        diagnose_linking(preds, docs, tables, fname2title, name2pid)
+
     print("=" * 64)
-    print(f"공식 DocRED 프로토콜 채점 — {args.graph}")
+    print(f"공식 DocRED 프로토콜 채점 — {args.graph}  [링킹={args.link}]")
     print(f"  gold 문서 {len(docs)} · gold 관계 {len(std)} · train facts {len(train_facts):,}")
     print(f"  우리 예측 {len(preds)} → 링킹성공 {len(linked)} · 링킹실패 {n_unlinked}"
           f" ({n_unlinked / len(preds):.1%})" + (f" · 문서밖 {n_nodoc}" if n_nodoc else ""))
