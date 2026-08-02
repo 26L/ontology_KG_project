@@ -69,6 +69,39 @@ def load_our_graph(persist: str):
     return ents, edges, directed, node_type
 
 
+def gold_as_pred(gold_path: str):
+    """★ 상한(sanity ceiling) 테스트 — gold 를 그대로 '예측'으로 만든다.
+
+    왜 필요한가: 이 스크립트는 **우리가 만든 자**다. 완벽한 예측을 넣으면 만점(1.000)이
+    나와야 하고, **안 나오면 그 손실만큼 모든 실측치가 깎여 있다**는 뜻이다. 실제로
+    2026-08-02 이 테스트로 precision 상한 **0.611**(F1 0.758)이 드러났다 —
+    precision 이 전역 표면형→gold-id 표를 `setdefault` 로 만들어, 같은 문자열이 다른
+    문서에서 다른 엔티티일 때 **정답을 맞혀도 오답**으로 세고 있었다(gold 엔티티의 27.8%
+    가 그 충돌 대상). recall 축은 무사했다. 상세: DESIGN §(17).
+
+    "채점기부터 의심하라"를 세 번 배운 뒤 상시 검사로 남긴다. 회귀 시 즉시 드러난다.
+
+    입력: gold_path — gold KG JSON
+    출력: load_our_graph 와 같은 4-튜플(엔티티/무방향엣지/유방향라벨엣지/노드타입)
+    """
+    gold = json.load(open(gold_path, encoding="utf-8"))
+    ents, node_type = set(), {}
+    edges: set[frozenset] = set()
+    directed: dict[tuple[str, str], set[str]] = {}
+    for doc in gold.values():
+        for e in doc["entities"]:
+            n = norm(e["name"])
+            if n:
+                ents.add(n)
+                node_type[n] = e.get("type", "")
+        for r in doc["relations"]:
+            a, b = norm(r["h"]), norm(r["t"])
+            if a and b and a != b:
+                edges.add(frozenset((a, b)))
+                directed.setdefault((a, b), set()).add(r["r"])
+    return ents, edges, directed, node_type
+
+
 def load_gold(path: str) -> tuple[list[set[str]], list[tuple[int, int]], list[str]]:
     """gold KG 를 엔티티(별칭집합 리스트) + 관계(엔티티 인덱스쌍)로 코퍼스 단위 병합.
 
@@ -110,6 +143,9 @@ def main() -> None:
                     help="T-Box JSON. 주면 타입 적합성 위반율을 함께 산출")
     ap.add_argument("--owl", default=None,
                     help="subsumption 닫힘 JSON(build_docred_owl.py). 주면 추론 적용 라벨 recall 추가")
+    ap.add_argument("--gold-as-pred", action="store_true",
+                    help="★ 상한 테스트 — gold 를 예측으로 넣는다. R/F1 이 1.000 이 아니면 "
+                         "이 채점기가 완벽한 예측조차 깎고 있다는 뜻(현재 알려진 상한 F1=0.758, DESIGN §(17))")
     args = ap.parse_args()
 
     # {하위 P-ID: {상위 P-ID…}} — 형식 온톨로지의 값어치를 재는 데 쓴다
@@ -117,7 +153,10 @@ def main() -> None:
     if args.owl and os.path.exists(args.owl):
         subsum = {k: set(v) for k, v in json.load(open(args.owl, encoding="utf-8")).items()}
 
-    our_ents, our_edges, our_dir, our_type = load_our_graph(args.graph)
+    if args.gold_as_pred:
+        our_ents, our_edges, our_dir, our_type = gold_as_pred(args.gold)
+    else:
+        our_ents, our_edges, our_dir, our_type = load_our_graph(args.graph)
     gold_ents, gold_rels, gold_pids, gold_types = load_gold(args.gold)
 
     rel2name: dict[str, str] = {}
