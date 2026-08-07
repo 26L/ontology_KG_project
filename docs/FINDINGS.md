@@ -439,3 +439,60 @@
 - **정직한 한계**: ① 계층의 **이론적 강점(종합·global sensemaking)** 은 이 핀포인트 벤치로 안 드러남 → 회사 코퍼스 global 축이 무대(다음). ② DocRED 는 처음 4기법만이었다 → **2026-08-02 `graphrag_e2b` 추가(judge 0.367, 5기법 중 최하위)**. `HippoRAG2` 는 의도적 미실행(환경 충돌 대비 한계효용 낮음 — VALIDATION 4.3). ③ hotpot 인덱싱 MAX_TOKENS 버그(요약 출력 초과) 수정 후 완주 — 요약 전용 LLM(8192)+입력 3500토큰 캡.
 - 결과: `results/local_eval/raptor_{squad400,docred400,hotpot400}.json`.
 
+### 10.17 평가 축 강화 — faithfulness · nDCG · negative rejection · attribution (2026-07-31)
+> 본체(기법 비교)는 완료 → 평가 **축**을 강화. RAG 삼각의 최대 공백(faithfulness)과 랭킹 품질(nDCG)을 추가. 어댑터 아닌 **지표 함수만** 추가(§7 플러그형의 평가층 버전).
+>
+> **출처**: `feat/eval-criteria` 브랜치에서 수행 → **2026-08-07 main 병합 시 이관.**
+> 원래 CLAUDE.md §10.17 이었으나, 그 사이 §10 이 이 문서로 분리돼 여기로 옮겼다(내용 무변경, 경로만 보정).
+
+**(1) faithfulness(근거 충실도)** — [eval/judge.py](../src/ragbench/eval/judge.py) `judge_faithful` · `ragbench eval --faithful`
+- 정답성(judge_correct)과 **별개 축**: "맞았나"가 아니라 "**근거로 뒷받침됐나**"(환각 여부). judge LLM 에 「질문+컨텍스트+답변」을 주고 근거 여부만 0/1.
+- 짧은답("linear")은 질문 없이 근거 판정 불가 → **질문도 전달**(초기 버그: 질문 없이 전부 0.0 → 질문 추가 후 정상). 기권·무컨텍스트는 None.
+- **검증**: 틀렸지만 근거있는 답(judge=0·faithful=1)을 정상 분리 포착 — "엉뚱한 근거로 그럴듯하게" 답한 것을 잡는다. faithful≠correct 실증.
+
+**faithfulness 실측 (HotpotQA 다중홉, n=100, 4기법)** — `results/local_eval/{method}_hotpot100_faith.json`
+
+| 기법 | judge | faithful | nDCG@4 | 기권 | 답변judge |
+| --- | --- | --- | --- | --- | --- |
+| raptor | 0.550 | 0.919 | **0.804** | 38% | **0.887** |
+| hybrid | 0.550 | 0.895 | 0.773 | 33% | 0.821 |
+| standard | 0.550 | 0.866 | 0.796 | 33% | 0.821 |
+| bm25 | **0.490** | **0.965** | 0.708 | **43%** | 0.860 |
+
+- **★ faithful 전반 높음(0.87~0.97) → 짧은답 프롬프트가 근거를 강제**함이 실측(환각 억제 검증). 프롬프트 설계의 정당성.
+- **★ bm25 = 최고 faithful(0.965)·최저 judge(0.49)·최다 기권(43%)** → 검색 약해 더 기권하고 답할 때만 근거있게 → **높은 근거성 ≠ 높은 정답성**(faithful⊥judge 완벽 실증).
+- **모든 기법 faithful ≫ judge(0.9 vs 0.5)** → "근거로 답했으나 틀림"이 다중홉 전형 실패양식. raptor 는 답변judge 0.887 로 답할 땐 가장 정확.
+
+**(2) nDCG@4(랭킹 품질)** — [eval/metrics.py](../src/ragbench/eval/metrics.py) `retrieval_metrics`. 이진 관련성·log2 감쇠. **비용 0**(기존 결과의 `retrieved` 로 post-hoc). 랭크형만(무랭킹 그래프 2종 제외).
+
+| 기법 | 단일사실(SQuAD) | 다중홉(HotpotQA) | 관계(DocRED) |
+| --- | --- | --- | --- |
+| hybrid | **0.942** | 0.784 | **0.802** |
+| raptor | 0.922 | **0.816** | 0.724 |
+| bm25 | 0.924 | **0.705**↓ | 0.782 |
+| standard | 0.919 | 0.802 | 0.723 |
+
+- **judge 결론과 정합** — bm25 **다중홉 랭킹 최하(0.705)**(="bm25 열세는 다중홉 전용" 재확인), **RAPTOR 다중홉 랭킹 1위(0.816)**(judge 다중홉 1위와 일치 → 그 우위가 검색 랭킹에서 옴), hybrid 전반 최고. nDCG 가 judge 를 **검색층에서 설명**.
+- 결과: `results/local_eval/ndcg_table.json`.
+
+**(3) negative rejection(RGB) — 정답 없을 때 올바르게 기권하나** — SQuAD 인덱스에 HotpotQA 질문(SQuAD 코퍼스엔 무답) n=100. 판정 불필요(NO_ANSWER 카운트) → 저비용.
+
+| 기법 | 올바른 거부율(NO_ANSWER) | 환각(답변) |
+| --- | --- | --- |
+| standard · bm25 · hybrid · raptor | **100%** | 0% |
+
+- **★ 전 기법 100% 거부** — 짧은답 프롬프트의 "근거 없으면 기권"이 **완벽 작동**(환각 0). faithfulness(답할 때 근거있나)와 **짝** — 프롬프트가 **양방향(답함·안답함)으로 잘 보정**됨을 실증.
+- **정직한 한계**: 크로스도메인(SQuAD↔HotpotQA)이라 컨텍스트 불일치가 명백 → **쉬운 테스트, 기법 변별 없음**(전부 100%). 동일도메인 near-miss distractor 로 하면 변별력↑(다음 과제). `results/local_eval/{method}_negrej.json`.
+
+**(4) 귀속 정확성(attribution) — 맞은 답이 gold 문서에서 나왔나** — [scripts/attribution.py](../scripts/attribution.py), 기존 결과 재계산(비용 0). judge=1 문항 중 gold 출처가 top-k 에 든 비율.
+
+| 기법 | 단일사실 | 다중홉 | 관계 |
+| --- | --- | --- | --- |
+| standard | 100% | 99.6% | 99.4% |
+| bm25 | 100% | 99.5% | 100% |
+| hybrid | 100% | 99.6% | 100% |
+| raptor | 99.2% | 100% | 96.5% |
+
+- **★ 전반 ~99~100%** — 정답은 거의 항상 gold 근거에서 나옴 → **사전지식 누수·우연 정답이 아님** 실증. faithfulness·negative rejection 과 함께 "프롬프트+검색이 잘 보정됨"의 세 번째 근거.
+- RAPTOR 관계 96.5% 는 결함 아님 — collapsed 가 **요약 노드(file_name=None)** 를 반환해 gold '파일'이 top-k 에 없어도 답은 요약에 근거. RAPTOR 특유 아티팩트.
+- `results/local_eval/attribution_table.json`. 남은 축: 토큰/$ per query.

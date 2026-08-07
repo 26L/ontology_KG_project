@@ -115,7 +115,8 @@ def _fmt_agg(agg: dict) -> str:
     입력: agg — n·recall·precision·mrr·keyword_recall·judge_correct·latency_s 집계
     출력: "recall=0.8  mrr=0.7" 형태의 문자열
     """
-    keys = ("n", "recall", "precision", "mrr", "keyword_recall", "judge_correct", "latency_s")
+    keys = ("n", "recall", "precision", "mrr", "ndcg", "keyword_recall", "judge_correct",
+            "faithful", "latency_s")
     return "  ".join(f"{k}={agg.get(k)}" for k in keys if agg.get(k) is not None)
 
 
@@ -133,13 +134,13 @@ def cmd_eval(args):
 
     cfg, backend = _make_backend(args)
     _warn_incomplete(backend, _corpus_size(cfg.data_dir), f"평가 전 · 코퍼스 {cfg.data_dir}")
-    judge_llm = build_llm(cfg) if args.judge else None
+    judge_llm = build_llm(cfg) if (args.judge or args.faithful) else None
     items = load_eval_set(args.eval_set)
     print(
         f"평가셋 {len(items)}문항 · 기법 '{args.method}' · top_k={cfg.top_k}"
-        f"{' · LLM-judge ON' if args.judge else ''} 실행 중..."
+        f"{' · LLM-judge ON' if args.judge else ''}{' · faithfulness ON' if args.faithful else ''} 실행 중..."
     )
-    report = run_eval(backend, items, cfg.top_k, judge_llm=judge_llm)
+    report = run_eval(backend, items, cfg.top_k, judge_llm=judge_llm, faithful=args.faithful)
 
     print("\n=== 전체 집계 ===")
     print(" ", _fmt_agg(report["aggregate"]))
@@ -214,6 +215,8 @@ def main():
     p_eval = sub.add_parser("eval", parents=[common], help="평가셋으로 지표 집계")
     p_eval.add_argument("--eval-set", default="config/eval_sample.yaml", help="평가셋 YAML")
     p_eval.add_argument("--judge", action="store_true", help="LLM-as-judge 정답 채점(비용 발생)")
+    p_eval.add_argument("--faithful", action="store_true",
+                        help="faithfulness(근거 충실도) 채점 — 답이 컨텍스트로 뒷받침되나(비용 발생)")
     p_eval.set_defaults(func=cmd_eval)
 
     p_compare = sub.add_parser("compare", help="results/*.json 기법 비교표")
