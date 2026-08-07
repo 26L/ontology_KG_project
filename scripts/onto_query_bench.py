@@ -132,15 +132,35 @@ def arm_llm(q, pool, tree, llm) -> set[str]:
     return {pool[i - 1] for i in idx}
 
 
-def arm_embed(q, pool, tree, embed) -> set[str]:
-    """C. 임베딩 확장 — 개념명 유사도 top-k. k 는 **정답 개수**(oracle) 라 관대한 조건이다."""
+def arm_embed(q, pool, tree, embed) -> dict[str, set[str]]:
+    """C. 임베딩 확장 — 정책별로 절단점을 다르게 잡는다.
+
+    ★ 왜 정책이 여러 개인가: 초판은 **정답 개수를 아는 oracle-k** 로 top-k 를 뽑았다.
+    실전에서는 k 를 모르므로 그 수치는 과대평가다. **gold 를 전혀 안 쓰는 절단 정책**만
+    비교해야 정직하다. 임계값을 데이터에서 고르는 것도 또 다른 oracle 이라, 여기서는
+    **파라미터가 없거나 사전 고정된** 정책만 쓴다:
+      oracle  : top-|정답| — **참고용**(실전 불가)
+      fixed10 : 무조건 top-10 — 사전 고정, gold 무관
+      meansd  : 유사도 > 평균+1σ — 질의 안에서만 계산, gold 무관
+      gap     : 정렬 후 **최대 낙차** 지점에서 절단 — 파라미터 0
+    """
     import numpy as np
     names = [tree[u]["name"] for u in pool]
     vs = np.array(embed.get_text_embedding_batch(names, show_progress=False))
     qv = np.array(embed.get_text_embedding(q["name"]))
     sim = vs @ qv / (np.linalg.norm(vs, axis=1) * np.linalg.norm(qv) + 1e-9)
-    order = sim.argsort()[::-1][: len(q["desc"])]
-    return {pool[i] for i in order}
+    order = list(sim.argsort()[::-1])
+    srt = sim[order]
+
+    out = {"oracle": {pool[i] for i in order[: len(q["desc"])]},
+           "fixed10": {pool[i] for i in order[:10]},
+           "meansd": {pool[i] for i in order if sim[i] > sim.mean() + sim.std()}}
+    if len(srt) > 2:
+        cut = int(np.argmax(srt[:-1] - srt[1:])) + 1        # 최대 낙차 직후에서 자른다
+    else:
+        cut = 1
+    out["gap"] = {pool[i] for i in order[:cut]}
+    return out
 
 
 def docs_from(uis, q, docs_of) -> set[str]:
@@ -190,14 +210,16 @@ def main() -> None:
         b_ui = runs[0]
         stable = sum(1 for r in runs[1:] if r == runs[0]) / max(len(runs) - 1, 1)
 
-        c_ui = arm_embed(q, pool, tree, embed)
+        c_pol = arm_embed(q, pool, tree, embed)
         rows.append({
             "concept": q["name"], "ui": q["ui"],
             "n_desc": len(gold_ui), "n_pool": len(pool),
             "n_direct_doc": len(q["direct"]), "n_gold_doc": len(gold_doc),
             "A": prf(set(), gold_ui) + prf(set(q["direct"]), gold_doc),
             "B": prf(b_ui, gold_ui) + prf(docs_from(b_ui, q, docs_of), gold_doc),
-            "C": prf(c_ui, gold_ui) + prf(docs_from(c_ui, q, docs_of), gold_doc),
+            **{f"C_{k}": prf(v, gold_ui) + prf(docs_from(v, q, docs_of), gold_doc)
+               for k, v in c_pol.items()},
+            "C_size": {k: len(v) for k, v in c_pol.items()},
             "B_stable": stable,
         })
         if i % 10 == 0:
@@ -210,13 +232,19 @@ def main() -> None:
           f" · 평균 gold 문서 {sum(r['n_gold_doc'] for r in rows)/len(rows):.1f}")
     print("-" * 72)
     print(f"{'팔':<22}{'개념 P':>8}{'개념 R':>8}{'개념 F1':>9}   {'문서 P':>8}{'문서 R':>8}{'문서 F1':>9}")
-    for arm, lab in (("A", "A 직접매칭(확장 없음)"), ("B", "B LLM 확장"), ("C", "C 임베딩 확장")):
+    for arm, lab in (("A", "A 직접매칭(확장 없음)"), ("B", "B LLM 확장"),
+                     ("C_gap", "C 임베딩 gap(파라미터0)"), ("C_meansd", "C 임베딩 평균+1σ"),
+                     ("C_fixed10", "C 임베딩 top-10 고정"), ("C_oracle", "C 임베딩 oracle-k*")):
         print(f"{lab:<22}" + "".join(f"{avg(arm,i):>8.3f}" for i in range(3))
               + "   " + "".join(f"{avg(arm,i):>8.3f}" for i in range(3, 6)))
     print("-" * 72)
     bstab = sum(r["B_stable"] for r in rows) / len(rows)
     print(f"B 결정론성(반복 {args.repeat}회 동일): {bstab:.3f}   (D 는 1.000 — 문자열 비교라 항상 같다)")
     print(f"LLM 호출 {calls} · 소요 {time.time()-t0:.0f}s   (D 는 0 호출)")
+    print("  * oracle-k 는 **정답 개수를 아는** 조건이라 실전 불가 — 참고용으로만 둔다.")
+    ksz = {k: sum(r["C_size"][k] for r in rows)/len(rows) for k in rows[0]["C_size"]}
+    print("  평균 선택 개수: " + " · ".join(f"{k} {v:.1f}" for k, v in ksz.items())
+          + f"  (정답 평균 {sum(r['n_desc'] for r in rows)/len(rows):.1f})")
     print("\n[사전등록 게이트] B 의 개념 recall 기준")
     br = avg("B", 1)
     verdict = ("온톨로지 실무 값어치 낮음 — LLM 이 이미 안다" if br >= 0.80 else
@@ -227,7 +255,9 @@ def main() -> None:
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     json.dump({"n_queries": len(rows), "llm_calls": calls,
-               "B_recall": br, "B_stability": bstab, "rows": rows},
+               "B_recall": br, "B_stability": bstab,
+               "C_policies": {k: avg(f"C_{k}", 1) for k in ("gap","meansd","fixed10","oracle")},
+               "rows": rows},
               open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"→ {args.out}")
 

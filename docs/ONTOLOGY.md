@@ -1,6 +1,6 @@
 # 온톨로지 확장 — 작업 지침서 (self-contained)
 
-> **이 문서의 목적.** 온톨로지/KG 를 별도(격리) 환경에서 진행할 때의 **방향·순서·첫 스텝·성공기준**을 한 장에 담는다. clone 환경에서 이 문서만 봐도 무엇을 왜 어떤 순서로 하는지 알 수 있게 자체 완결로 쓴다. 설계 배경은 [DESIGN.md](DESIGN.md)「온톨로지 확장」, 추출품질 실측은 [../CLAUDE.md](FINDINGS.md) §10.1·§10.4·§10.16.
+> **이 문서의 목적.** 온톨로지/KG 를 별도(격리) 환경에서 진행할 때의 **방향·순서·첫 스텝·성공기준**을 한 장에 담는다. clone 환경에서 이 문서만 봐도 무엇을 왜 어떤 순서로 하는지 알 수 있게 자체 완결로 쓴다. 설계 배경은 [DESIGN.md](DESIGN.md)「온톨로지 확장」, 추출품질 실측은 [FINDINGS.md](FINDINGS.md) §10.1·§10.4·§10.16.
 
 ---
 
@@ -307,7 +307,7 @@ Phase 3  온톨로지 검색 ─ 타입제약 순회·subsumption 매칭 + 연�
 ## 11. 참조
 
 - 설계 배경: [DESIGN.md](DESIGN.md)「온톨로지 확장」(선행 6종·T-Box 3구조·환경격리·3분류)
-- 추출품질 실측: [../CLAUDE.md](FINDINGS.md) §10.1(진단)·§10.4(E2B)·§10.16(RAPTOR)
+- 추출품질 실측: [FINDINGS.md](FINDINGS.md) §10.1(진단)·§10.4(E2B)·§10.16(RAPTOR)
 - 관련 기법: **LeanRAG**(의미집약+계층 KG, arXiv 2508.10391) — 온톨로지 계열 다음 후보
 - 도구: `rdflib` · `owlready2`(OWL 추론) · Neo4j `n10s`(RDF) / SHACL(제약검증) · LlamaIndex `SchemaLLMPathExtractor`
 

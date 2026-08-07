@@ -1,12 +1,12 @@
 # 결과 — RAG 비교·검증 결론
 
-> RAG 기법 비교의 **결론**. 과정은 [LOG.md](LOG.md), 검증 설계는 [VALIDATION.md](VALIDATION.md), 상세 근거는 [../CLAUDE.md](FINDINGS.md) §10.
+> RAG 기법 비교의 **결론**. 과정은 [LOG.md](LOG.md), 검증 설계는 [VALIDATION.md](VALIDATION.md), 상세 근거는 [FINDINGS.md](FINDINGS.md) §10.
 
 ---
 
 ## 핵심 압축 (한 장 결론)
 
-> 여러 RAG 기법을 **같은 코퍼스·같은 임베딩·같은 생성·같은 judge**로 두고 **검색 메커니즘만 변수**로 비교한 결과의 압축. 과정·타임라인은 [LOG.md](LOG.md), 상세 근거는 [../CLAUDE.md](FINDINGS.md) §10.
+> 여러 RAG 기법을 **같은 코퍼스·같은 임베딩·같은 생성·같은 judge**로 두고 **검색 메커니즘만 변수**로 비교한 결과의 압축. 과정·타임라인은 [LOG.md](LOG.md), 상세 근거는 [FINDINGS.md](FINDINGS.md) §10.
 
 ### 1. 무엇을 비교했나
 - **평면 검색**: standard(벡터) · bm25(키워드) · hybrid(벡터+BM25 RRF)
@@ -64,7 +64,9 @@
 - **★★ 대조군을 「아무것도 안 함」으로 두면 이득이 과장된다 (2026-08-02).** 우리는 온톨로지
   subsumption 질의가 **27배**(직접 27 → 추론 734)라고 적었는데, 그 대조군은 **아무 확장도 안 한
   baseline** 이었다. **합리적 대안**(LLM 질의확장·임베딩 확장)을 대조군에 넣어 n=40 으로 재보니
-  그 대안들이 이득의 **80~85%를 거의 공짜로 메웠고**, 순이득은 **약 1.2배**로 줄었다.
+  **LLM 확장**이 이득의 대부분을 메웠고(문서 F1 0.860) 순이득은 **약 1.2배**로 줄었다.
+  ★ 단 처음엔 임베딩도 메운다고 적었는데, 그건 **정답 개수를 알려준(oracle-k) 착시**였다 —
+  빼자 F1 0.809→**0.60~0.72**. **메우는 주체는 LLM 이고 LLM 은 공짜가 아니다.**
   → **"X 를 켜니 N배"는 「X 없이 사람들이 실제로 쓰는 방법」과 비교했을 때만 의미가 있다.**
   (남은 우위는 크기가 아니라 성질이었다 — **완전성·결정론성·비용 0 동시 만족**. LLM 은 놓치고
   흔들리며 비용이 든다. 요건이 "빠짐없이·매번 같게"면 그때 온톨로지다.)
@@ -164,4 +166,4 @@ ragbench eval --method graphrag_e2b_hybrid --config config/profile_community.yam
 | global·"전사/각 부서/어떻게 이어지나" 가 다수 | 커뮤니티(`graphrag_e2b_adaptive`) |
 | 속도·비용 최우선, 그래프 부담 | 범용(`hybrid`) |
 
-> 근거 수치: [../CLAUDE.md](FINDINGS.md) §10.4~10.9. 실행 상세: [GUIDE.md](GUIDE.md).
+> 근거 수치: [FINDINGS.md](FINDINGS.md) §10.4~10.9. 실행 상세: [GUIDE.md](GUIDE.md).
