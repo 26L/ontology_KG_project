@@ -109,7 +109,8 @@
 <rect class="ographb" x="402" y="309" width="109.6" height="12" rx="2"/>
 <text class="val" x="518.6" y="318.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.512</text>
 <rect class="track" x="646" y="309" width="214" height="12" rx="2"/>
-<text class="ax" x="652" y="318.5" font-size="10.5" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace">미실행</text>
+<rect class="ographb" x="646" y="309" width="78.5" height="12" rx="2"/>
+<text class="val" x="731.5" y="318.5" font-size="11" font-family="ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace" font-weight="600">0.367</text>
 <line class="rule" x1="26" y1="356" x2="860" y2="356" stroke-width="1"/>
 <text x="26" y="372" font-size="11.5"><tspan class="grp" font-weight="650">최상위 3인방은 메커니즘이 서로 다르다</tspan><tspan class="note"> — 평면 융합 · Personalized PageRank · 계층 요약이 전부 통계적 동급(McNemar 무유의).</tspan></text>
 <text x="26" y="390" font-size="11.5"><tspan class="mv" font-weight="650">bm25만 질문 유형에 민감하다</tspan><tspan class="note"> — 단일사실·관계는 상위권인데 다중홉에서만 유의하게 진다(p=0.001). 브리지 엔티티가 숨을 때만 벡터가 필요하다.</tspan></text>

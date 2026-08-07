@@ -287,19 +287,27 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 > ⚠️ **인용 전 주의**: §10 은 시간순이라 **뒤 절이 앞 절을 교정한다**
 > (§10.5 가 §10.1~10.4 를, §10.12 가 §10.7 을, ONTOLOGY_PHASE2 §(16)이 §10.7 하위 3행을 뒤집었다).
 
-## 11. 사용 프로필 (범용 vs 커뮤니티)
-> 결론은 "하나의 승자"가 아니라 **용도별 두 프로필**(§10.7~10.9). 상세·명령: [docs/RESULT.md](docs/RESULT.md).
+## 11. 사용 프로필 — **기본값은 `hybrid` 하나다**
+> **★ 2026-08-07 개정.** 이전 판은 "용도별 두 프로필"이었는데, **커뮤니티 프로필의 근거 두 줄이
+> 재검증에서 무너졌다.** 지금은 **측정된 기본값 하나 + 미검증 가설 하나**다.
+> 상세·명령: [docs/RESULT.md](docs/RESULT.md) · 근거 [docs/FINDINGS.md](docs/FINDINGS.md) §10.7~10.8.
 
-| | 범용 | 커뮤니티(조직 특화) |
+| | 범용 ✅ **측정됨** | 커뮤니티 ⚠️ **미검증 가설** |
 | --- | --- | --- |
-| 기법 | `hybrid`(벡터+BM25) | `graphrag_e2b_hybrid`(그래프+벡터) / global 많으면 `graphrag_e2b_adaptive` |
-| 언제 | 일반 QA·핀포인트·다중홉, 연결 약함 | 조직 문서가 실제 참조·연결 + global/종합 질의 |
+| 기법 | `hybrid`(벡터+BM25) | `graphrag_e2b_hybrid`(그래프+벡터) |
+| 언제 | **기본값.** 일반 QA·핀포인트·다중홉, 연결 약함 | 사람이 쓴 **진짜** 연결 문서 + global 다수 — **그 조건에서 아직 못 재봤다** |
 | 그래프 추출 | 불필요·최고속 | 필요·느림 |
 | config | `config/profile_general.yaml` | `config/profile_community.yaml` |
 
-- **범용 근거**: 내부 judge 0.806(공동1위)·최고속, 외부 HotpotQA 동률.
-- **커뮤니티 근거**: global서 그래프 역전(0.375>0.25), 외부 다중홉서 평면과 동급(격차 0.42→0.02).
-- **주의(§10.9)**: 조직 문서가 자동생성 near-duplicate면 연결 이득↓ — **진짜 문서**일수록 커뮤니티 프로필 값어치↑.
+- **범용 근거**: 내부 judge 0.806(공동1위)·최고속, 외부 HotpotQA 동률. **이건 그대로 유효하다.**
+- ~~**커뮤니티 근거**: global서 그래프 역전(0.375>0.25), 외부 다중홉서 평면과 동급(격차 0.42→0.02).~~
+  **→ 둘 다 철회.** ① 0.375 vs 0.25 = **3/8 vs 2/8, 문항 하나**(McNemar **p=1.000**), 재실행하면 뒤집힘.
+  게다가 **추천 기법 `e2b_hybrid` 의 global 은 2/8 로 `hybrid` 와 동일** — 「역전한 기법」과 「추천한 기법」이 달랐다.
+  ② 0.02 는 **그래프 4종 중 최고를 고른 값**이고, **n=400 에선 격차가 0.111 로 다시 벌어진다**(e2b 0.512 vs hybrid 0.623).
+- **살아남은 것**: 그래프를 얹어도 **나빠지지 않는다**(e2b_hybrid 0.806 = hybrid). 선택은
+  "정확도를 사느냐"가 아니라 **"그래프 추출 비용을 내느냐"** 다.
+- **재개 조건(§10.9)**: 우리 코퍼스는 **자동생성 near-duplicate + global n=8** 이라 가설을 잴 수 없다.
+  **사람이 쓴 진짜 조직 문서 + global n≥50** 이 필요하다 — §9-1·[ONTOLOGY.md](docs/ONTOLOGY.md) §12.5 와 **같은 조건**이다.
 
 ## 부록 A. 논문 · 공식 구현 레퍼런스
 > 2026-06 웹 검증 완료. 구현 시 각 논문·레포의 알고리즘을 1차 근거로 사용한다.
@@ -318,3 +326,18 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 **관련 벤치마크 · 서베이**
 - **HolisQA** — HugRAG 논문이 제안한 관계·전체이해 중심 QA 평가셋. 공개 형태·라이선스는 논문/레포에서 확인 후 채택 검토(§8).
 - **In-depth Analysis of Graph-based RAG (VLDB 2025)** — [2503.04338](https://arxiv.org/abs/2503.04338) · [github/JayLZhou/GraphRAG](https://github.com/JayLZhou/GraphRAG). 12기법×11데이터셋 통합 벤치. 우리 결론과 수렴(§10.11) — 외부 타당성 근거.
+
+**온톨로지 × RAG** — 2026-08-07 원문 확인. 상세 대조는 [docs/ONTOLOGY.md](docs/ONTOLOGY.md) §12.
+
+> ⚠️ **이 축의 문헌은 우리와 정반대 결론이다**(전부 큰 개선 보고). 조건이 넷 다 달라서 그렇고,
+> 그 분해가 ONTOLOGY.md §12.1 에 있다. **우리 음성 결과를 인용할 때 §12.4 의 좁힌 문장을 함께 쓴다.**
+
+| 논문 | arXiv / PDF | 공식 구현 | 메모 |
+| --- | --- | --- | --- |
+| **OG-RAG** (EMNLP 2025, Microsoft) — 도메인 온톨로지 기반 하이퍼그래프 검색 | [2412.15235](https://arxiv.org/abs/2412.15235) | [microsoft/ograg2](https://github.com/microsoft/ograg2) | fact recall +55%·correctness +40%. **단 vanilla RAG 대비** — RAPTOR 대비는 +0.03~0.14(§12.2). 위키피디아를 **일부러 회피**한 실험설계 |
+| **Ontologies to the Rescue!** — SPARQL 을 온톨로지로 검증→LLM 수리 | [2405.11706](https://arxiv.org/abs/2405.11706) | — | 정확도 54%→72%. **검색층이 아니라 질의 생성층** |
+| **ODKE+** — 타입별 온톨로지 조각 동적 생성·프롬프트 주입 | [2509.04696](https://arxiv.org/abs/2509.04696) | — | 195술어·1,900만 사실·정밀도 98.8%. 우리 지점 ①(추출)과 같은 층 |
+| **RELATE** — LLM 추출 관계를 표준 술어로 매핑 | [2509.19057](https://arxiv.org/abs/2509.19057) | — | ChemProt acc@10 94%. 우리 「라벨 정확도」 축과 대응 |
+| **RAG and Ontologies: A Literature Review** (U Toronto 2025) | [PDF](https://eil.mie.utoronto.ca/wp-content/uploads/2025/09/ONTOLLM_2025_Aug20v11.pdf) | — | 4,641편→20편 정독. **20편 중 음성 결과 0편** — 출판 편향 근거(§12.3) |
+
+**온톨로지 기초 (입문)** — [W3C OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) · [Intro to Description Logics (Telecom Paris)](https://perso.telecom-paristech.fr/bloch/OptionIA/IA301-Lecture1-IntroDL-OWL.pdf) · [Quick Intro to DL (TU Dortmund)](https://logic-in.cs.tu-dortmund.de/storages/logic-in-cs/r/jean_christoph_jung/KRTut23Part2.pdf)
