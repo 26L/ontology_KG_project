@@ -125,7 +125,20 @@
 
 ---
 
-## 4. 환경 — 이 clone 이 "격리 환경"이다
+## 4. 환경 — **작업 폴더는 `onto_track` worktree 다** (2026-08-07 개정)
+
+> **★ 온톨로지 작업은 `/home/rokey/up_project/onto_track` 에서 한다** — 브랜치 `onto/track`.
+> `git worktree` 라 **저장소는 main 과 하나**다(브랜치·이력이 양쪽에서 다 보인다).
+> 격리되는 것은 작업 디렉토리와 venv 뿐. 상세: 그 폴더의 `ONTO_TRACK.md`.
+>
+> **왜 별도 clone 이 아닌가**: 2026-08-07 이전엔 `~/your-project` 별도 clone 을 썼는데
+> ① Phase 1~5 체크리스트를 **양쪽에서 중복 수행** ② 다른 clone 의 결정이 안 보여 **잘못된 진술**
+> ③ VALIDATION.md 가 두 벌로 갈라짐 — 이 셋이 실측된 대가다. worktree 는 셋 다 막는다.
+>
+> **환경(276M, 의도적으로 가벼움)**: `ragbench`(-e)·`llama-index`·`rdflib`·`owlrl`·`neo4j`.
+> `torch`/`sentence-transformers` 는 **미설치** — 로컬 e5 를 쓸 때 추가하라. `hipporag` 는 설치 금지(torch 강등).
+
+### 4-1. 원래 절 (별도 clone 전제 — 위로 대체됨)
 
 형식 온톨로지의 추론 저장소는 **런타임/서비스 의존성**이라 본체 파이프라인(로컬 e5·Gemini·LlamaIndex, numpy 1.26 등)에 섞으면 과복잡·취약해진다. **그래서 별도 clone 에서 진행한다(=지금 여기).** 여기선 무거운 걸 깔아도 된다.
 
