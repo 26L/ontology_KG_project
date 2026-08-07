@@ -318,3 +318,18 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 **관련 벤치마크 · 서베이**
 - **HolisQA** — HugRAG 논문이 제안한 관계·전체이해 중심 QA 평가셋. 공개 형태·라이선스는 논문/레포에서 확인 후 채택 검토(§8).
 - **In-depth Analysis of Graph-based RAG (VLDB 2025)** — [2503.04338](https://arxiv.org/abs/2503.04338) · [github/JayLZhou/GraphRAG](https://github.com/JayLZhou/GraphRAG). 12기법×11데이터셋 통합 벤치. 우리 결론과 수렴(§10.11) — 외부 타당성 근거.
+
+**온톨로지 × RAG** — 2026-08-07 원문 확인. 상세 대조는 [docs/ONTOLOGY.md](docs/ONTOLOGY.md) §12.
+
+> ⚠️ **이 축의 문헌은 우리와 정반대 결론이다**(전부 큰 개선 보고). 조건이 넷 다 달라서 그렇고,
+> 그 분해가 ONTOLOGY.md §12.1 에 있다. **우리 음성 결과를 인용할 때 §12.4 의 좁힌 문장을 함께 쓴다.**
+
+| 논문 | arXiv / PDF | 공식 구현 | 메모 |
+| --- | --- | --- | --- |
+| **OG-RAG** (EMNLP 2025, Microsoft) — 도메인 온톨로지 기반 하이퍼그래프 검색 | [2412.15235](https://arxiv.org/abs/2412.15235) | [microsoft/ograg2](https://github.com/microsoft/ograg2) | fact recall +55%·correctness +40%. **단 vanilla RAG 대비** — RAPTOR 대비는 +0.03~0.14(§12.2). 위키피디아를 **일부러 회피**한 실험설계 |
+| **Ontologies to the Rescue!** — SPARQL 을 온톨로지로 검증→LLM 수리 | [2405.11706](https://arxiv.org/abs/2405.11706) | — | 정확도 54%→72%. **검색층이 아니라 질의 생성층** |
+| **ODKE+** — 타입별 온톨로지 조각 동적 생성·프롬프트 주입 | [2509.04696](https://arxiv.org/abs/2509.04696) | — | 195술어·1,900만 사실·정밀도 98.8%. 우리 지점 ①(추출)과 같은 층 |
+| **RELATE** — LLM 추출 관계를 표준 술어로 매핑 | [2509.19057](https://arxiv.org/abs/2509.19057) | — | ChemProt acc@10 94%. 우리 「라벨 정확도」 축과 대응 |
+| **RAG and Ontologies: A Literature Review** (U Toronto 2025) | [PDF](https://eil.mie.utoronto.ca/wp-content/uploads/2025/09/ONTOLLM_2025_Aug20v11.pdf) | — | 4,641편→20편 정독. **20편 중 음성 결과 0편** — 출판 편향 근거(§12.3) |
+
+**온톨로지 기초 (입문)** — [W3C OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) · [Intro to Description Logics (Telecom Paris)](https://perso.telecom-paristech.fr/bloch/OptionIA/IA301-Lecture1-IntroDL-OWL.pdf) · [Quick Intro to DL (TU Dortmund)](https://logic-in.cs.tu-dortmund.de/storages/logic-in-cs/r/jean_christoph_jung/KRTut23Part2.pdf)
