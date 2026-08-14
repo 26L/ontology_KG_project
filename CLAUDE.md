@@ -106,6 +106,18 @@ RAG_project/
 ```
 
 ### 5.1 환경 구성 · 실행 (uv)
+
+> **★ 작업 폴더가 둘이다 (2026-08-07)** — 온톨로지와 RAG 본체를 섞지 않기 위해 **git worktree** 로 분리.
+> **저장소는 하나**라 브랜치·이력이 양쪽에서 다 보인다(`git worktree list`).
+>
+> | 경로 | 브랜치 | 무엇을 |
+> | --- | --- | --- |
+> | `up_project/rag_project` *(여기)* | `main` | **RAG 벤치마크 본체** — 기법 비교·평가 하니스·공개벤치 3축 |
+> | `up_project/onto_track` | `onto/track` | **온톨로지 트랙** — T-Box·OWL 추론·MeSH·KG 질의. 그 폴더의 `ONTO_TRACK.md` |
+>
+> **온톨로지 작업은 저쪽에서 한다.** 별도 clone 이 아닌 이유는 [docs/ONTOLOGY.md](docs/ONTOLOGY.md) §4
+> (이전 clone 분리가 **중복 작업·결정 비가시성**을 실제로 일으켰다).
+
 ```bash
 # 1) 가상환경 + 설치
 uv venv --python 3.10 .venv
