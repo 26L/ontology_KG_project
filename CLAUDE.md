@@ -301,7 +301,7 @@ cp .env.example .env   # GEMINI_API_KEY 채우기 (GOOGLE_API_KEY 도 인식)
 | 그래프 추출 | 불필요·최고속 | 필요·느림 |
 | config | `config/profile_general.yaml` | `config/profile_community.yaml` |
 
-- **범용 근거**: 내부 judge 0.806(공동1위)·최고속, 외부 HotpotQA 동률. **이건 그대로 유효하다.**
+- **범용 근거**: 내부 judge 0.806(성숙군 동급 — **n=36이라 상위군은 통계적 구분 불가, 순위 주장 아님**)·최고속, 외부 HotpotQA 동률. **이건 그대로 유효하다.**
 - ~~**커뮤니티 근거**: global서 그래프 역전(0.375>0.25), 외부 다중홉서 평면과 동급(격차 0.42→0.02).~~
   **→ 둘 다 철회.** ① 0.375 vs 0.25 = **3/8 vs 2/8, 문항 하나**(McNemar **p=1.000**), 재실행하면 뒤집힘.
   게다가 **추천 기법 `e2b_hybrid` 의 global 은 2/8 로 `hybrid` 와 동일** — 「역전한 기법」과 「추천한 기법」이 달랐다.
