@@ -61,25 +61,23 @@ Q5   실도메인 이식      (선택) 재개조건 2·4 가 성립할 때만   
 
 ---
 
-## Q0 — 저장소 재편 (0.5일)
+## Q0 — 저장소 재편 ✅ **완료 (2026-08-15)**
 
-**원칙: 코드는 지우지 않는다.** RAG 벤치 코드가 이 트랙의 **대조군 팔**(LLM 확장·임베딩 확장)을
+**원칙: 코드는 지우지 않았다.** RAG 벤치 코드가 이 트랙의 **대조군 팔**(LLM 확장·임베딩 확장)을
 공급한다 — `onto_query_bench.py` 가 실제로 `embeddings/factory`·`llms/factory` 를 쓴다.
-지워서 얻는 건 "폴더가 깨끗해짐"뿐이고, 되살리는 비용이 그보다 크다.
-**혼동은 문서·진입점 레벨에서 해결한다.**
+지워서 얻는 건 "폴더가 깨끗해짐"뿐이고 되살리는 비용이 그보다 크다.
+**혼동은 문서·진입점 레벨에서 해결했다.**
 
-| 작업 | 내용 | verify |
-| --- | --- | --- |
-| **GitHub 연동 해제** | ✅ **완료 (2026-08-15)** — `origin`(`git@github.com:26L/RAG_project.git`) 제거. 사전 확인: 4개 브랜치 전부 로컬 = 원격 동일 해시, **미푸시 커밋 0** → 잃은 이력 없음. ⚠️ **GitHub 저장소 자체는 그대로 남아 있다** (삭제는 요청에 없었고 파괴적이라 안 함). 되돌리려면 `git remote add origin …` | `git remote -v` 에 origin 없음 |
-| **★ 옛 clone 커밋 회수** | `local` remote(`/home/rokey/your-project`, 12G)에 **아직 병합 안 된 커밋 2개**가 있다 — `863c795`(배운점: 점진 루프 사각지대·2층 방법론) · `7340b35`(n=36 순위 주장 제거). **ONTO_TRACK.md 가 경고한 「폴더 분리의 실패」가 실제로 남긴 잔재다.** 회수 후에야 그 clone 과 `local` remote 를 지울 수 있다 | `git log --oneline --remotes=local --not --branches` 가 빈 출력 |
-| worktree 통합 | `onto/track` → `main` 머지 후 worktree 하나 제거. **`rag_project` 쪽을 남긴다** — venv 가 완전하다(torch·sentence-transformers 있음, e5 대조군 팔에 필요). `onto_track` venv 는 276M 경량판이라 임베딩 팔을 못 돌린다 | `git worktree list` 1줄 · `.venv/bin/python -c "import torch, rdflib, owlrl, neo4j"` |
-| CLAUDE.md 재편 | §1 「풀려는 문제」를 **KG 질의**로 교체. RAG 기법 비교(§2·§6·§10·§11)는 **「동결된 배경 결과」 절로 강등** — 삭제 금지, 음성 결과 기록이 이 프로젝트의 값어치다 | 첫 화면에서 현재 목표가 한 눈에 |
-| README 재편 | 「핵심 결과」 = KG 질의 벤치 표로 교체, RAG 매트릭스는 접기 | — |
-| ONTO_TRACK.md 폐기 | worktree 배치 안내 문서 → 이 ROADMAP 으로 흡수 | 파일 삭제 |
-| 트랙 상태 갱신 | 각 문서의 `🔒 종료됨` 배지 → **`🔓 재개 — 목표 변경(재개조건 1)`** | ONTOLOGY.md·PHASE2·VALIDATION 3곳 |
-
-> ⚠️ **머지 전 확인**: `feat/eval-criteria`·`feat/onto-query-bench` 는 이미 `onto/track` 에 병합돼 있다
-> (커밋 `ee1b2db`·`c65609e`). 원격 브랜치 정리는 머지 확인 후.
+| 작업 | 결과 |
+| --- | --- |
+| **새 저장소로 이전** | `26L/RAG_project` → **`26L/ontology_KG_project`** (`main`). **커밋 115개 이력 그대로.** ⚠️ 옛 GitHub 저장소는 **연결만 끊었고 그대로 남아 있다** — 삭제는 요청에 없었고 파괴적이라 안 했다 |
+| **★ 옛 clone 커밋 회수** | `local` remote(`/home/rokey/your-project`, 12G)에 어느 브랜치에도 없던 커밋 2건. **cherry-pick 은 포기**(옛 문서가 2026-07 구조라 3파일 충돌) → **내용만 이식**: `863c795`(점진 루프 사각지대·2층 방법론) → [FINDINGS.md](docs/FINDINGS.md) §10.1-3 + 이 문서 §3 규칙 7 · `7340b35`(n=36 순위 주장) → RESULT·CLAUDE 문구 교정. **커밋 객체는 병합 안 했으므로** `--not --branches` 조회에는 계속 잡힌다 — 판단 기준은 내용이다 |
+| **작업 폴더 통합** | worktree 제거 → **폴더 하나·브랜치 하나**(`main`). `onto/track`·`feat/*` 삭제(전부 병합 완료), `local` remote 제거 |
+| **CLAUDE.md 재편** | §1 을 **「질의 가능한 KG」** 목표로 교체. §2~§6·§10·§11 RAG 비교는 **「동결된 배경 결과」로 강등**(삭제 안 함). §5.1 worktree 안내 → 통합 경위로 교체. §9 → 아카이브 표시 + 이 문서 링크 |
+| **README 재편** | 제목·개요를 **온톨로지·KG** 로. 온톨로지 결과를 앞으로, RAG 매트릭스는 `<details>` 로 접어 배경화. 「지금 어디에 있나」 + LEARN·ROADMAP 진입점 신설 |
+| **입문 문서 신설** | [docs/LEARN.md](docs/LEARN.md) — 개념 5개 · 우리가 잰 것 한 표 · **문헌 대조 체크리스트 5문항** · 읽는 순서 |
+| ONTO_TRACK.md 폐기 | 삭제 — 내용은 이 문서와 CLAUDE.md §5.1 로 흡수 |
+| 트랙 상태 갱신 | ONTOLOGY.md §4(환경) 갱신 · `🔒 종료` 배지 → **`🔓 재개(목표 변경)`** ← **남음** |
 
 ---
 
